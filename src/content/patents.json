@@ -1,9 +1,61 @@
 [
-  {"id": "10-2141840", "application": "1020180060600", "registered": "2020-07-31", "area": "industrial", "ko": "웹기반 관제 모니터링 통합 시스템", "en": "Integrated web-based monitoring system"},
-  {"id": "10-2141847", "application": "1020180060616", "registered": "2020-07-31", "area": "industrial", "ko": "웹기반 통합 관제 모니터링 방법", "en": "Integrated web-based monitoring method"},
-  {"id": "10-2147747", "application": "1020190179903", "registered": "2020-08-19", "area": "industrial", "ko": "관제 시스템에서의 모듈 상태 시각적 표시 장치 및 방법", "en": "Apparatus and method for visually displaying module status in a monitoring system"},
-  {"id": "10-2354546", "application": "1020190174021", "registered": "2022-01-19", "area": "industrial", "ko": "관제 계층 심도 가변 고장 진단 장치 및 방법", "en": "Fault diagnosis apparatus and method with variable monitoring-hierarchy depth"},
-  {"id": "10-2408497", "application": "1020210095528", "registered": "2022-06-08", "area": "industrial", "ko": "간트차트를 이용한 일정 관리 방법", "en": "Schedule management method using a Gantt chart"},
-  {"id": "10-2408501", "application": "1020210095529", "registered": "2022-06-08", "area": "industrial", "ko": "작업 공정의 스케쥴 최적화 방법", "en": "Method for optimizing the schedule of work processes"},
-  {"id": "10-2698341", "application": "1020220094797", "registered": "2024-08-20", "area": "industrial", "ko": "스마트 중계기를 이용한 설비 관리 장치 및 방법", "en": "Equipment management apparatus and method using a smart relay"}
+  {
+    "id": "10-2141840",
+    "application": "1020180060600",
+    "registered": "2020-07-31",
+    "area": "industrial",
+    "ko": "웹기반 관제 모니터링 통합 시스템",
+    "en": "Integrated web-based monitoring system"
+  },
+  {
+    "id": "10-2141847",
+    "application": "1020180060616",
+    "registered": "2020-07-31",
+    "area": "industrial",
+    "ko": "웹기반 통합 관제 모니터링 방법",
+    "en": "Integrated web-based monitoring method"
+  },
+  {
+    "id": "10-2147747",
+    "application": "1020190179903",
+    "registered": "2020-08-19",
+    "area": "industrial",
+    "ko": "관제 시스템에서의 모듈 상태 시각적 표시 장치 및 방법",
+    "en": "Apparatus and method for visually displaying module status in a monitoring system"
+  },
+  {
+    "id": "10-2354546",
+    "application": "1020190174021",
+    "registered": "2022-01-19",
+    "area": "industrial",
+    "ko": "관제 계층 심도 가변 고장 진단 장치 및 방법",
+    "en": "Fault diagnosis apparatus and method with variable monitoring-hierarchy depth",
+    "coApplicants": [
+      "한국콘베어공업주식회사"
+    ]
+  },
+  {
+    "id": "10-2408497",
+    "application": "1020210095528",
+    "registered": "2022-06-08",
+    "area": "industrial",
+    "ko": "간트차트를 이용한 일정 관리 방법",
+    "en": "Schedule management method using a Gantt chart"
+  },
+  {
+    "id": "10-2408501",
+    "application": "1020210095529",
+    "registered": "2022-06-08",
+    "area": "industrial",
+    "ko": "작업 공정의 스케쥴 최적화 방법",
+    "en": "Method for optimizing the schedule of work processes"
+  },
+  {
+    "id": "10-2698341",
+    "application": "1020220094797",
+    "registered": "2024-08-20",
+    "area": "industrial",
+    "ko": "스마트 중계기를 이용한 설비 관리 장치 및 방법",
+    "en": "Equipment management apparatus and method using a smart relay"
+  }
 ]

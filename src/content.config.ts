@@ -57,6 +57,8 @@ const patents = defineCollection({
     approved: z.coerce.date().optional(),
     ko: z.string(),
     en: z.string(),
+    // Other applicants exactly as the registration gazette lists them.
+    coApplicants: z.array(z.string()).optional(),
   }),
 });
 
