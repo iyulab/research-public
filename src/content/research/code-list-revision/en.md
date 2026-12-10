@@ -40,45 +40,195 @@ Software goes through the same thing. The classification codes used at work — 
 
 ## In one sentence
 
-Some systems promise that of the answers they give, at least a stated share will be right. On the day a code list is revised and its numbers are reassigned, that promise quietly breaks: on two public record streams the promise was 0.94 and 0.87 and the result 0.44 and 0.007. But **a memory that starts afresh at the revision keeps the promise**, and a monitor that watches the realized precision noticed the problem 54 and 163 records later without being told about the revision.
+A system that promises "at least this share of my answers will be right" breaks that promise badly when it carries its memory across a revision that renumbers the codes: on two public record streams it promised 0.94 and 0.87 and delivered 0.44 and 0.007. **A memory started afresh at the revision keeps the promise**, and a monitor that watches the realized precision raised its first alarm 54 and 163 records after the revision without being told about it.
 
-## What a precision promise is
+## A system that promises precision
 
-Some programs that classify records answer only when confident and leave the rest to people. Such a program makes a promise: **of the answers I give, at least this share will be right.** The promise rests on the assumption that the records to come resemble the records seen, and a revision that renumbers the codes breaks that assumption most plainly.
+Many record-keeping systems suggest a field's value from records already settled and let a person confirm or correct it. Answering only when confident and leaving the rest to people is **selective prediction**: the share answered is the **coverage**, and the share of answers that are right is the **precision**. Choose a target precision and a threshold that meets it, and the system is making a promise: **of the answers I give, at least this share will be right.**
 
-## How it was done
+The keeper studied here is iyulab's open-source [Gil](https://github.com/iyulab/gil). It does not hold out a validation sample. It replays the settled records in the order they were settled and, for each layer of evidence — an exact key, similar earlier records — chooses the threshold that meets the target precision, choosing again as new records are settled. Each answer carries the promise it was given under, and the record keeps it, so the realized precision can be counted against the promise afterwards.
 
-- **Two public record streams**: violations in Chicago food inspections (the revised food code of 1 July 2018 renumbered violations from 1–70 to 1–64) and the nature-of-injury code in US OSHA severe injury reports (OIICS 3.0 codes from January 2024). Each record is settled with the code the source lists.
-- **The keeper**: iyulab's open-source [Gil](https://github.com/iyulab/gil). It replays settled records in the order they were settled, chooses the thresholds that meet a target precision (0.9), and chooses again as records accumulate. Each answer keeps the promise it was given under, so promise and outcome can be compared afterwards.
-- **Two arms**: both see the same records after the revision. Arm C remembers every record before it; arm N starts with an empty memory at the revision.
-- **The monitor**: without being told about the revision, it raises an alarm when fewer than 0.75 of the last 100 answers whose rightness came back were right.
-- **Comparison tools**: two score-threshold tools (CalibRoute and MAPIE), with thresholds set on pre-revision data and then frozen, at the same 0.9 target. Before the revision both met their target (0.949–0.952 on Chicago, 0.901–0.913 on OSHA).
+```declart Figure 1. The keeper's cycle. Thresholds are chosen again as settled records accumulate, and every answer keeps the promise it was given under.
+kind = "flow"
+view = "cycle"
 
-## What it found
+[[items]]
+label = "Settled records"
 
-The first 1,000 records after the revision:
+[[items]]
+label = "Replay in order"
 
-| Stream | Memory | Answered | Promised precision | Realized precision |
-|---|---|---|---|---|
-| Chicago | carried over (C) | 655 | 0.940 | **0.441** |
-| Chicago | started afresh (N) | 356 | 0.969 | 0.975 |
-| OSHA | carried over (C) | 153 | 0.869 | **0.007** |
-| OSHA | started afresh (N) | 0 | — | — |
+[[items]]
+label = "Threshold per layer"
+emphasis = "primary"
 
-1. **Carrying memory over breaks the promise.** Chicago promised 0.94 and delivered 0.44; OSHA promised 0.87 and delivered 0.007. Over the next 4,000 records the promise still exceeded the outcome (Chicago 0.802 promised, 0.611 realized; OSHA 0.536 and 0.038). Chicago recovered only after 20,000 records (0.972 realized against 0.967 promised); OSHA did not recover within the 17,746 records available.
-2. **Splitting memory at the revision keeps it.** The fresh arm delivered at least what it promised in every range in which it answered — over the next 4,000 records, 0.982 against 0.975 on Chicago (2,570 answered) and 0.929 against 0.910 on OSHA (294 answered). While it was not confident it did not answer and left the records to people.
-3. **The monitor notices without being told.** No alarm before the revision; the first alarm came 54 records after it on Chicago and 163 on OSHA. On other public streams without a revision the same settings raised no alarm.
-4. **Frozen thresholds are confidently wrong.** In the first 1,000 records after the revision the two tools answered 94–100% of records, at a precision of 0.004 on Chicago and 0.064 on OSHA. CalibRoute's shift check stopped every batch on Chicago, where the classifier's confidence moved, and flagged none on OSHA, where the confidence stayed put while the codes were renumbered.
+[[items]]
+label = "Promised answer"
+
+[[items]]
+label = "Person checks"
+```
+
+Replay removes the need for a held-out sample, but not the assumption underneath it. A promise chosen on the past is a statement about **records that resemble the past** — what statistics calls exchangeability.
+
+## The assumption a revision breaks
+
+A code-list revision is the plainest break of that assumption. When a new edition of a classification renumbers its codes, the same number means something else from one day on, and the records before that day are no longer evidence for the records after it. The study took two public record streams that went through such a revision. In both, each record is settled with the code the source lists, in event order.
+
+| | Chicago food inspections | US OSHA severe injury reports |
+|---|---|---|
+| One record | One violation in an inspection | One injury report |
+| Value to suggest | Violation number | Nature-of-injury code |
+| Revision | Revised food code, effective 2018-07-01 | OIICS 3.0 codes from 2024-01 |
+| Size of the revision | Numbers 1–70 became 1–64; 45 numbers occur on both sides | The four most common pre-revision codes: 0.73–0.77 of reports in Q4 2023, 0.05 in Q1 2024 |
+
+In Chicago the same numbers appear on both sides of the revision with different meanings; in OSHA the most common codes all but vanished overnight.
+
+## Three claims
+
+The study wrote its claims down as three before looking at the results.
+
+1. **Break.** A keeper that carries its memory over a revision that rewrites code numbers promises far more than it realizes in the first records after the revision.
+2. **Split.** A keeper that starts its memory at the revision keeps its promise there.
+3. **Detection.** A monitor on the realized precision of the answers whose rightness came back notices the revision within a few hundred records, without being told about it, and does not fire on streams without a revision.
+
+## Design
+
+**Two arms.** Both arms are the same keeper, at a target precision of 0.9 and with at least 30 answered records before a threshold is used, and both receive the same records after the revision. The only difference is the memory they hold at the revision.
+
+```declart Figure 2. The two arms differ only in the memory they hold at the revision.
+kind = "comparison"
+
+[[columns]]
+label = "C (carry memory over)"
+
+[[columns]]
+label = "N (start afresh)"
+
+[[rows]]
+label = "Records before"
+"C (carry memory over)" = "All, codes unchanged"
+"N (start afresh)" = "None"
+
+[[rows]]
+label = "Records after"
+"C (carry memory over)" = "Same"
+"N (start afresh)" = "Same"
+
+[[rows]]
+label = "Target precision"
+"C (carry memory over)" = "0.9"
+"N (start afresh)" = "0.9"
+```
+
+Each arm chooses at the revision, after 250, 500, 1,000, 2,000 and 4,000 records, and from then on whenever the settled records have grown by 10%. The records after the revision are split into ranges; for each range the study reports the answered count, the precision of the answers, the promise (the mean of what the answering layer promised) and the difference between promise and precision, with a Wilson 95% interval.
+
+**The monitor.** The third claim is tested in a separate run that follows each stream from the start without telling the keeper about the revision. The first 5,000 records are settled as typed; after that, the keeper answers each record first, and the answer is settled as "accepted" when it equals the source code and as "corrected" when it does not. The monitor's rule is one line.
+
+```mermaid Figure 3. The realized-precision monitor. An alarm only reports; it does not wipe the memory.
+flowchart TD
+  A[New record] --> B[Keeper answers first]
+  B --> C{Same as the source code?}
+  C -- yes --> D[Settled as accepted]
+  C -- no --> E[Settled as corrected]
+  D --> F[Share right among the last 100 judged answers]
+  E --> F
+  F -- 0.75 or more --> A
+  F -- below 0.75 --> H[Alarm: the current choice no longer stands]
+```
+
+0.75 is the target of 0.9 less 0.15. An alarm is counted where it first appears, and the next one only after at least 5,000 records and 100 judged answers.
+
+**Tools that freeze their threshold.** For comparison, two public score-threshold tools — CalibRoute 0.4.0 and the risk-control module of MAPIE 1.6.0 — were run as documented with one off-the-shelf text classifier (multinomial logistic regression on word 1–2-grams of the free text and one-hot categorical columns), trained on half of the pre-revision records, calibrated on a quarter and checked on the last quarter (five seeds). Two variants: one routes batches of 250 records through CalibRoute's own shift check; the other retrains and re-thresholds after the revision at the keeper's choice points.
+
+A public kit rebuilds every table from the public data with the published `iyulab-gil` 0.10.0 package. OSHA is pinned by the archive's SHA-256 and reproduces exactly; the Chicago portal keeps changing, and later downloads reproduce every rate within 0.002.
+
+## Result 1 — carrying memory over breaks the promise; splitting keeps it
+
+The first 1,000 records after the revision. A last column near or below zero means the promise was kept; a large positive value means the promise ran ahead of reality.
+
+| Stream | Arm | Answered | Precision | Promise | Promise − precision (95% interval) |
+|---|---|---|---|---|---|
+| Chicago | N | 356 | 0.975 | 0.969 | −0.006 [−0.018, +0.016] |
+| Chicago | C | 655 | **0.441** | 0.940 | **+0.499** [+0.461, +0.537] |
+| OSHA | N | 0 | — | — | — |
+| OSHA | C | 153 | **0.007** | 0.869 | **+0.862** [+0.833, +0.868] |
+
+In counts it is starker. In Chicago, C answered 655 records and got about 289 right; N answered only 356 and got about 347 right — fewer answers, more of them right. In OSHA, C answered 153 and got one right; N was not yet confident, answered none, and left them all to people.
+
+Over the next 4,000 records C still promised more than it delivered (Chicago 0.802 promised, 0.611 realized; OSHA 0.536 and 0.038). N answered 2,570 records in Chicago at 0.982 against 0.975 promised, and 294 in OSHA at 0.929 against 0.910. N's difference was at or below zero in every Chicago range and in every OSHA range in which it answered. C recovered in Chicago only much later (0.972 realized against 0.967 promised over records 20,000–120,000) and not in OSHA within the 17,746 records available. The danger lasts until records of the new edition pile up enough to push the old memory out.
+
+## Result 2 — the monitor notices without being told
+
+| Stream | Records followed | Revision at | Alarms | Before the revision | First alarm after |
+|---|---|---|---|---|---|
+| Chicago | 210,842 | record 90,842 | 2 | 0 | 54 records |
+| OSHA | 105,991 | record 88,245 | 3 | 0 | 163 records |
+
+Silent through nearly 90,000 records before the revision, the monitor fired within a few hundred after it. The later alarms say the carried-over memory was still answering with old codes more than 5,000 records on — the run does nothing with an alarm.
+
+On thirteen other public streams without a revision the same monitor with the same constants raised no alarm (the preprint's second version notes that one of them had no answers and two had fewer than 1,000, so those three say little about false alarms). On three further streams not used in setting it, it fired once: a nine-day run of recalls from one firm, all answered wrongly by the memory — a burst from one source, not a revision. That is why the monitor **only reports; an alarm does not restart the memory.**
+
+## Result 3 — frozen thresholds are confidently wrong
+
+Before the revision every frozen policy met its target on the hold-out (0.949–0.952 on Chicago, 0.901–0.913 on OSHA). The first 1,000 records after it:
+
+| Stream | Policy | Share answered | Precision |
+|---|---|---|---|
+| Chicago | CalibRoute, frozen | 0.994 | 0.004 |
+| Chicago | MAPIE, frozen | 1.000 | 0.004 |
+| Chicago | CalibRoute with its shift check | 0 (all 480 batches flagged) | — |
+| Chicago | Retrained and re-thresholded | 0.353 | 0.941 |
+| OSHA | CalibRoute, frozen | 0.947 | 0.064 |
+| OSHA | MAPIE, frozen | 0.938 | 0.064 |
+| OSHA | CalibRoute with its shift check | 0.947 (no batch flagged) | 0.064 |
+| OSHA | Retrained and re-thresholded | 0 | — |
+
+The two frozen tools answered almost every record and got fewer than one in ten right. The line to look at is the shift check: it stopped every batch in Chicago and none in OSHA.
+
+```declart Figure 4. Why the same shift check stopped Chicago and not OSHA.
+kind = "comparison"
+
+[[columns]]
+label = "Chicago"
+
+[[columns]]
+label = "OSHA"
+
+[[rows]]
+label = "Classifier confidence"
+"Chicago" = "Moved after the revision"
+"OSHA" = "Same as before"
+
+[[rows]]
+label = "What changed"
+"Chicago" = "Inputs and confidence"
+"OSHA" = "What the codes mean"
+
+[[rows]]
+label = "Shift check"
+"Chicago" = "All 480 batches flagged"
+"OSHA" = "None flagged"
+
+[[rows]]
+label = "Frozen precision"
+"Chicago" = "0.004"
+"OSHA" = "0.064"
+```
+
+In OSHA the classifier stayed as confident as before: the inputs were the same, and what had changed was the meaning of the codes it pointed to. A check that watches only inputs or confidence cannot see such a revision in principle; it takes looking at whether the answers were actually right.
+
+The last line matters too. Both ways of choosing again after the revision — the keeper started afresh and the retrained, re-thresholded classifier — stayed near the target, with different coverage (records 1,000–5,000: keeper 0.64 coverage at 0.98 precision on Chicago and 0.07 at 0.93 on OSHA; retrained 0.86 at 0.89 and 0.09 at 0.92). What the result shows is the price of freezing, not that one way beats retraining.
 
 ## What it means
 
 - **An edition is a unit of memory.** Splitting memory where a new edition of the classification is declared was the most direct way to keep the promise — not "always start afresh", but "split where the edition changes".
-- **Watch the promise against the outcome.** A simple monitor counting how many answers were right surfaced the problem within a few hundred records, without knowing about the revision. The monitor only reports; it does not wipe the memory on its own, and that decision stays with people.
-- **A classifier's confidence is not an alarm.** After renumbering, a classifier can keep pointing confidently at the old numbers. A check that watches only the input distribution can miss such a revision.
+- **Watch the promise against the outcome.** A simple monitor counting how many answers were right surfaced the problem within a few hundred records without knowing about the revision. It is the safety net for when the edition is not known in advance.
+- **A classifier's confidence is not an alarm.** After renumbering, a classifier can keep pointing confidently at the old numbers. Catching that needs a path by which the rightness of answers comes back.
 
 ## Going deeper
 
-This page only sketches what iyulab asked and what it found. The design details, every table, the settings of the comparison tools, and the limits and interpretation are in the original, and the reproduction kit rebuilds every table in it from public data.
+The preprint has the full design, the settings of the comparison tools, and what these results do and do not cover. The reproduction kit builds both streams from public data and prints every table in it.
 
 - Preprint: Jung, Kim, Lee (2026). *Carrying memory across a code-list revision breaks a precision promise: two public streams, a monitor that notices, and a request for counterexamples.* Zenodo. DOI [10.5281/zenodo.24069103](https://doi.org/10.5281/zenodo.24069103)
 - Reproduction kit: [gil-replication](https://github.com/iyulab/gil-replication)
