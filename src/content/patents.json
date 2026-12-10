@@ -1,0 +1,9 @@
+[
+  { "id": "10-2141840", "registered": "2020-07-31", "area": "industrial", "ko": "웹기반 관제 모니터링 통합 시스템", "en": "Integrated web-based monitoring system" },
+  { "id": "10-2141847", "registered": "2020-07-31", "area": "industrial", "ko": "웹기반 통합 관제 모니터링 방법", "en": "Integrated web-based monitoring method" },
+  { "id": "10-2147747", "registered": "2020-08-19", "area": "industrial", "ko": "관제 시스템에서의 모듈 상태 시각적 표시 장치 및 방법", "en": "Apparatus and method for visually displaying module status in a monitoring system" },
+  { "id": "10-2354546", "registered": "2022-01-19", "area": "industrial", "ko": "관제 계층 심도 가변 고장 진단 장치 및 방법", "en": "Fault diagnosis apparatus and method with variable monitoring-hierarchy depth" },
+  { "id": "10-2408497", "registered": "2022-06-08", "area": "industrial", "ko": "간트차트를 이용한 일정 관리 방법", "en": "Schedule management method using a Gantt chart" },
+  { "id": "10-2408501", "registered": "2022-06-08", "area": "industrial", "ko": "작업 공정의 스케쥴 최적화 방법", "en": "Method for optimizing the schedule of work processes" },
+  { "id": "10-2698341", "registered": "2024-08-20", "area": "industrial", "ko": "스마트 중계기를 이용한 설비 관리 장치 및 방법", "en": "Equipment management apparatus and method using a smart relay" }
+]

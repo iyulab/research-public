@@ -1,0 +1,14 @@
+{
+  "name": "research-iyulab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:preview": "node scripts/build-preview.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  }
+}

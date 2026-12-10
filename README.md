@@ -6,3 +6,22 @@ Source of the iyulab research site: research articles, explanations of published
 - Content under `src/content/`: CC BY 4.0 (`LICENSE-CONTENT`)
 
 Each research page links to its original source (DOI, patent publication or public repository) where one exists.
+
+## Build
+
+Requires Node.js 22.23 or later.
+
+```sh
+npm install
+npm run dev            # local development server
+npm run build          # public build into dist/ — only entries with an `approved` date
+npm run build:preview  # preview build into dist-preview/ — all entries, marked, noindex
+```
+
+## Content
+
+- `src/content/research/<slug>/<lang>.md` — one research page per question, one file per language (`ko`, `en`). The frontmatter schema is in `src/content.config.ts`.
+- `src/content/tech.json`, `src/content/patents.json` — published technology and registered patents.
+- `public/figures/<slug>/` — figures. Figures taken from a source keep its license in the caption.
+
+A page carries a publication date and an update date. When a change would make someone who relied on the earlier text wrong, add an entry to `updates`. A retracted page stays online with `retracted` set.

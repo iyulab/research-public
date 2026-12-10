@@ -1,0 +1,67 @@
+---
+import Base from "../layouts/Base.astro";
+import RowList from "../components/RowList.astro";
+import { T, AREAS, areaName, fmt, url, type Lang } from "../lib/i18n";
+import { rows, research, patents } from "../lib/data";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = T[lang];
+const items = await rows(lang);
+const featured = (await research(lang)).find((e) => e.data.has_page);
+const pts = await patents();
+const groups = (["report", "note", "tech"] as const).map((g) => [g, items.filter((i) => i.group === g).length] as const).filter(([, n]) => n > 0);
+const areaCount = (id: string) => items.filter((i) => i.area === id).length;
+const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area === id).length;
+---
+<Base lang={lang} path="/" nav={0} description={t.heroP}>
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow">{t.heroEyebrow}</div>
+    <h1>{t.hero}</h1>
+    <p>{t.heroP}</p>
+  </div></section>
+  <section class="wrap">
+    {featured && (
+      <div class="featured">
+        <div>
+          <div class="eyebrow">{t.latest}</div>
+          <h2><a href={url(lang, `/research/${featured.data.slug}/`)} style="text-decoration:none">{featured.data.title}</a></h2>
+          <p>{featured.data.summary}</p>
+          <div class="meta-line">
+            <span class="badge t-report">{t.t[featured.data.type]}</span>
+            <span>{fmt(featured.data.published)}</span>
+            <span>{areaName(lang, featured.data.areas[0])}</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href={url(lang, `/research/${featured.data.slug}/`)}>{t.read}</a>
+            {featured.data.cite_doi && <a class="btn ghost" href={`https://doi.org/${featured.data.cite_doi}`} target="_blank" rel="noopener">{t.source} ↗</a>}
+          </div>
+        </div>
+        <div class="fig">
+          <picture>
+            <source media="(max-width: 640px)" srcset={`/figures/${featured.data.slug}/concept-tall-${lang}.svg`} />
+            <img src={`/figures/${featured.data.slug}/concept-${lang}.svg`} alt="" width="640" height="300" style="width:100%;height:auto" />
+          </picture>
+        </div>
+      </div>
+    )}
+    <div class="section-h"><h2>{t.all}</h2></div>
+    <div data-filter-root>
+      <div class="filters" role="toolbar" aria-label={t.all}>
+        <button type="button" class="chip on" data-ft="all">{t.typeAll}</button>
+        {groups.map(([g, n]) => <button type="button" class="chip" data-ft={g}>{t.filterType[g]}<span class="n">{n}</span></button>)}
+        <span class="sep"></span>
+        <button type="button" class="chip on" data-fa="all">{t.areaAll}</button>
+        {AREAS.filter((a) => areaCount(a.id) > 0).map((a) => <button type="button" class="chip" data-fa={a.id}>{a[lang][0]}<span class="n">{areaCount(a.id)}</span></button>)}
+      </div>
+      <RowList lang={lang} items={items} filterable />
+    </div>
+    <div class="section-h"><h2>{t.areas}</h2></div>
+    <div class="areas">
+      {AREAS.filter((a) => areaTotal(a.id) > 0).map((a) => (
+        <a class="area" href={url(lang, `/areas/${a.id}/`)}>
+          <div class="cnt">{areaTotal(a.id)}</div><h3>{a[lang][0]}</h3><p>{a[lang][1]}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

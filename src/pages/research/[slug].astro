@@ -1,0 +1,11 @@
+---
+import Research from "../../views/Research.astro";
+import { research } from "../../lib/data";
+export async function getStaticPaths() {
+  const mine = (await research("ko")).filter((e) => e.data.has_page);
+  const other = new Set((await research("en")).filter((e) => e.data.has_page).map((e) => e.data.slug));
+  return mine.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, hasOther: other.has(entry.data.slug) } }));
+}
+const { entry, hasOther } = Astro.props;
+---
+<Research lang="ko" entry={entry} hasOther={hasOther} />

@@ -1,0 +1,66 @@
+---
+// Area, areas index, patents, technology, about and 404 views, selected by `view`.
+import Base from "../layouts/Base.astro";
+import RowList from "../components/RowList.astro";
+import PatentTable from "../components/PatentTable.astro";
+import { T, AREAS, url, type Lang } from "../lib/i18n";
+import { rows, patents } from "../lib/data";
+interface Props { lang: Lang; view: "area" | "areas" | "patents" | "technology" | "about" | "404"; area?: string }
+const { lang, view, area } = Astro.props;
+const t = T[lang];
+const all = await rows(lang);
+const pts = await patents();
+const a = AREAS.find((x) => x.id === area);
+const areaItems = all.filter((i) => i.area === area);
+const areaPts = pts.filter((p) => p.data.area === area);
+---
+{view === "area" && a && (
+  <Base lang={lang} title={a[lang][0]} description={a[lang][1]} path={`/areas/${a.id}/`} nav={1}>
+    <div class="wrap">
+      <div class="page-h"><div class="eyebrow">{t.areaH}</div><h1>{a[lang][0]}</h1><p>{a[lang][1]}</p></div>
+      {areaItems.length > 0 && <><div class="section-h"><h2>{t.inArea}</h2></div><RowList lang={lang} items={areaItems} /></>}
+      {areaPts.length > 0 && <><div class="section-h"><h2>{t.ptH}</h2></div><PatentTable lang={lang} items={areaPts} /></>}
+    </div>
+  </Base>
+)}
+{view === "areas" && (
+  <Base lang={lang} title={t.areaH} path="/areas/" nav={1}>
+    <div class="wrap">
+      <div class="page-h"><div class="eyebrow">{t.areas}</div><h1>{t.areaH}</h1></div>
+      <div class="areas">{AREAS.map((x) => <a class="area" href={url(lang, `/areas/${x.id}/`)}><h3>{x[lang][0]}</h3><p>{x[lang][1]}</p></a>)}</div>
+    </div>
+  </Base>
+)}
+{view === "patents" && (
+  <Base lang={lang} title={t.ptH} description={t.ptP} path="/patents/" nav={2}>
+    <div class="wrap">
+      <div class="page-h"><div class="eyebrow">{t.t.patent}</div><h1>{t.ptH}</h1><p>{t.ptP}</p></div>
+      {pts.length ? <PatentTable lang={lang} items={pts} /> : <div class="empty"><h3>{t.ptEmpty}</h3></div>}
+    </div>
+  </Base>
+)}
+{view === "technology" && (
+  <Base lang={lang} title={t.techH} description={t.techP} path="/technology/" nav={3}>
+    <div class="wrap">
+      <div class="page-h"><div class="eyebrow">{t.t.tech}</div><h1>{t.techH}</h1><p>{t.techP}</p></div>
+      <RowList lang={lang} items={all.filter((i) => i.group === "tech")} />
+    </div>
+  </Base>
+)}
+{view === "about" && (
+  <Base lang={lang} title={t.aboutH} path="/about/" nav={4}>
+    <div class="wrap">
+      <div class="page-h"><div class="eyebrow">{t.nav[4]}</div><h1>{t.aboutH}</h1></div>
+      <div class="prose" style="max-width:var(--read);padding:28px 0">{t.aboutP.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </Base>
+)}
+{view === "404" && (
+  <Base lang={lang} title={t.errH} path="/404/" alternate={false}>
+    <div class="wrap"><div class="empty" style="padding:120px 0">
+      <div class="eyebrow">404</div><h3 style="font-family:var(--serif);font-size:30px">{t.errH}</h3><div>{t.errP}</div>
+      <a class="btn" style="margin-top:18px" href={url(lang, "/")}>{t.home}</a>
+    </div></div>
+  </Base>
+)}
+

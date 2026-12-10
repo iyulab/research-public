@@ -16,13 +16,24 @@ outputs:
     date: 2026-12-09
     doi: "10.5281/zenodo.24994297"
   - kind: kit
+    date: 2026-12-09
     title: "Reproduction kit (Python · MIT)"
     doi: "10.5281/zenodo.24994297"
   - kind: preregistration
+    date: 2026-12-05
     title: "Pre-registration v0.3 (fixed 2026-12-05)"
     doi: "10.5281/zenodo.24994297"
 related_tech: [legateai]
 cite_doi: "10.5281/zenodo.24994297"
+bibtex: |
+  @techreport{jung2026promotion,
+    title       = {Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk},
+    author      = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung},
+    institution = {iyulab},
+    year        = {2026},
+    type        = {Technical report},
+    doi         = {10.5281/zenodo.24994297}
+  }
 ---
 
 ## In one sentence
@@ -34,6 +45,11 @@ We compared ten rules that decide **when an AI agent may settle a kind of decisi
 A common way to hand work to an AI agent is to have it ask a person every time at first, and to let it act alone once it has proven itself. The hard part is deciding **when it has proven itself**. Grant autonomy too early and an agent that is not good enough makes wrong decisions on its own; grant it too late and people keep checking forever.
 
 The report calls such a rule a **promotion gate**. A random sample of the agent's decisions is re-judged by a person who does **not see the agent's answer** (blind re-judgment). Once agreement has built up enough, the agent settles that kind of decision alone; after a disagreement, it goes back to asking.
+
+<figure class="concept">
+<picture><source media="(max-width: 640px)" srcset="/figures/promotion-gate/concept-tall-en.svg"><img src="/figures/promotion-gate/concept-en.svg" alt="Figure 1. A promotion gate. A random share of the agent's decisions is re-judged by a person who does not see the agent's answer; once agreement builds up the agent decides alone, and after a disagreement it goes back to asking." width="640" height="300"></picture>
+<figcaption>Figure 1. A promotion gate. A random share of the agent's decisions is re-judged by a person who does not see the agent's answer; once agreement builds up the agent decides alone, and after a disagreement it goes back to asking.</figcaption>
+</figure>
 
 ## How it was done
 
@@ -50,6 +66,11 @@ All results hold only under the synthetic conditions above.
 2. **«Which rule needs the least checking» depends on how you measure.** At matched risk, the median number of re-judgments needed to promote an agent with 95% agreement ranged from 48 (sequential probability ratio test, B3) to 170 (B7). But B3 failed to promote within 1,000 re-judgments in 13.6% of runs, so its mean, 177.5, is higher than the betting e-process (B4) at 65.2. The median and the mean order the rules differently.
 3. **The reviewer's condition changes the agreement the gate observes.** Inconsistency, inattention and non-response only shift the agreement the gate reads — an effect derived in the pre-registration before any simulation — but the shift can be large. When wrong decisions go unanswered more often, an agent below the bar can look qualified and be promoted.
 4. **Decisions that resemble each other raise the risk sharply.** When decisions in one work session tend to be right or wrong together (mean session length 50, intra-session correlation 0.2, constant re-judgment probability 20%), the risk that an agent with 80% agreement is promoted within 1,000 re-judgments rose for the matched rules B0–B8 from at most 0.0060 to between 0.0657 (B1) and 0.8450 (B7); under the specification's draw rule it was at most 0.0184. That such dependence raises risk was already known, from work on continuous sampling plans since the 1980s among others; this study computes its size for these rules.
+
+<figure>
+<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 2. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee (2026), CC BY 4.0." width="830" height="716" loading="lazy">
+<figcaption>Figure 2. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee (2026), CC BY 4.0.</figcaption>
+</figure>
 
 ## What the study does not claim
 

@@ -1,0 +1,44 @@
+import { getCollection } from "astro:content";
+import type { Lang } from "./i18n";
+
+// Publication gate: the public build carries only entries with an `approved` date.
+// The preview build (RESEARCH_PREVIEW=1) also carries the rest, marked on the page.
+export const PREVIEW = process.env.RESEARCH_PREVIEW === "1";
+const visible = (e: { data: { approved?: Date } }) => PREVIEW || !!e.data.approved;
+
+export async function research(lang: Lang) {
+  const all = await getCollection("research", (e) => e.data.lang === lang && visible(e));
+  return all.sort((a, b) => +b.data.published - +a.data.published);
+}
+
+export async function tech() {
+  return (await getCollection("tech", visible)).sort((a, b) => +b.data.date - +a.data.date);
+}
+
+export async function patents() {
+  return (await getCollection("patents", visible)).sort((a, b) => +b.data.registered - +a.data.registered);
+}
+
+export type Row = {
+  key: string; kind: string; group: "report" | "note" | "tech"; date: Date; area: string;
+  title: string; summary: string; href: string; external: boolean; doi?: string; repo?: string; pending: boolean;
+};
+
+export async function rows(lang: Lang): Promise<Row[]> {
+  const base = lang === "en" ? "/en" : "";
+  const r = (await research(lang)).map((e) => {
+    const d = e.data;
+    const external = !d.has_page;
+    return {
+      key: d.slug, kind: d.type, group: d.type === "research-note" ? "note" : "report", date: d.published, area: d.areas[0],
+      title: d.title, summary: d.summary,
+      href: external ? `https://doi.org/${d.cite_doi}` : `${base}/research/${d.slug}/`,
+      external, doi: d.cite_doi, pending: !d.approved,
+    } satisfies Row;
+  });
+  const t = (await tech()).map((e) => ({
+    key: e.data.id, kind: "tech", group: "tech", date: e.data.date, area: e.data.area,
+    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, pending: !e.data.approved,
+  } satisfies Row));
+  return [...r, ...t].sort((a, b) => +b.date - +a.date);
+}

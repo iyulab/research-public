@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" role="img" aria-label="A promotion gate" font-family="Pretendard, Inter, system-ui, -apple-system, Segoe UI, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15">
+<title>A promotion gate</title>
+<rect width="640" height="300" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#3a3a3a"/></marker></defs>
+<g fill="none" stroke="#3a3a3a" stroke-width="1.4">
+<rect x="10" y="120" width="140" height="56" rx="8" fill="#fff"/><rect x="215" y="112" width="170" height="72" rx="8" fill="#fff"/><rect x="445" y="120" width="130" height="56" rx="8" fill="#fff"/>
+<rect x="445" y="14" width="150" height="50" rx="8" fill="#e9eef9" stroke="#1c3d8f"/><rect x="445" y="234" width="150" height="50" rx="8" fill="#fff6df" stroke="#e8c96a"/>
+<path d="M150 148H211" marker-end="url(#ar)"/><path d="M385 148H441" marker-end="url(#ar)"/><path d="M510 120V68" marker-end="url(#ar)"/><path d="M510 176V230" marker-end="url(#ar)"/>
+<path d="M445 259H80V180" stroke-dasharray="5 4" marker-end="url(#ar)"/></g>
+<g fill="#151515" text-anchor="middle">
+<text x="80" y="153">Agent decides</text><text x="182" y="104" font-size="12.5" fill="#6b6b6b">Random share drawn</text>
+<text x="300" y="143">Person re-judges</text><text x="300" y="164" font-size="12.5" fill="#6b6b6b">without seeing the answer</text><text x="510" y="153">Agreement record</text>
+<text x="518" y="98" font-size="12.5" fill="#6b6b6b" text-anchor="start">Enough agreement</text><text x="520" y="45" fill="#1c3d8f" font-weight="600">Decides alone</text>
+<text x="518" y="208" font-size="12.5" fill="#6b6b6b" text-anchor="start">A disagreement</text><text x="520" y="265">Back to asking</text></g></svg>

@@ -1,0 +1,59 @@
+---
+import "../styles/site.css";
+import { T, url, type Lang } from "../lib/i18n";
+import { PREVIEW } from "../lib/data";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  path: string; // language-neutral path, e.g. "/research/promotion-gate/"
+  nav?: number; // index of the active main-nav item
+  alternate?: boolean; // whether the other language has this page
+}
+const { lang, title, description, path, nav = -1, alternate = true } = Astro.props;
+const t = T[lang];
+const other: Lang = lang === "ko" ? "en" : "ko";
+const fullTitle = title ? `${title} — ${t.site}` : t.site;
+const canonical = new URL(url(lang, path), Astro.site).href;
+const navPaths = ["/", "/areas/", "/patents/", "/technology/", "/about/"];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang={other} href={new URL(url(other, path), Astro.site).href} />}
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <meta property="og:title" content={title ?? t.site} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:type" content={title ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"} />
+    {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === "ko" ? "본문으로" : "Skip to content"}</a>
+    {PREVIEW && <div class="preview-bar">{t.preview}</div>}
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={url(lang, "/")}><b>iyulab</b><span>Research</span></a>
+        <nav class="main" aria-label={lang === "ko" ? "주 메뉴" : "Main"}>
+          {t.nav.map((n, k) => <a href={url(lang, navPaths[k])} class={k === nav ? "on" : undefined} aria-current={k === nav ? "page" : undefined}>{n}</a>)}
+        </nav>
+        <div class="lang">
+          <a class={"lang-b" + (lang === "ko" ? " on" : "")} href={alternate || lang === "ko" ? url("ko", path) : "/"} hreflang="ko" lang="ko">{T.ko.langName}</a>
+          <a class={"lang-b" + (lang === "en" ? " on" : "")} href={alternate || lang === "en" ? url("en", path) : "/en/"} hreflang="en" lang="en">{T.en.langName}</a>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site">
+      <div class="wrap"><div>{t.footL}</div><div><a href="https://iyulab.com">{t.footR}</a></div></div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+import { defineCollection } from "astro:content";
+import { glob, file } from "astro/loaders";
+import { z } from "astro/zod";
+
+const lang = z.enum(["ko", "en"]);
+const area = z.enum(["ai-oversight", "automl", "knowledge", "industrial"]);
+
+// One research page per question; one file per language (<slug>/<lang>.md).
+// A page is published only when `approved` (the date the publication reviewer approved it) is set.
+const research = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/research", generateId: ({ entry }) => entry.replace(/\.md$/, "") }),
+  schema: z.object({
+    slug: z.string(),
+    lang,
+    title: z.string(),
+    summary: z.string(),
+    type: z.enum(["research-note", "technical-report", "preprint", "paper"]),
+    status: z.string().optional(),
+    published: z.coerce.date(),
+    updated: z.coerce.date(),
+    approved: z.coerce.date().optional(),
+    retracted: z.object({ date: z.coerce.date(), reason: z.string() }).optional(),
+    updates: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
+    areas: z.array(area),
+    authors: z.array(z.string()).default([]),
+    affiliation: z.string().optional(),
+    outputs: z
+      .array(z.object({ kind: z.string(), title: z.string(), date: z.coerce.date().optional(), doi: z.string().optional(), url: z.string().optional() }))
+      .default([]),
+    related_tech: z.array(z.string()).default([]),
+    cite_doi: z.string().optional(),
+    bibtex: z.string().optional(),
+    has_page: z.boolean().default(true),
+  }),
+});
+
+const tech = defineCollection({
+  loader: file("./src/content/tech.json"),
+  schema: z.object({
+    id: z.string(),
+    date: z.coerce.date(),
+    area,
+    repo: z.string().url(),
+    approved: z.coerce.date().optional(),
+    ko: z.object({ title: z.string(), summary: z.string() }),
+    en: z.object({ title: z.string(), summary: z.string() }),
+  }),
+});
+
+const patents = defineCollection({
+  loader: file("./src/content/patents.json"),
+  schema: z.object({
+    id: z.string(),
+    registered: z.coerce.date(),
+    area,
+    approved: z.coerce.date().optional(),
+    ko: z.string(),
+    en: z.string(),
+  }),
+});
+
+export const collections = { research, tech, patents };

@@ -1,0 +1,80 @@
+---
+import { T, areaName, fmt, type Lang } from "../lib/i18n";
+import type { Row } from "../lib/data";
+interface Props { lang: Lang; items: Row[]; filterable?: boolean; page?: number }
+const { lang, items, filterable = false, page = 12 } = Astro.props;
+const t = T[lang];
+const yearSep = items.length > page;
+let lastYear = "";
+---
+<ul class="list" data-list data-page={page}>
+  {items.map((i) => {
+    const y = String(i.date.getUTCFullYear());
+    const sep = yearSep && y !== lastYear;
+    lastYear = y;
+    const badgeClass = i.kind === "tech" ? "t-tech" : i.kind === "research-note" ? "t-note" : i.kind === "paper" ? "t-paper" : "t-report";
+    return (
+      <>
+        {sep && <li class="year" data-year={y}>{y}</li>}
+        <li class="row" data-group={i.group} data-area={i.area} data-y={y}>
+          <div class="date">{fmt(i.date)}</div>
+          <div>
+            <span class={`badge ${badgeClass}`}>{t.t[i.kind]}</span>
+            {i.pending && <span class="pending-tag">{lang === "ko" ? "승인 전" : "Not approved"}</span>}
+            <h3><a href={i.href} target={i.external ? "_blank" : undefined} rel={i.external ? "noopener" : undefined}>{i.title}</a></h3>
+            <p>{i.summary}</p>
+          </div>
+          <div class="side">
+            {areaName(lang, i.area)}
+            {i.doi && <a href={`https://doi.org/${i.doi}`} target="_blank" rel="noopener">DOI {i.doi}</a>}
+            {i.repo && <a href={i.repo} target="_blank" rel="noopener">{t.repo} ↗</a>}
+          </div>
+        </li>
+      </>
+    );
+  })}
+</ul>
+{filterable && (
+  <div class="empty" data-empty hidden>
+    <h3>{t.emptyH}</h3><div>{t.emptyP}</div>
+    <button class="btn ghost" type="button" data-reset>{t.reset}</button>
+  </div>
+)}
+<div class="more" data-more-wrap hidden><button class="btn ghost" type="button" data-more>{t.more}</button></div>
+
+<script>
+  // Filtering and paging over server-rendered rows; without JS every row stays visible.
+  for (const list of document.querySelectorAll<HTMLElement>("[data-list]")) {
+    const page = Number(list.dataset.page || 12);
+    const root = list.parentElement!;
+    const rows = [...list.querySelectorAll<HTMLElement>(".row")];
+    const years = [...list.querySelectorAll<HTMLElement>(".year")];
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
+    const moreWrap = root.querySelector<HTMLElement>("[data-more-wrap]")!;
+    const moreBtn = moreWrap.querySelector<HTMLButtonElement>("[data-more]")!;
+    const label = moreBtn.textContent!;
+    const st = { group: "all", area: "all", shown: page };
+    const apply = () => {
+      const match = rows.filter((r) => (st.group === "all" || r.dataset.group === st.group) && (st.area === "all" || r.dataset.area === st.area));
+      rows.forEach((r) => (r.hidden = true));
+      match.slice(0, st.shown).forEach((r) => (r.hidden = false));
+      years.forEach((y) => (y.hidden = !match.slice(0, st.shown).some((r) => r.dataset.y === y.dataset.year)));
+      if (empty) empty.hidden = match.length > 0;
+      moreWrap.hidden = match.length <= st.shown;
+      moreBtn.textContent = `${label} (${Math.max(0, match.length - st.shown)})`;
+      root.querySelectorAll<HTMLButtonElement>("[data-ft]").forEach((b) => b.classList.toggle("on", b.dataset.ft === st.group));
+      root.querySelectorAll<HTMLButtonElement>("[data-fa]").forEach((b) => b.classList.toggle("on", b.dataset.fa === st.area));
+    };
+    root.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest("button");
+      if (!b) return;
+      if (b.dataset.ft) { st.group = b.dataset.ft; st.shown = page; }
+      else if (b.dataset.fa) { st.area = b.dataset.fa; st.shown = page; }
+      else if (b.hasAttribute("data-reset")) { st.group = "all"; st.area = "all"; st.shown = page; }
+      else if (b.hasAttribute("data-more")) { st.shown += page; }
+      else return;
+      apply();
+    });
+    apply();
+  }
+</script>

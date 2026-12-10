@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
+import { tech } from "../lib/data";
+interface Props { lang: Lang; entry: CollectionEntry<"research">; hasOther: boolean }
+const { lang, entry, hasOther } = Astro.props;
+const d = entry.data;
+const t = T[lang];
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const techs = (await tech()).filter((x) => d.related_tech.includes(x.data.id));
+const peer = d.type === "paper";
+const short = d.authors.map((a) => a.split(",")[0]).join(", ");
+const year = d.published.getUTCFullYear();
+const kindLabel = (k: string) => ({
+  "technical-report": lang === "ko" ? "기술보고서" : "Technical report",
+  kit: lang === "ko" ? "재현 키트" : "Reproduction kit",
+  preregistration: lang === "ko" ? "사전 등록" : "Pre-registration",
+  preprint: lang === "ko" ? "프리프린트" : "Preprint",
+  paper: lang === "ko" ? "논문" : "Paper",
+}[k] ?? k);
+---
+<Base lang={lang} title={d.title} description={d.summary} path={`/research/${d.slug}/`} nav={0} alternate={hasOther}>
+  <div class="wrap">
+    <div class="art-head">
+      <div class="crumb"><a href={url(lang, "/")}>{t.nav[0]}</a> · <a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></div>
+      <div style="margin-top:14px">
+        <span class="badge t-report">{t.t[d.type]}</span>
+        {!peer && <span class="badge">{t.notReviewed}</span>}
+        {!d.approved && <span class="pending-tag">{lang === "ko" ? "공개 승인 전" : "Not approved for publication"}</span>}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="dek">{d.summary}</p>
+      {d.authors.length > 0 && <div class="authors">{d.authors.join(" · ")}{d.affiliation && ` — ${d.affiliation}`}</div>}
+      <div class="meta-line" style="margin-top:8px">
+        <span>{t.published} <time datetime={fmt(d.published)}>{fmt(d.published)}</time></span>
+        <span>{t.updated} <time datetime={fmt(d.updated)}>{fmt(d.updated)}</time></span>
+      </div>
+      <div class="actions">
+        {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readSrc} ↗</a>}
+        {d.bibtex && <a class="btn ghost" href="#cite">{t.cite}</a>}
+      </div>
+      {d.updates.length > 0 && (
+        <div class="notes"><b>{t.notesH}</b>
+          <ul>{d.updates.map((u) => <li><time datetime={fmt(u.date)}>{fmt(u.date)}</time> — {u.note}</li>)}</ul>
+        </div>
+      )}
+    </div>
+    <div class="art">
+      <nav class="toc" aria-label={t.toc}>
+        <div class="eyebrow">{t.toc}</div>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
+      </nav>
+      <article class="prose">
+        {d.retracted && (
+          <div class="retract"><b>{t.retractH}</b><div><time datetime={fmt(d.retracted.date)}>{fmt(d.retracted.date)}</time> — {d.retracted.reason} {t.retractKeep}</div></div>
+        )}
+        <Content />
+        {d.bibtex && (
+          <section class="cite" id="cite">
+            <h2>{t.cite}</h2>
+            <pre>{d.bibtex.trim()}</pre>
+            <button class="btn ghost" type="button" data-copy data-done={t.copied}>{t.copy}</button>
+          </section>
+        )}
+        <div class="contact" set:html={t.contact} />
+      </article>
+      <aside class="aside">
+        {d.outputs.length > 0 && (
+          <div class="card"><h4>{t.outputs}</h4>
+            <ul class="outputs">
+              {[...d.outputs].sort((a, b) => +(a.date ?? 0) - +(b.date ?? 0)).map((o) => (
+                <li>{o.date && <div class="when">{fmt(o.date)}</div>}
+                  <a href={o.doi ? `https://doi.org/${o.doi}` : o.url} target="_blank" rel="noopener">{["technical-report", "preprint", "paper"].includes(o.kind) ? `${kindLabel(o.kind)} (DOI)` : o.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {d.cite_doi && (
+          <div class="card"><h4>{t.cite}</h4>
+            <div>{short} ({year}). {t.t[d.type]}, {d.affiliation}. doi:{d.cite_doi}</div>
+            {d.bibtex && <a href="#cite" style="display:inline-block;margin-top:6px">BibTeX ↓</a>}
+          </div>
+        )}
+        {techs.map((x) => (
+          <div class="card"><h4>{t.relTech}</h4>
+            <a href={x.data.repo} target="_blank" rel="noopener"><b>{x.data[lang].title.split(" — ")[0]}</b> ↗</a>
+            <div style="margin-top:4px">{x.data[lang].summary}</div>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")];
+  if (links.length) {
+    const obs = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) links.forEach((l) => l.classList.toggle("on", l.dataset.toc === en.target.id));
+    }), { rootMargin: "-80px 0px -70% 0px" });
+    links.forEach((l) => { const el = document.getElementById(l.dataset.toc!); if (el) obs.observe(el); });
+  }
+  document.querySelector<HTMLButtonElement>("[data-copy]")?.addEventListener("click", async (e) => {
+    const b = e.currentTarget as HTMLButtonElement;
+    await navigator.clipboard?.writeText(b.previousElementSibling?.textContent ?? "");
+    b.textContent = b.dataset.done ?? "";
+  });
+</script>
