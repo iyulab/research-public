@@ -51,6 +51,7 @@ const patents = defineCollection({
   loader: file("./src/content/patents.json"),
   schema: z.object({
     id: z.string(),
+    application: z.string().regex(/^10\d{11}$/),
     registered: z.coerce.date(),
     area,
     approved: z.coerce.date().optional(),

@@ -4,13 +4,17 @@ import { T, areaName, fmt, type Lang } from "../lib/i18n";
 interface Props { lang: Lang; items: CollectionEntry<"patents">[] }
 const { lang, items } = Astro.props;
 const t = T[lang];
+// Korean readers get the official KIPRIS record (DOI by application number);
+// English readers get Google Patents, which carries an English translation.
+const href = (p: CollectionEntry<"patents">) =>
+  lang === "ko" ? `https://doi.org/10.8080/${p.data.application}` : `https://patents.google.com/patent/KR${p.data.id.replace("-", "")}B1/en`;
 ---
 <table class="pt">
   <thead><tr>{t.ptCols.map((c) => <th>{c}</th>)}</tr></thead>
   <tbody>
     {items.map((p) => (
       <tr>
-        <td>{p.data[lang]}</td>
+        <td><a href={href(p)} target="_blank" rel="noopener">{p.data[lang]} ↗</a></td>
         <td class="num">{p.data.id}</td>
         <td class="num"><time datetime={fmt(p.data.registered)}>{fmt(p.data.registered)}</time></td>
         <td>{areaName(lang, p.data.area)}</td>
