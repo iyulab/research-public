@@ -173,3 +173,5 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .prose,.diagram{min-width:0;max-width:100%}
 @media (max-width:640px){.dg-comparison>div{overflow-x:auto;-webkit-overflow-scrolling:touch}.dg-comparison svg{min-width:540px;max-height:none;margin:0}}
 .pt-co{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.hero p.hero-link{font-size:15px;margin-top:16px}
+.foot-links{display:flex;gap:18px}
