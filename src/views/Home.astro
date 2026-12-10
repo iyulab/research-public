@@ -9,7 +9,6 @@ const t = T[lang];
 const items = await rows(lang);
 const featured = (await research(lang)).find((e) => e.data.has_page);
 const pts = await patents();
-const groups = (["report", "note", "tech"] as const).map((g) => [g, items.filter((i) => i.group === g).length] as const).filter(([, n]) => n > 0);
 const areaCount = (id: string) => items.filter((i) => i.area === id).length;
 const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area === id).length;
 ---
@@ -27,7 +26,6 @@ const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area 
           <h2><a href={url(lang, `/research/${featured.data.slug}/`)} style="text-decoration:none">{featured.data.title}</a></h2>
           <p>{featured.data.summary}</p>
           <div class="meta-line">
-            <span class="badge t-report">{t.t[featured.data.type]}</span>
             <span>{fmt(featured.data.published)}</span>
             <span>{areaName(lang, featured.data.areas[0])}</span>
           </div>
@@ -36,20 +34,14 @@ const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area 
             {featured.data.cite_doi && <a class="btn ghost" href={`https://doi.org/${featured.data.cite_doi}`} target="_blank" rel="noopener">{t.source} ↗</a>}
           </div>
         </div>
-        <div class="fig">
-          <picture>
-            <source media="(max-width: 640px)" srcset={`/figures/${featured.data.slug}/concept-tall-${lang}.svg`} />
-            <img src={`/figures/${featured.data.slug}/concept-${lang}.svg`} alt="" width="640" height="300" style="width:100%;height:auto" />
-          </picture>
-        </div>
+        <a class="cover" href={url(lang, `/research/${featured.data.slug}/`)} tabindex="-1" aria-hidden="true">
+          <img src={`/covers/${featured.data.slug}.svg`} alt="" width="1600" height="900" />
+        </a>
       </div>
     )}
     <div class="section-h"><h2>{t.all}</h2></div>
     <div data-filter-root>
       <div class="filters" role="toolbar" aria-label={t.all}>
-        <button type="button" class="chip on" data-ft="all">{t.typeAll}</button>
-        {groups.map(([g, n]) => <button type="button" class="chip" data-ft={g}>{t.filterType[g]}<span class="n">{n}</span></button>)}
-        <span class="sep"></span>
         <button type="button" class="chip on" data-fa="all">{t.areaAll}</button>
         {AREAS.filter((a) => areaCount(a.id) > 0).map((a) => <button type="button" class="chip" data-fa={a.id}>{a[lang][0]}<span class="n">{areaCount(a.id)}</span></button>)}
       </div>

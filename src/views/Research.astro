@@ -10,7 +10,6 @@ const t = T[lang];
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 const techs = (await tech()).filter((x) => d.related_tech.includes(x.data.id));
-const peer = d.type === "paper";
 const short = d.authors.map((a) => a.split(",")[0]).join(", ");
 const year = d.published.getUTCFullYear();
 const kindLabel = (k: string) => ({
@@ -25,22 +24,20 @@ const kindLabel = (k: string) => ({
   <div class="wrap">
     <div class="art-head">
       <div class="crumb"><a href={url(lang, "/")}>{t.nav[0]}</a> · <a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></div>
-      <div style="margin-top:14px">
-        <span class="badge t-report">{t.t[d.type]}</span>
-        {!peer && <span class="badge">{t.notReviewed}</span>}
-        {!d.approved && <span class="pending-tag">{lang === "ko" ? "공개 승인 전" : "Not approved for publication"}</span>}
-      </div>
       <h1>{d.title}</h1>
       <p class="dek">{d.summary}</p>
       {d.authors.length > 0 && <div class="authors">{d.authors.join(" · ")}{d.affiliation && ` — ${d.affiliation}`}</div>}
-      <div class="meta-line" style="margin-top:8px">
-        <span>{t.published} <time datetime={fmt(d.published)}>{fmt(d.published)}</time></span>
-        <span>{t.updated} <time datetime={fmt(d.updated)}>{fmt(d.updated)}</time></span>
-      </div>
       <div class="actions">
-        {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readSrc} ↗</a>}
+        {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
         {d.bibtex && <a class="btn ghost" href="#cite">{t.cite}</a>}
       </div>
+      <img class="art-cover" src={`/covers/${d.slug}.svg`} alt="" width="1600" height="900" />
+      <dl class="facts">
+        <div><dt>{t.published}</dt><dd><time datetime={fmt(d.published)}>{fmt(d.published)}</time></dd></div>
+        {+d.updated !== +d.published && <div><dt>{t.updated}</dt><dd><time datetime={fmt(d.updated)}>{fmt(d.updated)}</time></dd></div>}
+        <div><dt>{t.areaLabel}</dt><dd><a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></dd></div>
+        <div><dt>{t.sourceLabel}</dt><dd>{t.t[d.type]}</dd></div>
+      </dl>
       {d.updates.length > 0 && (
         <div class="notes"><b>{t.notesH}</b>
           <ul>{d.updates.map((u) => <li><time datetime={fmt(u.date)}>{fmt(u.date)}</time> — {u.note}</li>)}</ul>

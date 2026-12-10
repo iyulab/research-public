@@ -21,7 +21,7 @@ export async function patents() {
 
 export type Row = {
   key: string; kind: string; group: "report" | "note" | "tech"; date: Date; area: string;
-  title: string; summary: string; href: string; external: boolean; doi?: string; repo?: string; pending: boolean;
+  title: string; summary: string; href: string; external: boolean; doi?: string; repo?: string; cover: string;
 };
 
 export async function rows(lang: Lang): Promise<Row[]> {
@@ -33,12 +33,12 @@ export async function rows(lang: Lang): Promise<Row[]> {
       key: d.slug, kind: d.type, group: d.type === "research-note" ? "note" : "report", date: d.published, area: d.areas[0],
       title: d.title, summary: d.summary,
       href: external ? `https://doi.org/${d.cite_doi}` : `${base}/research/${d.slug}/`,
-      external, doi: d.cite_doi, pending: !d.approved,
+      external, doi: d.cite_doi, cover: `/covers/${d.slug}.svg`,
     } satisfies Row;
   });
   const t = (await tech()).map((e) => ({
     key: e.data.id, kind: "tech", group: "tech", date: e.data.date, area: e.data.area,
-    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, pending: !e.data.approved,
+    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, cover: `/covers/${e.data.id}.svg`,
   } satisfies Row));
   return [...r, ...t].sort((a, b) => +b.date - +a.date);
 }

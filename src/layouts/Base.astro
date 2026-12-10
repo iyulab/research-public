@@ -16,7 +16,7 @@ const t = T[lang];
 const other: Lang = lang === "ko" ? "en" : "ko";
 const fullTitle = title ? `${title} — ${t.site}` : t.site;
 const canonical = new URL(url(lang, path), Astro.site).href;
-const navPaths = ["/", "/areas/", "/patents/", "/technology/", "/about/"];
+const navPaths = ["/", "/areas/", "/patents/", "/technology/"];
 ---
 <!doctype html>
 <html lang={lang}>

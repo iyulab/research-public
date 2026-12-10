@@ -10,7 +10,7 @@ const t = T[lang];
   <tbody>
     {items.map((p) => (
       <tr>
-        <td>{p.data[lang]}{!p.data.approved && <span class="pending-tag">{lang === "ko" ? "승인 전" : "Not approved"}</span>}</td>
+        <td>{p.data[lang]}</td>
         <td class="num">{p.data.id}</td>
         <td class="num"><time datetime={fmt(p.data.registered)}>{fmt(p.data.registered)}</time></td>
         <td>{areaName(lang, p.data.area)}</td>

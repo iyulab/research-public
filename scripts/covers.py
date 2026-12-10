@@ -1,0 +1,186 @@
+"""Generate the cover illustrations in public/covers/.
+
+Each cover is an abstract picture of the idea behind one entry, drawn from a fixed seed
+so that rebuilding gives the same file. Run: python scripts/covers.py
+"""
+import math
+import random
+from pathlib import Path
+
+W, H = 1600, 900
+BG = "#ece6da"
+INK = "#1d1d1b"
+NAVY = "#1c3d8f"
+OCHRE = "#d9a441"
+RUST = "#c4552d"
+SOFT = "#c9bfac"
+OUT = Path(__file__).resolve().parent.parent / "public" / "covers"
+
+
+def svg(body: str, bg: str = BG) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
+        f'<rect width="{W}" height="{H}" fill="{bg}"/>{body}</svg>\n'
+    )
+
+
+def promotion_gate() -> str:
+    """Decisions over time; a random share is re-checked blind; agreement opens the gate,
+    a disagreement sends the agent back to asking."""
+    r = random.Random(7)
+    cols, rows = 46, 22
+    x0, y0, dx, dy = 110, 120, 30.5, 30.5
+    gate, slip, reopen = 21, 31, 38
+    out = []
+    out.append(f'<rect x="{x0 + gate * dx - 22}" y="70" width="14" height="{rows * dy + 70}" fill="{OCHRE}" opacity=".85"/>')
+    out.append(f'<rect x="{x0 + reopen * dx - 22}" y="70" width="14" height="{rows * dy + 70}" fill="{OCHRE}" opacity=".85"/>')
+    for c in range(cols):
+        alone = gate <= c < slip or c >= reopen
+        for k in range(rows):
+            x, y = x0 + c * dx, y0 + k * dy
+            sampled = r.random() < (0.16 if not alone else 0.06)
+            if c == slip and k == 9:
+                out.append(f'<circle cx="{x}" cy="{y}" r="11" fill="{RUST}"/>')
+                out.append(f'<circle cx="{x}" cy="{y}" r="20" fill="none" stroke="{RUST}" stroke-width="2.5"/>')
+                continue
+            if alone:
+                out.append(f'<circle cx="{x}" cy="{y}" r="8" fill="{NAVY}"/>')
+            else:
+                out.append(f'<circle cx="{x}" cy="{y}" r="7.5" fill="none" stroke="{INK}" stroke-width="2"/>')
+            if sampled:
+                col = BG if alone else NAVY
+                out.append(f'<circle cx="{x}" cy="{y}" r="3.2" fill="{col}"/>')
+    return svg("".join(out))
+
+
+def code_list_revision() -> str:
+    """Rows of codes that line up until a revision, then drift out of register."""
+    r = random.Random(11)
+    out = []
+    rev = 860
+    alarm = 1080
+    for k in range(26):
+        y = 90 + k * 28.5
+        x = 80
+        drift = 0.0
+        while x < W - 80:
+            w = r.choice([18, 26, 34, 48, 62])
+            if x < rev:
+                col = NAVY if r.random() < 0.8 else SOFT
+                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="11" rx="5.5" fill="{col}"/>')
+            else:
+                drift += r.uniform(-1.4, 1.6)
+                bad = r.random() < min(0.85, (x - rev) / 700)
+                col = RUST if bad else NAVY
+                out.append(f'<rect x="{x:.1f}" y="{y + drift:.1f}" width="{w}" height="11" rx="5.5" fill="{col}" opacity="{0.9 if bad else 0.55}"/>')
+            x += w + r.choice([8, 10, 14])
+    out.append(f'<line x1="{rev - 6}" y1="50" x2="{rev - 6}" y2="{H - 50}" stroke="{INK}" stroke-width="3" stroke-dasharray="10 9"/>')
+    out.append(f'<circle cx="{alarm}" cy="60" r="16" fill="{OCHRE}"/><line x1="{alarm}" y1="76" x2="{alarm}" y2="{H - 50}" stroke="{OCHRE}" stroke-width="3"/>')
+    return svg("".join(out))
+
+
+def legateai() -> str:
+    """Rings of autonomy: small decisions close to the centre are taken alone;
+    larger ones further out branch into options brought back to a person."""
+    r = random.Random(3)
+    cx, cy = 420, 760
+    out = []
+    for i, rad in enumerate([180, 330, 480, 640, 820, 1010]):
+        out.append(f'<circle cx="{cx}" cy="{cy}" r="{rad}" fill="none" stroke="{SOFT}" stroke-width="2"/>')
+        n = 6 + i * 5
+        for j in range(n):
+            a = math.radians(-90 + (j + r.random() * 0.6) * (90 / n) + 2)
+            x, y = cx + rad * math.cos(a) * 1.0, cy + rad * math.sin(a)
+            if x > W - 30 or y < 30:
+                continue
+            if i < 3:
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{9 - i}" fill="{NAVY}"/>')
+            else:
+                out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="10" fill="none" stroke="{INK}" stroke-width="2.4"/>')
+                if r.random() < 0.55:
+                    for b in (-1, 0, 1):
+                        ab = a + b * 0.05
+                        x2, y2 = cx + (rad + 70) * math.cos(ab), cy + (rad + 70) * math.sin(ab)
+                        if x2 < W - 20 and y2 > 20:
+                            out.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{OCHRE}" stroke-width="2.4"/>')
+                            out.append(f'<circle cx="{x2:.1f}" cy="{y2:.1f}" r="5" fill="{OCHRE}"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="34" fill="{INK}"/>')
+    return svg("".join(out))
+
+
+def mloop() -> str:
+    """A table of values on the left is drawn into a fitted curve on the right."""
+    r = random.Random(5)
+    out = []
+    for c in range(9):
+        for k in range(20):
+            v = r.random()
+            col = NAVY if v > 0.66 else (OCHRE if v > 0.4 else SOFT)
+            out.append(f'<rect x="{90 + c * 34}" y="{110 + k * 34}" width="24" height="24" rx="3" fill="{col}"/>')
+    pts = []
+    for i in range(240):
+        t = i / 239 * 2 * math.pi
+        x = 1080 + 340 * math.cos(t) + 40 * math.cos(2 * t)
+        y = 450 + 260 * math.sin(t) + 70 * math.sin(2 * t)
+        pts.append((x, y))
+    d = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + " Z"
+    out.append(f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="3"/>')
+    for i in range(140):
+        x, y = pts[r.randrange(len(pts))]
+        x += r.gauss(0, 26)
+        y += r.gauss(0, 26)
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{NAVY}" opacity=".75"/>')
+    for k in range(20):
+        if r.random() < 0.6:
+            y = 122 + k * 34
+            tx, ty = pts[r.randrange(len(pts))]
+            out.append(f'<path d="M412,{y} C 600,{y} 620,{ty:.1f} {tx:.1f},{ty:.1f}" fill="none" stroke="{OCHRE}" stroke-width="1.8" opacity=".8"/>')
+    return svg("".join(out))
+
+
+def formology() -> str:
+    """Fields of a paper form on the left keep their relationships as a model on the right."""
+    r = random.Random(9)
+    out = [f'<rect x="110" y="90" width="520" height="720" fill="#f7f3ea" stroke="{INK}" stroke-width="3"/>']
+    fields = []
+    y = 140
+    while y < 760:
+        x = 150
+        h = r.choice([34, 34, 56])
+        while x < 590:
+            w = r.choice([90, 130, 180, 220])
+            if x + w > 590:
+                w = 590 - x
+            if w < 60:
+                break
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{SOFT}" stroke-width="2.4"/>')
+            fields.append((x + w / 2, y + h / 2))
+            x += w + 12
+        y += h + 16
+    nodes = [(980, 220), (1260, 170), (1400, 420), (1150, 470), (900, 610), (1240, 720), (1460, 690)]
+    edges = [(0, 1), (0, 3), (1, 2), (3, 2), (3, 4), (3, 5), (5, 6), (2, 6)]
+    for a, b in edges:
+        (x1, y1), (x2, y2) = nodes[a], nodes[b]
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="3"/>')
+    for i, f in enumerate(r.sample(fields, min(14, len(fields)))):
+        nx, ny = nodes[i % len(nodes)]
+        out.append(f'<path d="M{f[0]:.0f},{f[1]:.0f} C 760,{f[1]:.0f} 780,{ny} {nx},{ny}" fill="none" stroke="{OCHRE}" stroke-width="1.8" opacity=".85"/>')
+        out.append(f'<circle cx="{f[0]:.0f}" cy="{f[1]:.0f}" r="5" fill="{OCHRE}"/>')
+    for i, (x, y) in enumerate(nodes):
+        out.append(f'<rect x="{x - 46}" y="{y - 30}" width="92" height="60" rx="8" fill="{NAVY if i % 3 else INK}"/>')
+    return svg("".join(out))
+
+
+COVERS = {
+    "promotion-gate": promotion_gate,
+    "code-list-revision": code_list_revision,
+    "legateai": legateai,
+    "mloop": mloop,
+    "formology": formology,
+}
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, fn in COVERS.items():
+        (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
+        print(name)
