@@ -1,10 +1,11 @@
 // Public site: static assets only, no script.
-// No route and no workers.dev address until launch; the custom domain is added then.
+// Served only on its custom domain.
 {
   "name": "research-iyulab",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "research.iyulab.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
