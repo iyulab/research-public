@@ -4,6 +4,7 @@ Source of the iyulab research site: research articles, explanations of published
 
 - Site code: MIT (`LICENSE`)
 - Content under `src/content/`: CC BY 4.0 (`LICENSE-CONTENT`)
+- The iyulab name and logo (`public/brand/`) are trademarks of iyulab and are not covered by either license.
 
 Each research page links to its original source (DOI, patent publication or public repository) where one exists.
 

@@ -34,14 +34,24 @@ const navPaths = ["/", "/areas/", "/patents/", "/technology/"];
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"} />
     {PREVIEW && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/brand/favicon-dark.ico" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/brand/iyulab-icon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/brand/iyulab-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
   </head>
   <body>
     <a class="skip" href="#main">{lang === "ko" ? "본문으로" : "Skip to content"}</a>
     {PREVIEW && <div class="preview-bar">{t.preview}</div>}
     <header class="site">
       <div class="wrap">
-        <a class="brand" href={url(lang, "/")}><b>iyulab</b><span>Research</span></a>
+        <a class="brand" href={url(lang, "/")}>
+          <picture>
+            <source srcset="/brand/iyulab-icon-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img class="brand-mark" src="/brand/iyulab-icon.svg" alt="" width="28" height="28" />
+          </picture>
+          <b>iyulab</b><span>Research</span>
+        </a>
         <nav class="main" aria-label={lang === "ko" ? "주 메뉴" : "Main"}>
           {t.nav.map((n, k) => <a href={url(lang, navPaths[k])} class={k === nav ? "on" : undefined} aria-current={k === nav ? "page" : undefined}>{n}</a>)}
         </nav>

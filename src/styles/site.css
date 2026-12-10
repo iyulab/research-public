@@ -146,3 +146,6 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .facts dt{color:var(--muted);font-size:12.5px;margin-bottom:2px}
 .facts dd{margin:0;color:var(--ink-2)}
 @media (max-width:860px){.row{grid-template-columns:1fr;gap:12px}.row .thumb{max-width:420px}.row .side{text-align:left}.facts{gap:10px 24px}}
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand-mark{display:block;width:28px;height:28px;margin-right:2px}
+.brand span{margin-left:0}
