@@ -1,5 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { satteri } from "@astrojs/markdown-satteri";
+import { diagrams } from "./src/lib/diagrams.mjs";
 
 export default defineConfig({
   site: "https://research.iyulab.com",
@@ -10,5 +12,5 @@ export default defineConfig({
     locales: ["ko", "en"],
     routing: { prefixDefaultLocale: false },
   },
-  markdown: { smartypants: false },
+  markdown: { processor: satteri({ features: { smartPunctuation: false }, mdastPlugins: [diagrams] }) },
 });

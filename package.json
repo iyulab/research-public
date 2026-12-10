@@ -6,9 +6,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:preview": "node scripts/build-preview.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro/data-store.json',{force:true})\""
   },
   "dependencies": {
-    "astro": "7.4.14"
+    "@astrojs/markdown-satteri": "0.4.10",
+    "@iyulab/declart": "0.26.0",
+    "astro": "7.4.14",
+    "mermaid": "12.4.1"
   }
 }

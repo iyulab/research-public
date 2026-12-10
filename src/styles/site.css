@@ -159,3 +159,16 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .prose th:nth-child(n+3),.prose td:nth-child(n+3){text-align:right}
 .prose .table-wrap{overflow-x:auto}
 .prose > p:not(h2 ~ p){font-size:19px;line-height:1.8;color:var(--ink)}
+
+.diagram{margin:28px 0 30px}
+.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.6}
+.dg-dark{display:none}
+@media (prefers-color-scheme: dark){.dg-light{display:none}.dg-dark{display:block}}
+.dg-mermaid pre.mermaid{background:none;border:0;padding:0;margin:0;text-align:center;white-space:pre}
+.dg-mermaid pre.mermaid:not([data-processed]){color:transparent;min-height:120px}
+.dg-declart svg{max-height:440px;width:auto}
+.dg-mermaid svg{max-height:620px}
+.lang button,.lang a{white-space:nowrap}
+.prose,.diagram{min-width:0;max-width:100%}
+@media (max-width:640px){.dg-comparison>div{overflow-x:auto;-webkit-overflow-scrolling:touch}.dg-comparison svg{min-width:540px;max-height:none;margin:0}}

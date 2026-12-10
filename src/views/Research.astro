@@ -121,4 +121,20 @@ const kindLabel = (k: string) => ({
     b.textContent = b.dataset.done ?? "";
     setTimeout(() => (b.textContent = label), 1600);
   }));
+  if (document.querySelector("pre.mermaid")) {
+    import("mermaid").then(({ default: mermaid }) => {
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      const font = getComputedStyle(document.body).fontFamily;
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        theme: dark ? "dark" : "base",
+        fontFamily: font,
+        themeVariables: dark
+          ? { fontFamily: font, background: "transparent", xyChart: { plotColorPalette: "#8fb0ff", backgroundColor: "transparent" } }
+          : { fontFamily: font, primaryColor: "#f1ede4", primaryBorderColor: "#9a9384", primaryTextColor: "#151515", lineColor: "#555", xyChart: { plotColorPalette: "#1c3d8f", backgroundColor: "transparent" } },
+      });
+      mermaid.run({ querySelector: "pre.mermaid" });
+    });
+  }
 </script>
