@@ -153,3 +153,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .cite .bibtex{margin-top:14px}
 .cite .bibtex summary{cursor:pointer;font-size:14px;color:var(--muted)}
 .cite .bibtex[open] summary{margin-bottom:6px}
+.prose table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:15px;font-variant-numeric:tabular-nums}
+.prose th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line-2);padding:8px 12px 8px 0}
+.prose td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.prose th:nth-child(n+3),.prose td:nth-child(n+3){text-align:right}
+.prose .table-wrap{overflow-x:auto}

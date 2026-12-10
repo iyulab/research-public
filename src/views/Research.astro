@@ -81,7 +81,7 @@ const kindLabel = (k: string) => ({
         {d.outputs.length > 0 && (
           <div class="card"><h4>{t.outputs}</h4>
             <ul class="outputs">
-              {[...d.outputs].sort((a, b) => +(a.date ?? 0) - +(b.date ?? 0)).map((o) => (
+              {[...d.outputs].sort((a, b) => (a.date ? +a.date : Infinity) - (b.date ? +b.date : Infinity)).map((o) => (
                 <li>{o.date && <div class="when">{fmt(o.date)}</div>}
                   <a href={o.doi ? `https://doi.org/${o.doi}` : o.url} target="_blank" rel="noopener">{["technical-report", "preprint", "paper"].includes(o.kind) ? `${kindLabel(o.kind)} (DOI)` : o.title}</a>
                 </li>
