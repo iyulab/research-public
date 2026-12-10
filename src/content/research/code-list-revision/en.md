@@ -86,7 +86,7 @@ In Chicago the same numbers appear on both sides of the revision with different 
 
 ## Three claims
 
-The study wrote its claims down as three before looking at the results.
+The preprint sets out three claims and reports its results against them.
 
 1. **Break.** A keeper that carries its memory over a revision that rewrites code numbers promises far more than it realizes in the first records after the revision.
 2. **Split.** A keeper that starts its memory at the revision keeps its promise there.
@@ -167,7 +167,7 @@ Over the next 4,000 records C still promised more than it delivered (Chicago 0.8
 
 Silent through nearly 90,000 records before the revision, the monitor fired within a few hundred after it. The later alarms say the carried-over memory was still answering with old codes more than 5,000 records on — the run does nothing with an alarm.
 
-On thirteen other public streams without a revision the same monitor with the same constants raised no alarm (the preprint's second version notes that one of them had no answers and two had fewer than 1,000, so those three say little about false alarms). On three further streams not used in setting it, it fired once: a nine-day run of recalls from one firm, all answered wrongly by the memory — a burst from one source, not a revision. That is why the monitor **only reports; an alarm does not restart the memory.**
+On thirteen other public streams without a revision the same monitor with the same constants raised no alarm (a December 2026 correction note on the Zenodo record says that one of them had no answers and two had fewer than 1,000, so those three say little about false alarms). On three further streams not used in setting it, it fired once: a nine-day run of recalls from one firm, all answered wrongly by the memory — a burst from one source, not a revision. That is why the monitor **only reports; an alarm does not restart the memory.**
 
 ## Result 3 — frozen thresholds are confidently wrong
 
@@ -201,11 +201,6 @@ label = "Classifier confidence"
 "OSHA" = "Same as before"
 
 [[rows]]
-label = "What changed"
-"Chicago" = "Inputs and confidence"
-"OSHA" = "What the codes mean"
-
-[[rows]]
 label = "Shift check"
 "Chicago" = "All 480 batches flagged"
 "OSHA" = "None flagged"
@@ -216,7 +211,7 @@ label = "Frozen precision"
 "OSHA" = "0.064"
 ```
 
-In OSHA the classifier stayed as confident as before: the inputs were the same, and what had changed was the meaning of the codes it pointed to. A check that watches only inputs or confidence cannot see such a revision in principle; it takes looking at whether the answers were actually right.
+The shift check stopped the frozen policy where the classifier's confidence moved (Chicago) and not where it did not (OSHA). In OSHA the classifier stayed as confident as before, while the codes it pointed to had been renumbered. A change in confidence alone may not reveal such a revision.
 
 The last line matters too. Both ways of choosing again after the revision — the keeper started afresh and the retrained, re-thresholded classifier — stayed near the target, with different coverage (records 1,000–5,000: keeper 0.64 coverage at 0.98 precision on Chicago and 0.07 at 0.93 on OSHA; retrained 0.86 at 0.89 and 0.09 at 0.92). What the result shows is the price of freezing, not that one way beats retraining.
 
@@ -224,7 +219,7 @@ The last line matters too. Both ways of choosing again after the revision — th
 
 - **An edition is a unit of memory.** Splitting memory where a new edition of the classification is declared was the most direct way to keep the promise — not "always start afresh", but "split where the edition changes".
 - **Watch the promise against the outcome.** A simple monitor counting how many answers were right surfaced the problem within a few hundred records without knowing about the revision. It is the safety net for when the edition is not known in advance.
-- **A classifier's confidence is not an alarm.** After renumbering, a classifier can keep pointing confidently at the old numbers. Catching that needs a path by which the rightness of answers comes back.
+- **A classifier's confidence is not an alarm.** After the renumbering the classifier answered as confidently as before. A check on shifts in confidence missed it; a monitor counting whether answers were actually right noticed.
 
 ## Going deeper
 

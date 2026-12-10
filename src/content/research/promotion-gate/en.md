@@ -85,7 +85,7 @@ type = "exception"
 
 **B0 — the rule of iyulab's public specification `LegateAI` 0.1.0.** A kind of decision is settled alone once at least 20 judged re-judgments have been counted since the latest *narrowing* (a disagreement, or a person's correction of a decision settled alone) and the Wilson lower bound of agreement over the latest 30 is at least 0.85. The rule also decides which decisions go to re-judgment: the probability starts at 0.2, falls as agreements run on (floor 0.02) and rises again when the latest five judged re-judgments contain a disagreement (ceiling 1).
 
-**Nine rules to compare it with**, long used in statistics and quality control:
+**Nine rules to compare it with.** B1–B8 come from statistics and quality control; B9 is a correction-rate rule taken from a recent study.
 
 | Rule | Method |
 |---|---|
