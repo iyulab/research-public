@@ -25,3 +25,12 @@ npm run build:preview  # preview build into dist-preview/ — all entries, marke
 - `public/figures/<slug>/` — figures. Figures taken from a source keep its license in the caption.
 
 A page carries a publication date and an update date. When a change would make someone who relied on the earlier text wrong, add an entry to `updates`. A retracted page stays online with `retracted` set.
+
+## Deploy
+
+The site is built locally and uploaded as static assets to Cloudflare (no server code).
+
+```sh
+scripts/deploy.sh preview   # all entries, marked as not approved; served behind access control
+scripts/deploy.sh public    # approved entries only; requires a clean working tree
+```

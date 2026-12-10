@@ -1,0 +1,13 @@
+// Preview site: every entry, including those not yet approved, marked and noindexed.
+// Served only on its workers.dev address, which must sit behind Cloudflare Access.
+{
+  "name": "research-iyulab-preview",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist-preview",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
