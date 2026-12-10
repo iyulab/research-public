@@ -2,7 +2,7 @@
 slug: code-list-revision
 lang: en
 title: "Carrying memory across a code-list revision breaks a precision promise"
-summary: "A system that answers only at a stated precision and leaves the rest to people promised 0.94 and 0.87 precision after a code-list revision on two public record streams, and realized 0.44 and 0.007 when it carried its memory over; a precision monitor raised its first alarm 54 and 163 records after the revision."
+summary: "When the codes used to classify records are renumbered, a system that answers confidently from memory starts getting them badly wrong. On two public record streams a promised precision of 0.94 and 0.87 fell to 0.44 and 0.007; starting the memory afresh at the revision kept the promise."
 type: preprint
 published: 2026-11-16
 updated: 2026-11-16
@@ -32,17 +32,19 @@ bibtex: |
   }
 ---
 
+Someone who has staffed a company's front desk for years doesn't need the directory when you ask for accounting: "extension 17." They are almost always right, so they answer what they are sure of straight away and look up only what they are unsure of.
+
+One Monday the company renumbers every extension. 17 is now the canteen. The receptionist still answers, confidently, "17." That confidence came from years of memory, and the memory no longer describes today. A new hire who started the same day knows nothing and looks everything up — slower, but not wrong.
+
+Software goes through the same thing. The classification codes used at work — for diseases, workplace injuries, hygiene violations — are revised every few years, and programs that classify records automatically keep running without knowing. This study measured, on real public data, what happens then and how quickly it can be noticed.
+
 ## In one sentence
 
 Some systems promise that of the answers they give, at least a stated share will be right. On the day a code list is revised and its numbers are reassigned, that promise quietly breaks: on two public record streams the promise was 0.94 and 0.87 and the result 0.44 and 0.007. But **a memory that starts afresh at the revision keeps the promise**, and a monitor that watches the realized precision noticed the problem 54 and 163 records later without being told about the revision.
 
-## The question
+## What a precision promise is
 
-Many record-keeping systems suggest a field's value from records already settled and let a person confirm or correct it. Answering only when confident and leaving the rest to people turns the system into a promise: **of the answers I give, at least this share will be right.**
-
-That promise rests on the assumption that the records to come resemble the records seen. A **code-list revision** breaks the assumption most plainly. When a classification moves to a new edition and renumbers its codes, the same number means something else from one day on, and the records before that day no longer explain the records after it.
-
-This study measures, on real public data, how badly the promise breaks at that moment and how quickly the break can be seen.
+Some programs that classify records answer only when confident and leave the rest to people. Such a program makes a promise: **of the answers I give, at least this share will be right.** The promise rests on the assumption that the records to come resemble the records seen, and a revision that renumbers the codes breaks that assumption most plainly.
 
 ## How it was done
 
@@ -74,11 +76,9 @@ The first 1,000 records after the revision:
 - **Watch the promise against the outcome.** A simple monitor counting how many answers were right surfaced the problem within a few hundred records, without knowing about the revision. The monitor only reports; it does not wipe the memory on its own, and that decision stays with people.
 - **A classifier's confidence is not an alarm.** After renumbering, a classifier can keep pointing confidently at the old numbers. A check that watches only the input distribution can miss such a revision.
 
-## Counterexamples wanted
+## Going deeper
 
-The preprint openly asks for counterexamples: a public stream where a memory carried over a renumbering revision still keeps its stated precision; a stream where the monitor stays silent for more than 1,000 records after such a revision; or a stream without a revision where the monitor fires for a reason other than a burst from one source. Any of these would narrow or break the claims above. The reproduction kit builds both streams from public data and prints every table in the preprint.
-
-## Source · reproduction · citation
+This page only sketches what iyulab asked and what it found. The design details, every table, the settings of the comparison tools, and the limits and interpretation are in the original, and the reproduction kit rebuilds every table in it from public data.
 
 - Preprint: Jung, Kim, Lee (2026). *Carrying memory across a code-list revision breaks a precision promise: two public streams, a monitor that notices, and a request for counterexamples.* Zenodo. DOI [10.5281/zenodo.24069103](https://doi.org/10.5281/zenodo.24069103)
 - Reproduction kit: [gil-replication](https://github.com/iyulab/gil-replication)

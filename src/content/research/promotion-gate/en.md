@@ -37,13 +37,17 @@ bibtex: |
   }
 ---
 
+No company hands a new employee every sign-off on day one. At first they check everything with a manager, and once they have proven themselves they start handling small things alone. But when, and on what evidence, do we decide someone has proven themselves?
+
+The same question comes up when work is handed to an AI agent. The method examined here works like this: pick a few of the agent's decisions at random and have a person decide them again without seeing the agent's answer — much like a second teacher re-marking an exam without seeing the first mark. If the two agree often enough, the agent is left to work alone; if they disagree, it goes back to asking.
+
+The hard part is "often enough". Too lenient, and an agent that is not yet good enough works unsupervised; too strict, and people end up checking forever. This study put ten rules for drawing that line side by side under the same conditions.
+
 ## In one sentence
 
 We put ten rules for deciding when an AI agent may stop asking a person **on the same footing of risk** and compared them head to head. Three conclusions stand out: an agent below the bar can still be promoted; which rule needs the least checking depends on how you measure it; and when similar decisions travel together, the risk of a wrong promotion jumps more than tenfold, and in places more than a hundredfold.
 
-## The question
-
-A common way to hand work to an AI agent is to have it ask a person every time at first, and to let it act alone once it has proven itself. The hard part is deciding **when it has proven itself**. Grant autonomy too early and an agent that is not good enough makes wrong decisions on its own; grant it too late and people keep checking forever.
+## What a promotion gate is
 
 The report calls such a rule a **promotion gate**. A random sample of the agent's decisions is re-judged by a person who does **not see the agent's answer** (blind re-judgment). Once agreement has built up enough, the agent settles that kind of decision alone; after a disagreement, it goes back to asking.
 
@@ -77,13 +81,9 @@ The report calls such a rule a **promotion gate**. A random sample of the agent'
 - **Treat resemblance between decisions on its own.** Treating decisions from the same session as independent badly understates the risk of a wrong promotion. How re-judgments are sampled was the key to keeping that risk bounded.
 - **Reviewers are part of the gate.** The gate is only as accurate as the reviews it reads, down to which reviews go missing.
 
-## Why the numbers hold
+## Going deeper
 
-- **Decided first, run second.** The questions, comparisons and pass criteria were fixed before simulation; analyses added after seeing results are marked as such.
-- **Checked against exact values.** Wherever an exact value can be computed, the simulation was checked to reproduce it.
-- **Anyone can recompute it.** The reproduction kit regenerates every table and figure in the report.
-
-## Source · reproduction · citation
+This page only sketches what iyulab asked and what it found. The definitions of all ten rules, the full results under every condition, and the limits and interpretation are in the original.
 
 - Technical report: Jung, Kim, Lee (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.24994297](https://doi.org/10.5281/zenodo.24994297)
 - The reproduction kit (Python, MIT) and the pre-registration are in the same record.

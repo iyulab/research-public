@@ -158,3 +158,4 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .prose td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
 .prose th:nth-child(n+3),.prose td:nth-child(n+3){text-align:right}
 .prose .table-wrap{overflow-x:auto}
+.prose > p:not(h2 ~ p){font-size:19px;line-height:1.8;color:var(--ink)}
