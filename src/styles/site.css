@@ -114,7 +114,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-he
 .outputs li:last-child{border-left-color:transparent}
 .outputs li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
 .outputs .when{font-size:12.5px;color:var(--muted)}
-.cite pre{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+.cite pre{font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;white-space:pre;overflow-x:auto;margin:8px 0}
 .contact{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:15px;color:var(--ink-2)}
 /* patents & tech */
 table.pt{width:100%;border-collapse:collapse;font-size:15px;margin-top:16px}
@@ -149,3 +149,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .brand{display:inline-flex;align-items:center;gap:8px}
 .brand-mark{display:block;width:28px;height:28px;margin-right:2px}
 .brand span{margin-left:0}
+.cite .citation{font-size:15.5px;line-height:1.65;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:10px 0 12px;overflow-wrap:anywhere}
+.cite .bibtex{margin-top:14px}
+.cite .bibtex summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.cite .bibtex[open] summary{margin-bottom:6px}

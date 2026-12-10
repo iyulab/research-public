@@ -12,6 +12,15 @@ const toc = headings.filter((h) => h.depth === 2);
 const techs = (await tech()).filter((x) => d.related_tech.includes(x.data.id));
 const short = d.authors.map((a) => a.split(",")[0]).join(", ");
 const year = d.published.getUTCFullYear();
+// Reader-facing citation: "Jung, U. J., Kim, S. I., & Lee, J. H. (2026). Title. Technical report, iyulab. DOI"
+const initials = (a: string) => {
+  const [last, first = ""] = a.split(",").map((x) => x.trim());
+  return `${last}, ${first.split(/[\s-]+/).filter(Boolean).map((p) => p[0] + ".").join(" ")}`;
+};
+const names = d.authors.map(initials);
+const citeAuthors = names.length > 1 ? `${names.slice(0, -1).join(", ")}, & ${names.at(-1)}` : names[0] ?? "";
+const srcTitle = d.bibtex?.match(/title\s*=\s*\{([^}]*)\}/)?.[1] ?? d.title;
+const kindEn = { "technical-report": "Technical report", preprint: "Preprint", paper: "Paper", "research-note": "Research note" }[d.type];
 const kindLabel = (k: string) => ({
   "technical-report": lang === "ko" ? "기술보고서" : "Technical report",
   kit: lang === "ko" ? "재현 키트" : "Reproduction kit",
@@ -57,8 +66,13 @@ const kindLabel = (k: string) => ({
         {d.bibtex && (
           <section class="cite" id="cite">
             <h2>{t.cite}</h2>
-            <pre>{d.bibtex.trim()}</pre>
-            <button class="btn ghost" type="button" data-copy data-done={t.copied}>{t.copy}</button>
+            <p class="citation" data-cite-text>{citeAuthors} ({year}). <i>{srcTitle}</i>. {kindEn}, {d.affiliation}. <a href={`https://doi.org/${d.cite_doi}`}>https://doi.org/{d.cite_doi}</a></p>
+            <button class="btn ghost" type="button" data-copy="[data-cite-text]" data-done={t.copied}>{t.copyCite}</button>
+            <details class="bibtex">
+              <summary>BibTeX</summary>
+              <pre data-bibtex>{d.bibtex.trim()}</pre>
+              <button class="btn ghost" type="button" data-copy="[data-bibtex]" data-done={t.copied}>{t.copy}</button>
+            </details>
           </section>
         )}
         <div class="contact" set:html={t.contact} />
@@ -78,7 +92,7 @@ const kindLabel = (k: string) => ({
         {d.cite_doi && (
           <div class="card"><h4>{t.cite}</h4>
             <div>{short} ({year}). {t.t[d.type]}, {d.affiliation}. doi:{d.cite_doi}</div>
-            {d.bibtex && <a href="#cite" style="display:inline-block;margin-top:6px">BibTeX ↓</a>}
+            {d.bibtex && <a href="#cite" style="display:inline-block;margin-top:6px">{t.cite} ↓</a>}
           </div>
         )}
         {techs.map((x) => (
@@ -100,9 +114,11 @@ const kindLabel = (k: string) => ({
     }), { rootMargin: "-80px 0px -70% 0px" });
     links.forEach((l) => { const el = document.getElementById(l.dataset.toc!); if (el) obs.observe(el); });
   }
-  document.querySelector<HTMLButtonElement>("[data-copy]")?.addEventListener("click", async (e) => {
-    const b = e.currentTarget as HTMLButtonElement;
-    await navigator.clipboard?.writeText(b.previousElementSibling?.textContent ?? "");
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    const src = document.querySelector(b.dataset.copy!);
+    await navigator.clipboard?.writeText((src?.textContent ?? "").replace(/\s+/g, (m) => (m.includes("\n") && src?.tagName === "PRE" ? m : " ")).trim());
+    const label = b.textContent;
     b.textContent = b.dataset.done ?? "";
-  });
+    setTimeout(() => (b.textContent = label), 1600);
+  }));
 </script>
