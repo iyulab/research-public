@@ -6,6 +6,7 @@ summary: "We compared ten rules that let an AI agent decide without asking once 
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
+approved: 2026-12-10
 updated: 2026-12-09
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]

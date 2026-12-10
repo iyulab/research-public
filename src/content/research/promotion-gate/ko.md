@@ -6,6 +6,7 @@ summary: "사람이 무작위로 다시 판정한 결과가 충분히 일치하�
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
+approved: 2026-12-10
 updated: 2026-12-09
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]

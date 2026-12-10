@@ -5,6 +5,7 @@ title: "Carrying memory across a code-list revision breaks a precision promise"
 summary: "When the codes used to classify records are renumbered, a system that answers confidently from memory starts getting them badly wrong. On two public record streams a promised precision of 0.94 and 0.87 fell to 0.44 and 0.007; starting the memory afresh at the revision kept the promise."
 type: preprint
 published: 2026-11-16
+approved: 2026-12-10
 updated: 2026-11-16
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]
