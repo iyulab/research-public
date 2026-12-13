@@ -62,6 +62,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-he
 .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:8px}
 .area{padding:24px 22px 28px 0;border-right:1px solid var(--line);text-decoration:none}
 .area+.area{padding-left:22px}.area:last-child{border-right:0}
+.area:nth-child(4n+1){padding-left:0}.area:nth-child(4n){border-right:0}.area:nth-child(n+5){border-top:1px solid var(--line)}
 .area h3{font-size:19px;margin:8px 0}.area p{font-size:14.5px;color:var(--ink-2);margin:0}
 .area .cnt{font-size:13px;color:var(--muted)}
 .empty{padding:56px 0;text-align:center;color:var(--muted)}
@@ -129,7 +130,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 @media (max-width:1100px){.art{grid-template-columns:minmax(0,1fr) 260px}.toc{display:none}}
 @media (max-width:860px){
   .hero h1{font-size:32px}.featured{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}.row .side{text-align:left}
-  .areas{grid-template-columns:1fr 1fr}.area{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+  .areas{grid-template-columns:1fr 1fr}.area{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}.area:nth-child(n+5){border-top:0}
   .art{grid-template-columns:1fr}.art-head h1{font-size:30px}nav.main{display:none}
 }
 

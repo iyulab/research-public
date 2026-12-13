@@ -171,12 +171,46 @@ def formology() -> str:
     return svg("".join(out))
 
 
+def ironhive() -> str:
+    """A honeycomb of cells; a few are models, a few are agents, and one line of work passes through them."""
+    r = random.Random(23)
+    size = 80
+    dx, dy = size * math.sqrt(3), size * 1.5
+    cells = []
+    for row in range(7):
+        for col in range(9):
+            cells.append((211 + col * dx + (dx / 2 if row % 2 else 0), 90 + row * dy))
+
+    def hexagon(cx: float, cy: float, s: float) -> str:
+        return " ".join(
+            f"{cx + s * math.cos(math.radians(60 * k - 90)):.1f},{cy + s * math.sin(math.radians(60 * k - 90)):.1f}"
+            for k in range(6)
+        )
+
+    path = [9 * 3 + 0, 9 * 2 + 1, 9 * 3 + 2, 9 * 3 + 3, 9 * 4 + 4, 9 * 3 + 5, 9 * 3 + 6, 9 * 2 + 7, 9 * 3 + 8]
+    rest = [i for i in range(len(cells)) if i not in path]
+    models = set(r.sample(rest, 9))
+    out = []
+    for i, (x, y) in enumerate(cells):
+        if i in path:
+            continue
+        fill = NAVY if i in models else "none"
+        out.append(f'<polygon points="{hexagon(x, y, size - 6)}" fill="{fill}" stroke="{SOFT}" stroke-width="2.5" opacity="{".9" if i in models else "1"}"/>')
+    pts = " ".join(f"{cells[i][0]:.1f},{cells[i][1]:.1f}" for i in path)
+    out.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="5"/>')
+    for n, i in enumerate(path):
+        x, y = cells[i]
+        out.append(f'<polygon points="{hexagon(x, y, size - 6)}" fill="{RUST if n == len(path) - 1 else OCHRE}" stroke="{INK}" stroke-width="3"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
     "legateai": legateai,
     "mloop": mloop,
     "formology": formology,
+    "ironhive": ironhive,
 }
 
 if __name__ == "__main__":

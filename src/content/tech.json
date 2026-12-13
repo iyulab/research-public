@@ -43,5 +43,19 @@
       "summary": "An open specification that treats the document as the domain model, so a paper record's entities and relationships survive into the software instead of collapsing into CRUD tables."
     },
     "approved": "2026-12-10"
+  },
+  {
+    "id": "ironhive",
+    "date": "2026-12-13",
+    "area": "ai-apps",
+    "repo": "https://github.com/iyulab/ironhive",
+    "ko": {
+      "title": "IronHive — 여러 언어 모델과 에이전트를 하나의 파이프라인으로",
+      "summary": "여러 회사의 언어 모델과 OpenAI 호환 서버의 모델을 같은 방식으로 불러 쓰고, 여러 에이전트가 일을 나눠 맡도록 엮는 .NET 프레임워크입니다."
+    },
+    "en": {
+      "title": "IronHive — one pipeline for many language models and agents",
+      "summary": "A .NET framework that calls language models from several providers and from OpenAI-compatible servers through one interface, and coordinates multiple agents on a task."
+    }
   }
 ]

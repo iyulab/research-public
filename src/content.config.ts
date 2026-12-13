@@ -3,7 +3,7 @@ import { glob, file } from "astro/loaders";
 import { z } from "astro/zod";
 
 const lang = z.enum(["ko", "en"]);
-const area = z.enum(["ai-oversight", "automl", "knowledge", "industrial"]);
+const area = z.enum(["ai-oversight", "automl", "knowledge", "ai-apps", "industrial"]);
 
 // One research page per question; one file per language (<slug>/<lang>.md).
 // A page is published only when `approved` (the date the publication reviewer approved it) is set.
