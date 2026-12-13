@@ -21,6 +21,38 @@ const names = d.authors.map(initials);
 const citeAuthors = names.length > 1 ? `${names.slice(0, -1).join(", ")}, & ${names.at(-1)}` : names[0] ?? "";
 const srcTitle = d.bibtex?.match(/title\s*=\s*\{([^}]*)\}/)?.[1] ?? d.title;
 const kindEn = { "technical-report": "Technical report", preprint: "Preprint", paper: "Paper", "research-note": "Research note" }[d.type];
+// Machine-readable description of this page. The page is the explainer, published by the
+// organisation; the cited work is named as what it is based on, so the two stay distinct records.
+const pageUrl = new URL(url(lang, `/research/${d.slug}/`), Astro.site).href;
+const org = { "@type": "Organization", name: "iyulab", url: "https://iyulab.com" };
+const person = (a: string) => {
+  const [family, given = ""] = a.split(",").map((x) => x.trim());
+  return { "@type": "Person", name: a, familyName: family, ...(given && { givenName: given }) };
+};
+const ld = d.retracted ? null : {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d.title,
+  description: d.summary,
+  inLanguage: lang,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  image: new URL(`/covers/${d.slug}.svg`, Astro.site).href,
+  datePublished: fmt(d.published),
+  dateModified: fmt(d.updated),
+  author: org,
+  publisher: org,
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  ...(d.cite_doi && {
+    isBasedOn: {
+      "@type": d.type === "technical-report" ? "Report" : "ScholarlyArticle",
+      "@id": `https://doi.org/${d.cite_doi}`,
+      name: srcTitle,
+      url: `https://doi.org/${d.cite_doi}`,
+      ...(d.authors.length > 0 && { author: d.authors.map(person) }),
+    },
+  }),
+};
 const kindLabel = (k: string) => ({
   "technical-report": lang === "ko" ? "기술보고서" : "Technical report",
   kit: lang === "ko" ? "재현 키트" : "Reproduction kit",
@@ -30,6 +62,7 @@ const kindLabel = (k: string) => ({
 }[k] ?? k);
 ---
 <Base lang={lang} title={d.title} description={d.summary} path={`/research/${d.slug}/`} nav={0} alternate={hasOther}>
+  {ld && <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <div class="wrap">
     <div class="art-head">
       <div class="crumb"><a href={url(lang, "/")}>{t.nav[0]}</a> · <a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></div>
