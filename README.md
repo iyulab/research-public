@@ -19,6 +19,15 @@ npm run build          # public build into dist/ — only entries with an `appro
 npm run build:preview  # preview build into dist-preview/ — all entries, marked, noindex
 ```
 
+## Check
+
+```sh
+scripts/check-site.sh                        # pages and links of the public site
+scripts/check-site.sh http://127.0.0.1:8787  # the same for a local copy
+```
+
+It reads the sitemap, requests every page and every link found on them, and exits non-zero when one does not answer.
+
 ## Content
 
 - `src/content/research/<slug>/<lang>.md` — one research page per question, one file per language (`ko`, `en`). The frontmatter schema is in `src/content.config.ts`.
