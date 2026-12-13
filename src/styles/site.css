@@ -131,7 +131,9 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 @media (max-width:860px){
   .hero h1{font-size:32px}.featured{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:6px}.row .side{text-align:left}
   .areas{grid-template-columns:1fr 1fr}.area{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}.area:nth-child(n+5){border-top:0}
-  .art{grid-template-columns:1fr}.art-head h1{font-size:30px}nav.main{display:none}
+  .art{grid-template-columns:1fr}.art-head h1{font-size:30px}
+  header.site .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:14px;gap:16px}
+  nav.main{order:3;flex:0 0 100%;padding:12px 0 13px;overflow-x:auto;white-space:nowrap}.lang{margin-left:auto}
 }
 
 .prose img{max-width:100%;height:auto;display:block;margin:0 auto}
