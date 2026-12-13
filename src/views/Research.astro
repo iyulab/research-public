@@ -33,9 +33,17 @@ const kindLabel = (k: string) => ({
   <div class="wrap">
     <div class="art-head">
       <div class="crumb"><a href={url(lang, "/")}>{t.nav[0]}</a> · <a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></div>
+      {d.retracted && (
+        <div class="retract"><b>{t.retractH}</b><div><time datetime={fmt(d.retracted.date)}>{fmt(d.retracted.date)}</time> — {d.retracted.reason} {t.retractKeep}</div></div>
+      )}
       <h1>{d.title}</h1>
       <p class="dek">{d.summary}</p>
       {d.authors.length > 0 && <div class="authors">{d.authors.join(" · ")}{d.affiliation && ` — ${d.affiliation}`}</div>}
+      {d.updates.length > 0 && (
+        <div class="notes"><b>{t.notesH}</b>
+          <ul>{d.updates.map((u) => <li><time datetime={fmt(u.date)}>{fmt(u.date)}</time> — {u.note}</li>)}</ul>
+        </div>
+      )}
       <div class="actions">
         {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
         {d.bibtex && <a class="btn ghost" href="#cite">{t.cite}</a>}
@@ -47,11 +55,6 @@ const kindLabel = (k: string) => ({
         <div><dt>{t.areaLabel}</dt><dd><a href={url(lang, `/areas/${d.areas[0]}/`)}>{areaName(lang, d.areas[0])}</a></dd></div>
         <div><dt>{t.sourceLabel}</dt><dd>{t.t[d.type]}</dd></div>
       </dl>
-      {d.updates.length > 0 && (
-        <div class="notes"><b>{t.notesH}</b>
-          <ul>{d.updates.map((u) => <li><time datetime={fmt(u.date)}>{fmt(u.date)}</time> — {u.note}</li>)}</ul>
-        </div>
-      )}
     </div>
     <div class="art">
       <nav class="toc" aria-label={t.toc}>
@@ -59,9 +62,6 @@ const kindLabel = (k: string) => ({
         <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
       </nav>
       <article class="prose">
-        {d.retracted && (
-          <div class="retract"><b>{t.retractH}</b><div><time datetime={fmt(d.retracted.date)}>{fmt(d.retracted.date)}</time> — {d.retracted.reason} {t.retractKeep}</div></div>
-        )}
         <Content />
         {d.bibtex && (
           <section class="cite" id="cite">
