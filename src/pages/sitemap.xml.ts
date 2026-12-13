@@ -1,9 +1,8 @@
 import type { APIRoute } from "astro";
-import { AREAS } from "../lib/i18n";
-import { research } from "../lib/data";
+import { research, liveAreas } from "../lib/data";
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = ["/", "/areas/", "/patents/", "/technology/", ...AREAS.map((a) => `/areas/${a.id}/`)];
+  const base = ["/", "/areas/", "/patents/", "/technology/", ...(await liveAreas()).map((a) => `/areas/${a.id}/`)];
   const pages: { path: string; langs: string[]; lastmod?: string }[] = base.map((p) => ({ path: p, langs: ["ko", "en"] }));
   const ko = (await research("ko")).filter((e) => e.data.has_page);
   const en = new Set((await research("en")).filter((e) => e.data.has_page).map((e) => e.data.slug));

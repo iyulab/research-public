@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import type { Lang } from "./i18n";
+import { AREAS, type Lang } from "./i18n";
 
 // Publication gate: the public build carries only entries with an `approved` date.
 // The preview build (RESEARCH_PREVIEW=1) also carries the rest, marked on the page.
@@ -17,6 +17,16 @@ export async function tech() {
 
 export async function patents() {
   return (await getCollection("patents", visible)).sort((a, b) => +b.data.registered - +a.data.registered);
+}
+
+// Areas that have at least one published entry; an area with nothing to show is not listed or built.
+export async function liveAreas() {
+  const used = new Set<string>([
+    ...(await research("ko")).flatMap((e) => e.data.areas),
+    ...(await tech()).map((e) => e.data.area),
+    ...(await patents()).map((e) => e.data.area),
+  ]);
+  return AREAS.filter((a) => used.has(a.id));
 }
 
 export type Row = {

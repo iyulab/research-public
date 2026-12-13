@@ -4,12 +4,13 @@ import Base from "../layouts/Base.astro";
 import RowList from "../components/RowList.astro";
 import PatentTable from "../components/PatentTable.astro";
 import { T, AREAS, url, type Lang } from "../lib/i18n";
-import { rows, patents } from "../lib/data";
+import { rows, patents, liveAreas } from "../lib/data";
 interface Props { lang: Lang; view: "area" | "areas" | "patents" | "technology" | "404"; area?: string }
 const { lang, view, area } = Astro.props;
 const t = T[lang];
 const all = await rows(lang);
 const pts = await patents();
+const live = await liveAreas();
 const a = AREAS.find((x) => x.id === area);
 const areaItems = all.filter((i) => i.area === area);
 const areaPts = pts.filter((p) => p.data.area === area);
@@ -27,7 +28,7 @@ const areaPts = pts.filter((p) => p.data.area === area);
   <Base lang={lang} title={t.areaH} path="/areas/" nav={1}>
     <div class="wrap">
       <div class="page-h"><div class="eyebrow">{t.areas}</div><h1>{t.areaH}</h1></div>
-      <div class="areas">{AREAS.map((x) => <a class="area" href={url(lang, `/areas/${x.id}/`)}><h3>{x[lang][0]}</h3><p>{x[lang][1]}</p></a>)}</div>
+      <div class="areas">{live.map((x) => <a class="area" href={url(lang, `/areas/${x.id}/`)}><h3>{x[lang][0]}</h3><p>{x[lang][1]}</p></a>)}</div>
     </div>
   </Base>
 )}

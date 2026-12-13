@@ -1,6 +1,6 @@
 ---
 import Pages from "../../views/Pages.astro";
-import { AREAS } from "../../lib/i18n";
-export function getStaticPaths() { return AREAS.map((a) => ({ params: { id: a.id } })); }
+import { liveAreas } from "../../lib/data";
+export async function getStaticPaths() { return (await liveAreas()).map((a) => ({ params: { id: a.id } })); }
 ---
 <Pages lang="ko" view="area" area={Astro.params.id} />
