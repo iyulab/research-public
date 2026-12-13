@@ -204,6 +204,29 @@ def ironhive() -> str:
     return svg("".join(out))
 
 
+def honeai() -> str:
+    """A ladder of tiers; most answers settle on the lowest, some climb, and every answer keeps a mark of
+    the tier that gave it. A few settled answers are drawn to be judged again above."""
+    r = random.Random(41)
+    tiers = [(720, 1320, NAVY), (540, 1040, NAVY), (360, 760, INK), (180, 480, RUST)]
+    out = []
+    for y, w, _ in tiers:
+        x = (W - w) / 2
+        out.append(f'<line x1="{x:.0f}" y1="{y}" x2="{x + w:.0f}" y2="{y}" stroke="{INK}" stroke-width="6"/>')
+    for i in range(30):
+        x = 190 + i * 42
+        top = 0 if r.random() < 0.62 else (1 if r.random() < 0.6 else (2 if r.random() < 0.65 else 3))
+        y_top, w_top, colour = tiers[top]
+        x = min(max(x, (W - w_top) / 2 + 30), (W + w_top) / 2 - 30)
+        out.append(f'<line x1="{x:.1f}" y1="830" x2="{x:.1f}" y2="{y_top}" stroke="{SOFT}" stroke-width="4"/>')
+        out.append(f'<circle cx="{x:.1f}" cy="{y_top}" r="19" fill="{colour}"/>')
+        if top == 0 and r.random() < 0.3:
+            y_up = tiers[1][0]
+            out.append(f'<line x1="{x:.1f}" y1="{y_top}" x2="{x:.1f}" y2="{y_up}" stroke="{OCHRE}" stroke-width="5" stroke-dasharray="12 10"/>')
+            out.append(f'<circle cx="{x:.1f}" cy="{y_up}" r="24" fill="none" stroke="{OCHRE}" stroke-width="6"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -211,6 +234,7 @@ COVERS = {
     "mloop": mloop,
     "formology": formology,
     "ironhive": ironhive,
+    "honeai": honeai,
 }
 
 if __name__ == "__main__":
