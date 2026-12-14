@@ -49,6 +49,7 @@
     "date": "2026-12-13",
     "area": "ai-apps",
     "repo": "https://github.com/iyulab/ironhive",
+    "approved": "2026-12-14",
     "ko": {
       "title": "IronHive — 여러 언어 모델과 에이전트를 하나의 파이프라인으로",
       "summary": "여러 회사의 언어 모델과 OpenAI 호환 서버의 모델을 같은 방식으로 불러 쓰고, 여러 에이전트가 일을 나눠 맡도록 엮는 .NET 프레임워크입니다."
@@ -60,9 +61,10 @@
   },
   {
     "id": "honeai",
-    "date": "2026-12-10",
+    "date": "2026-12-13",
     "area": "ai-oversight",
     "repo": "https://github.com/iyulab/HoneAI",
+    "approved": "2026-12-14",
     "ko": {
       "title": "HoneAI — 답마다 누가 왜 답했는지 남기는 예측",
       "summary": "ML 모델, 규칙, 언어 모델, 사람을 싼 쪽부터 층으로 세워 맡을 자격을 얻은 층이 답하게 하고, 모든 답에 어느 층이 왜 답했는지를 남기는 .NET 라이브러리입니다."
