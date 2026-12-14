@@ -178,3 +178,13 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .pt-co{display:block;font-size:13px;color:var(--muted);margin-top:3px}
 .hero p.hero-link{font-size:15px;margin-top:16px}
 .foot-links{display:flex;gap:18px}
+table.pt td.num{white-space:nowrap}
+@media (max-width:640px){
+  /* On a phone each patent reads as a short entry: the title, then number · date · area on one line. */
+  table.pt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.pt tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}
+  table.pt td{display:inline;border:0;padding:0}
+  table.pt td:first-child{display:block;margin-bottom:6px}
+  table.pt td+td{font-size:13.5px;color:var(--muted)}
+  table.pt td+td+td::before{content:" · "}
+}
