@@ -10,7 +10,7 @@ Each research page links to its original source (DOI, patent publication or publ
 
 ## Build
 
-Requires Node.js 22.23 or later.
+Requires Node.js 22.23.4 or later.
 
 ```sh
 npm install
