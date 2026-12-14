@@ -28,6 +28,12 @@ scripts/check-site.sh http://127.0.0.1:8787  # the same for a local copy
 
 It reads the sitemap, requests every page and every link found on them, and exits non-zero when one does not answer.
 
+```sh
+scripts/check-text.sh   # committed text and unpushed commit messages
+```
+
+It fails when the text names something a reader outside cannot look up, such as a ticket id or an absolute local path. The rules come from a shared scanner fetched at a pinned commit; a file of extra patterns can be named in `TEXT_PATTERNS_FILE`. The public deploy runs it first.
+
 ## Content
 
 - `src/content/research/<slug>/<lang>.md` — one research page per question, one file per language (`ko`, `en`). The frontmatter schema is in `src/content.config.ts`.

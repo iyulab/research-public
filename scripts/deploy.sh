@@ -16,6 +16,7 @@ case "$target" in
       echo "Working tree is not clean; commit before a public deploy." >&2
       exit 1
     fi
+    bash scripts/check-text.sh
     npm run build
     $WRANGLER deploy --config wrangler.jsonc
     ;;

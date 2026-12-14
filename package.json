@@ -10,6 +10,7 @@
     "build": "astro build",
     "build:preview": "node scripts/build-preview.mjs",
     "preview": "astro preview",
+    "check:text": "bash scripts/check-text.sh",
     "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro/data-store.json',{force:true})\""
   },
   "dependencies": {

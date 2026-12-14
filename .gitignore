@@ -3,6 +3,5 @@ dist/
 .astro/
 .wrangler/
 .env*
-claudedocs/
 .DS_Store
 dist-preview/
