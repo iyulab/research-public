@@ -29,6 +29,19 @@ const person = (a: string) => {
   const [family, given = ""] = a.split(",").map((x) => x.trim());
   return { "@type": "Person", name: a, familyName: family, ...(given && { givenName: given }) };
 };
+// A page with no formal output is cited as itself, under the organisation's name: title, date and address.
+const orgName = "iyulab";
+const pageCite = !d.cite_doi;
+const bibKey = `${orgName}${year}${d.slug.replace(/[^a-z0-9]/gi, "")}`;
+const bib = d.bibtex?.trim() ?? (pageCite
+  ? `@misc{${bibKey},
+  title  = {${d.title}},
+  author = {{${orgName}}},
+  year   = {${year}},
+  note   = {${kindEn}, ${fmt(d.published)}},
+  howpublished = {\\url{${pageUrl}}}
+}`
+  : undefined);
 const ld = d.retracted ? null : {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -79,7 +92,7 @@ const kindLabel = (k: string) => ({
       )}
       <div class="actions">
         {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
-        {d.bibtex && <a class="btn ghost" href="#cite">{t.cite}</a>}
+        <a class="btn ghost" href="#cite">{t.cite}</a>
       </div>
       <img class="art-cover" src={`/covers/${d.slug}.svg`} alt="" width="1600" height="900" />
       <dl class="facts">
@@ -96,18 +109,20 @@ const kindLabel = (k: string) => ({
       </nav>
       <article class="prose">
         <Content />
-        {d.bibtex && (
-          <section class="cite" id="cite">
-            <h2>{t.cite}</h2>
-            <p class="citation" data-cite-text>{citeAuthors} ({year}). <i>{srcTitle}</i>. {kindEn}, {d.affiliation}. <a href={`https://doi.org/${d.cite_doi}`}>https://doi.org/{d.cite_doi}</a></p>
-            <button class="btn ghost" type="button" data-copy="[data-cite-text]" data-done={t.copied}>{t.copyCite}</button>
+        <section class="cite" id="cite">
+          <h2>{t.cite}</h2>
+          {pageCite
+            ? <p class="citation" data-cite-text>{orgName} ({fmt(d.published)}). <i>{d.title}</i>. {kindEn}. <a href={pageUrl}>{pageUrl}</a></p>
+            : <p class="citation" data-cite-text>{citeAuthors} ({year}). <i>{srcTitle}</i>. {kindEn}, {d.affiliation}. <a href={`https://doi.org/${d.cite_doi}`}>https://doi.org/{d.cite_doi}</a></p>}
+          <button class="btn ghost" type="button" data-copy="[data-cite-text]" data-done={t.copied}>{t.copyCite}</button>
+          {bib && (
             <details class="bibtex">
               <summary>BibTeX</summary>
-              <pre data-bibtex>{d.bibtex.trim()}</pre>
+              <pre data-bibtex>{bib}</pre>
               <button class="btn ghost" type="button" data-copy="[data-bibtex]" data-done={t.copied}>{t.copy}</button>
             </details>
-          </section>
-        )}
+          )}
+        </section>
         <div class="contact" set:html={t.contact} />
       </article>
       <aside class="aside">
@@ -122,12 +137,12 @@ const kindLabel = (k: string) => ({
             </ul>
           </div>
         )}
-        {d.cite_doi && (
-          <div class="card"><h4>{t.cite}</h4>
-            <div>{short} ({year}). {t.t[d.type]}, {d.affiliation}. doi:{d.cite_doi}</div>
-            {d.bibtex && <a href="#cite" style="display:inline-block;margin-top:6px">{t.cite} ↓</a>}
-          </div>
-        )}
+        <div class="card"><h4>{t.cite}</h4>
+          {pageCite
+            ? <div>{orgName} ({year}). {t.t[d.type]}.</div>
+            : <div>{short} ({year}). {t.t[d.type]}, {d.affiliation}. doi:{d.cite_doi}</div>}
+          <a href="#cite" style="display:inline-block;margin-top:6px">{t.cite} ↓</a>
+        </div>
         {techs.map((x) => (
           <div class="card"><h4>{t.relTech}</h4>
             <a href={x.data.repo} target="_blank" rel="noopener"><b>{x.data[lang].title.split(" — ")[0]}</b> ↗</a>
