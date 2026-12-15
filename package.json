@@ -10,6 +10,7 @@
     "build": "astro build",
     "build:preview": "node scripts/build-preview.mjs",
     "preview": "astro preview",
+    "check": "astro check",
     "check:text": "bash scripts/check-text.sh",
     "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro/data-store.json',{force:true})\""
   },
@@ -18,5 +19,10 @@
     "@iyulab/declart": "0.26.0",
     "astro": "7.5.1",
     "mermaid": "12.4.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3"
   }
 }

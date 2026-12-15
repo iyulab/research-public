@@ -40,7 +40,7 @@ const tech = defineCollection({
     id: z.string(),
     date: z.coerce.date(),
     area,
-    repo: z.string().url(),
+    repo: z.url(),
     approved: z.coerce.date().optional(),
     ko: z.object({ title: z.string(), summary: z.string() }),
     en: z.object({ title: z.string(), summary: z.string() }),

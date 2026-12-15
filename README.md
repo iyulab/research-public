@@ -22,6 +22,12 @@ npm run build:preview  # preview build into dist-preview/ — all entries, marke
 ## Check
 
 ```sh
+npm run check   # type check of the views, components and scripts
+```
+
+The public deploy runs it before building.
+
+```sh
 scripts/check-site.sh                        # pages and links of the public site
 scripts/check-site.sh http://127.0.0.1:8787  # the same for a local copy
 ```

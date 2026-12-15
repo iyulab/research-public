@@ -17,6 +17,7 @@ case "$target" in
       exit 1
     fi
     bash scripts/check-text.sh
+    npm run check
     npm run build
     $WRANGLER deploy --config wrangler.jsonc
     ;;
