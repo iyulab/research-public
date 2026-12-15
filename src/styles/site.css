@@ -52,6 +52,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-he
 .row .thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;transition:transform .3s}
 .row:hover .thumb img{transform:scale(1.03)}
 .row-meta{display:flex;gap:14px;font-size:13.5px;color:var(--muted)}
+.row-meta time{flex:none}
 .row .date{font-size:14px;color:var(--muted);padding-top:3px}
 .row h3{font-size:21px;margin:6px 0 6px}
 .row h3 a{text-decoration:none}
