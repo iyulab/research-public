@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { AREAS, type Lang } from "./i18n";
+import { cover } from "./covers";
 
 // Publication gate: the public build carries only entries with an `approved` date.
 // The preview build (RESEARCH_PREVIEW=1) also carries the rest, marked on the page.
@@ -43,12 +44,12 @@ export async function rows(lang: Lang): Promise<Row[]> {
       key: d.slug, kind: d.type, group: d.type === "research-note" ? "note" : "report", date: d.published, area: d.areas[0],
       title: d.title, summary: d.summary,
       href: external ? `https://doi.org/${d.cite_doi}` : `${base}/research/${d.slug}/`,
-      external, doi: d.cite_doi, cover: `/covers/${d.slug}.svg`,
+      external, doi: d.cite_doi, cover: cover(d.slug).src,
     } satisfies Row;
   });
   const t = (await tech()).map((e) => ({
     key: e.data.id, kind: "tech", group: "tech", date: e.data.date, area: e.data.area,
-    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, cover: `/covers/${e.data.id}.svg`,
+    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, cover: cover(e.data.id).src,
   } satisfies Row));
   return [...r, ...t].sort((a, b) => +b.date - +a.date);
 }

@@ -1,4 +1,4 @@
-"""Generate the cover illustrations in public/covers/.
+"""Generate the cover illustrations in src/assets/covers/.
 
 Each cover is an abstract picture of the idea behind one entry, drawn from a fixed seed
 so that rebuilding gives the same file. Run: python scripts/covers.py
@@ -14,7 +14,7 @@ NAVY = "#1c3d8f"
 OCHRE = "#d9a441"
 RUST = "#c4552d"
 SOFT = "#c9bfac"
-OUT = Path(__file__).resolve().parent.parent / "public" / "covers"
+OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "covers"
 
 
 def svg(body: str, bg: str = BG) -> str:

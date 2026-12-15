@@ -25,6 +25,9 @@ export default defineConfig({
   site: "https://research.iyulab.com",
   trailingSlash: "ignore",
   build: { format: "directory" },
+  // The only SVG sources are the cover illustrations this repository generates
+  // (scripts/covers.py), so rasterizing them for link previews is safe.
+  image: { dangerouslyProcessSVG: true },
   i18n: {
     defaultLocale: "ko",
     locales: ["ko", "en"],

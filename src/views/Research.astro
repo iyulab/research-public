@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
 import { tech } from "../lib/data";
+import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; entry: CollectionEntry<"research">; hasOther: boolean }
 const { lang, entry, hasOther } = Astro.props;
 const d = entry.data;
@@ -24,6 +25,7 @@ const kindEn = { "technical-report": "Technical report", preprint: "Preprint", p
 // Machine-readable description of this page. The page is the explainer, published by the
 // organisation; the cited work is named as what it is based on, so the two stay distinct records.
 const pageUrl = new URL(url(lang, `/research/${d.slug}/`), Astro.site).href;
+const share = await shareImage(d.slug);
 const org = { "@type": "Organization", name: "iyulab", url: "https://iyulab.com" };
 const person = (a: string) => {
   const [family, given = ""] = a.split(",").map((x) => x.trim());
@@ -50,7 +52,7 @@ const ld = d.retracted ? null : {
   inLanguage: lang,
   url: pageUrl,
   mainEntityOfPage: pageUrl,
-  image: new URL(`/covers/${d.slug}.svg`, Astro.site).href,
+  image: new URL(share.src, Astro.site).href,
   datePublished: fmt(d.published),
   dateModified: fmt(d.updated),
   author: org,
@@ -74,7 +76,7 @@ const kindLabel = (k: string) => ({
   paper: lang === "ko" ? "논문" : "Paper",
 }[k] ?? k);
 ---
-<Base lang={lang} title={d.title} description={d.summary} path={`/research/${d.slug}/`} nav={0} alternate={hasOther}>
+<Base lang={lang} title={d.title} description={d.summary} path={`/research/${d.slug}/`} nav={0} alternate={hasOther} image={share}>
   {ld && <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <div class="wrap">
     <div class="art-head">
@@ -94,7 +96,7 @@ const kindLabel = (k: string) => ({
         {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
         <a class="btn ghost" href="#cite">{t.cite}</a>
       </div>
-      <img class="art-cover" src={`/covers/${d.slug}.svg`} alt="" width="1600" height="900" />
+      <img class="art-cover" src={cover(d.slug).src} alt="" width="1600" height="900" />
       <dl class="facts">
         <div><dt>{t.published}</dt><dd><time datetime={fmt(d.published)}>{fmt(d.published)}</time></dd></div>
         {+d.updated !== +d.published && <div><dt>{t.updated}</dt><dd><time datetime={fmt(d.updated)}>{fmt(d.updated)}</time></dd></div>}

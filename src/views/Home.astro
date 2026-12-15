@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import RowList from "../components/RowList.astro";
 import { T, AREAS, areaName, fmt, url, type Lang } from "../lib/i18n";
 import { rows, research, patents } from "../lib/data";
+import { cover } from "../lib/covers";
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = T[lang];
@@ -36,7 +37,7 @@ const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area 
           </div>
         </div>
         <a class="cover" href={url(lang, `/research/${featured.data.slug}/`)} tabindex="-1" aria-hidden="true">
-          <img src={`/covers/${featured.data.slug}.svg`} alt="" width="1600" height="900" />
+          <img src={cover(featured.data.slug).src} alt="" width="1600" height="900" />
         </a>
       </div>
     )}
