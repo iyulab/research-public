@@ -68,6 +68,17 @@ const ld = d.retracted ? null : {
     },
   }),
 };
+// Bibliographic tags for scholarly search engines (Highwire Press). Only a research note gets them:
+// it is the original work. An explainer of a published report would otherwise compete with the
+// report's own record, under a different author.
+const scholarTags = d.type === "research-note" && !d.retracted ? [
+  ["citation_title", d.title],
+  ["citation_author", orgName],
+  ["citation_publication_date", fmt(d.published).replace(/-/g, "/")],
+  ["citation_language", lang],
+  ["citation_fulltext_html_url", pageUrl],
+  ...(d.cite_doi ? [["citation_doi", d.cite_doi]] : []),
+] : [];
 const kindLabel = (k: string) => ({
   "technical-report": lang === "ko" ? "기술보고서" : "Technical report",
   kit: lang === "ko" ? "재현 키트" : "Reproduction kit",
@@ -77,6 +88,7 @@ const kindLabel = (k: string) => ({
 }[k] ?? k);
 ---
 <Base lang={lang} title={d.title} description={d.summary} path={`/research/${d.slug}/`} nav={0} alternate={hasOther} image={share}>
+  {scholarTags.map(([name, content]) => <meta slot="head" name={name} content={content} />)}
   {ld && <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <div class="wrap">
     <div class="art-head">
