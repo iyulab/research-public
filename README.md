@@ -35,6 +35,13 @@ scripts/check-site.sh http://127.0.0.1:8787  # the same for a local copy
 It reads the sitemap, requests every page and every link found on them, and exits non-zero when one does not answer.
 
 ```sh
+node scripts/check-narrow.mjs                          # every page of the public site at 360px
+node scripts/check-narrow.mjs http://127.0.0.1:8787 320
+```
+
+It opens every page in the sitemap at a narrow width with the Chrome installed on the machine, and fails when a page scrolls sideways or when a registration number or a date wraps in the middle.
+
+```sh
 scripts/check-text.sh   # committed text and unpushed commit messages
 ```
 

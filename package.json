@@ -11,6 +11,7 @@
     "build:preview": "node scripts/build-preview.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "check:narrow": "node scripts/check-narrow.mjs",
     "check:text": "bash scripts/check-text.sh",
     "prebuild": "node -e \"require('fs').rmSync('node_modules/.astro/data-store.json',{force:true})\""
   },
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@types/node": "22.20.8",
+    "playwright-core": "1.66.0",
     "typescript": "6.0.3"
   }
 }
