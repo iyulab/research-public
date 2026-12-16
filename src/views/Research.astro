@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
-import { tech } from "../lib/data";
+import { tech, techLinks } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; entry: CollectionEntry<"research">; hasOther: boolean }
 const { lang, entry, hasOther } = Astro.props;
@@ -11,6 +11,7 @@ const t = T[lang];
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 const techs = (await tech()).filter((x) => d.related_tech.includes(x.data.id));
+const techLink = await techLinks(lang);
 const short = d.authors.map((a) => a.split(",")[0]).join(", ");
 const year = d.published.getUTCFullYear();
 // Reader-facing citation: "Jung, U. J., Kim, S. I., & Lee, J. H. (2026). Title. Technical report, iyulab. DOI"
@@ -157,12 +158,15 @@ const kindLabel = (k: string) => ({
             : <div>{short} ({year}). {t.t[d.type]}, {d.affiliation}. doi:{d.cite_doi}</div>}
           <a href="#cite" style="display:inline-block;margin-top:6px">{t.cite} ↓</a>
         </div>
-        {techs.map((x) => (
-          <div class="card"><h4>{t.relTech}</h4>
-            <a href={x.data.repo} target="_blank" rel="noopener"><b>{x.data[lang].title.split(" — ")[0]}</b> ↗</a>
-            <div style="margin-top:4px">{x.data[lang].summary}</div>
-          </div>
-        ))}
+        {techs.map((x) => {
+          const l = techLink(x.data.id, x.data.repo);
+          return (
+            <div class="card"><h4>{t.relTech}</h4>
+              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>
+              <div style="margin-top:4px">{x.data[lang].summary}</div>
+            </div>
+          );
+        })}
       </aside>
     </div>
   </div>

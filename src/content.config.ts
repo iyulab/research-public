@@ -47,6 +47,21 @@ const tech = defineCollection({
   }),
 });
 
+// An explainer page for a published technology; one file per language (<id>/<lang>.md).
+// Title and list summary stay in tech.json; the page carries its own approval date.
+const techPages = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/tech", generateId: ({ entry }) => entry.replace(/\.md$/, "") }),
+  schema: z.object({
+    id: z.string(),
+    lang,
+    dek: z.string(),
+    approved: z.coerce.date().optional(),
+    license: z.string(),
+    docs: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
+    related_tech: z.array(z.string()).default([]),
+  }),
+});
+
 const patents = defineCollection({
   loader: file("./src/content/patents.json"),
   schema: z.object({
@@ -62,4 +77,4 @@ const patents = defineCollection({
   }),
 });
 
-export const collections = { research, tech, patents };
+export const collections = { research, tech, techPages, patents };

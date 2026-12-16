@@ -16,6 +16,17 @@ export async function tech() {
   return (await getCollection("tech", visible)).sort((a, b) => +b.data.date - +a.data.date);
 }
 
+export async function techPages(lang: Lang) {
+  return getCollection("techPages", (e) => e.data.lang === lang && visible(e));
+}
+
+// Where a technology links to: its explainer page when one is visible in that language, else its repository.
+export async function techLinks(lang: Lang) {
+  const base = lang === "en" ? "/en" : "";
+  const pages = new Set((await techPages(lang)).map((e) => e.data.id));
+  return (id: string, repo: string) => (pages.has(id) ? { href: `${base}/technology/${id}/`, external: false } : { href: repo, external: true });
+}
+
 export async function patents() {
   return (await getCollection("patents", visible)).sort((a, b) => +b.data.registered - +a.data.registered);
 }
@@ -47,9 +58,10 @@ export async function rows(lang: Lang): Promise<Row[]> {
       external, doi: d.cite_doi, cover: cover(d.slug).src,
     } satisfies Row;
   });
+  const link = await techLinks(lang);
   const t = (await tech()).map((e) => ({
     key: e.data.id, kind: "tech", group: "tech", date: e.data.date, area: e.data.area,
-    title: e.data[lang].title, summary: e.data[lang].summary, href: e.data.repo, external: true, repo: e.data.repo, cover: cover(e.data.id).src,
+    title: e.data[lang].title, summary: e.data[lang].summary, ...link(e.data.id, e.data.repo), repo: e.data.repo, cover: cover(e.data.id).src,
   } satisfies Row));
   return [...r, ...t].sort((a, b) => +b.date - +a.date);
 }

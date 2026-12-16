@@ -51,6 +51,7 @@ It fails when the text names something a reader outside cannot look up, such as 
 
 - `src/content/research/<slug>/<lang>.md` — one research page per question, one file per language (`ko`, `en`). The frontmatter schema is in `src/content.config.ts`.
 - `src/content/tech.json`, `src/content/patents.json` — published technology and registered patents.
+- `src/content/tech/<id>/<lang>.md` — an optional explainer page for a technology in `tech.json`, with its own `approved` date. Without a visible page, the technology links to its repository.
 - `public/figures/<slug>/` — figures. Figures taken from a source keep its license in the caption.
 
 A page carries a publication date and an update date. When a change would make someone who relied on the earlier text wrong, add an entry to `updates`. A retracted page stays online with `retracted` set.

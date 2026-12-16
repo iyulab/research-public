@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import { render, type CollectionEntry } from "astro:content";
+import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
+import { tech, techLinks } from "../lib/data";
+import { cover, shareImage } from "../lib/covers";
+interface Props { lang: Lang; item: CollectionEntry<"tech">; page: CollectionEntry<"techPages">; hasOther: boolean }
+const { lang, item, page, hasOther } = Astro.props;
+const d = item.data;
+const p = page.data;
+const t = T[lang];
+const { Content, headings } = await render(page);
+const toc = headings.filter((h) => h.depth === 2);
+const start = toc.find((h) => h.text === t.start);
+const link = await techLinks(lang);
+const related = (await tech()).filter((x) => p.related_tech.includes(x.data.id));
+const repoName = new URL(d.repo).pathname.slice(1);
+const pageUrl = new URL(url(lang, `/technology/${d.id}/`), Astro.site).href;
+const share = await shareImage(d.id);
+const org = { "@type": "Organization", name: "iyulab", url: "https://iyulab.com" };
+// The page is the organisation's explainer; the software it explains is a separate record.
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: d[lang].title,
+  description: p.dek,
+  inLanguage: lang,
+  url: pageUrl,
+  mainEntityOfPage: pageUrl,
+  image: new URL(share.src, Astro.site).href,
+  datePublished: fmt(d.date),
+  author: org,
+  publisher: org,
+  license: "https://creativecommons.org/licenses/by/4.0/",
+  about: {
+    "@type": "SoftwareSourceCode",
+    name: d[lang].title.split(" — ")[0],
+    codeRepository: d.repo,
+    license: `https://spdx.org/licenses/${p.license}.html`,
+    author: org,
+  },
+};
+---
+<Base lang={lang} title={d[lang].title} description={p.dek} path={`/technology/${d.id}/`} nav={3} alternate={hasOther} fallback="/technology/" image={share}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />
+  <div class="wrap">
+    <div class="art-head">
+      <div class="crumb"><a href={url(lang, "/technology/")}>{t.nav[3]}</a> · <a href={url(lang, `/areas/${d.area}/`)}>{areaName(lang, d.area)}</a></div>
+      <h1>{d[lang].title}</h1>
+      <p class="dek">{p.dek}</p>
+      <div class="actions">
+        <a class="btn" href={d.repo} target="_blank" rel="noopener">{t.repo} ↗</a>
+        {start && <a class="btn ghost" href={`#${start.slug}`}>{t.start}</a>}
+      </div>
+      <img class="art-cover" src={cover(d.id).src} alt="" width="1600" height="900" />
+      <dl class="facts">
+        <div><dt>{t.date}</dt><dd><time datetime={fmt(d.date)}>{fmt(d.date)}</time></dd></div>
+        <div><dt>{t.areaLabel}</dt><dd><a href={url(lang, `/areas/${d.area}/`)}>{areaName(lang, d.area)}</a></dd></div>
+        <div><dt>{t.sourceLabel}</dt><dd>{t.publicRepo} · {p.license}</dd></div>
+      </dl>
+    </div>
+    <div class="art">
+      <nav class="toc" aria-label={t.toc}>
+        <div class="eyebrow">{t.toc}</div>
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`} data-toc={h.slug}>{h.text}</a></li>)}</ol>
+      </nav>
+      <article class="prose">
+        <Content />
+        <div class="contact" set:html={t.contact} />
+      </article>
+      <aside class="aside">
+        <div class="card"><h4>{t.sourceLabel}</h4>
+          <a href={d.repo} target="_blank" rel="noopener"><b>{repoName}</b> ↗</a>
+          <div style="margin-top:4px">{t.publicRepo} · {p.license}</div>
+          {p.docs.length > 0 && (
+            <ul class="outputs">{p.docs.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
+          )}
+        </div>
+        {related.map((x) => {
+          const l = link(x.data.id, x.data.repo);
+          return (
+            <div class="card"><h4>{t.relTech}</h4>
+              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>
+              <div style="margin-top:4px">{x.data[lang].summary}</div>
+            </div>
+          );
+        })}
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")];
+  if (links.length) {
+    const obs = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) links.forEach((l) => l.classList.toggle("on", l.dataset.toc === en.target.id));
+    }), { rootMargin: "-80px 0px -70% 0px" });
+    links.forEach((l) => { const el = document.getElementById(l.dataset.toc!); if (el) obs.observe(el); });
+  }
+</script>

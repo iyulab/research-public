@@ -1,0 +1,14 @@
+---
+import Tech from "../../../views/Tech.astro";
+import { tech, techPages } from "../../../lib/data";
+// A page is built only for a visible technology that has a visible explainer in this language.
+export async function getStaticPaths() {
+  const items = new Map((await tech()).map((e) => [e.data.id, e]));
+  const other = new Set((await techPages("ko")).map((e) => e.data.id));
+  return (await techPages("en"))
+    .filter((page) => items.has(page.data.id))
+    .map((page) => ({ params: { id: page.data.id }, props: { item: items.get(page.data.id)!, page, hasOther: other.has(page.data.id) } }));
+}
+const { item, page, hasOther } = Astro.props;
+---
+<Tech lang="en" item={item} page={page} hasOther={hasOther} />
