@@ -21,11 +21,11 @@
     "repo": "https://github.com/iyulab/MLoop",
     "ko": {
       "title": "MLoop — CSV 한 장에서 예측 모델까지",
-      "summary": "AutoML 로 CSV 데이터에서 모델 학습을 자동화하는 ML.NET 기반 도구로, 표 분류부터 딥러닝까지 15가지 작업을 지원합니다."
+      "summary": "AutoML 로 CSV 데이터에서 모델 학습을 자동화하는 ML.NET 기반 도구로, 표 분류부터 딥러닝까지 16가지 작업을 지원합니다."
     },
     "en": {
       "title": "MLoop — from a CSV file to a predictive model",
-      "summary": "An ML.NET-based tool that automates model training from CSV data with AutoML, supporting 15 task types from tabular classification to deep learning."
+      "summary": "An ML.NET-based tool that automates model training from CSV data with AutoML, supporting 16 task types from tabular classification to deep learning."
     },
     "approved": "2026-12-10"
   },
