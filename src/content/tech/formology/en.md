@@ -11,6 +11,7 @@ docs:
   - label: "Workshop guide (Korean)"
     url: "https://github.com/iyulab/Formology/blob/main/docs/workshop.md"
 related_tech: []
+approved: 2026-12-18
 ---
 
 Before computers, a health club kept a membership card for each person. A name and phone number, a start date and a length, a tick beside "premium", the name of the trainer in charge: it all fits on one card. Anyone who reads it can tell how this person stands with the club.

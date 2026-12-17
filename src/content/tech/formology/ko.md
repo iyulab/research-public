@@ -11,6 +11,7 @@ docs:
   - label: "워크숍 가이드"
     url: "https://github.com/iyulab/Formology/blob/main/docs/workshop.md"
 related_tech: []
+approved: 2026-12-18
 ---
 
 컴퓨터가 없던 시절의 헬스클럽에는 회원등록카드가 있었습니다. 이름과 연락처, 시작일과 기간, 프리미엄 회원이라는 표시, 담당 트레이너의 이름이 카드 한 장에 적혀 있습니다. 누가 보아도 이 사람이 클럽과 어떤 사이인지 알 수 있습니다.
