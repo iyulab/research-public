@@ -101,11 +101,6 @@ const kindLabel = (k: string) => ({
       <h1>{d.title}</h1>
       <p class="dek">{d.summary}</p>
       {d.authors.length > 0 && <div class="authors">{d.authors.join(" · ")}{d.affiliation && ` — ${d.affiliation}`}</div>}
-      {d.updates.length > 0 && (
-        <div class="notes"><b>{t.notesH}</b>
-          <ul>{d.updates.map((u) => <li><time datetime={fmt(u.date)}>{fmt(u.date)}</time> — {u.note}</li>)}</ul>
-        </div>
-      )}
       <div class="actions">
         {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
         <a class="btn ghost" href="#cite">{t.cite}</a>

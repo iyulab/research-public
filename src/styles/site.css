@@ -107,9 +107,6 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-he
 .aside .card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surface);margin-bottom:18px}
 .aside h4{margin:0 0 8px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
 .aside dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.aside dt{color:var(--muted)}.aside dd{margin:0}
-.notes{margin:18px 0 0;max-width:820px;border:1px solid var(--note-line);background:var(--note);border-radius:8px;padding:12px 16px;font-size:14.5px}
-.notes b{display:block;margin-bottom:4px}
-.notes ul{margin:0;padding-left:18px}
 .retract{margin:18px 0 6px;max-width:900px;border-left:4px solid var(--retract-line);background:var(--retract);padding:14px 18px;border-radius:4px}
 .retract b{color:var(--retract-line)}
 .outputs{list-style:none;padding:0;margin:0;position:relative}

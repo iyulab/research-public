@@ -6,11 +6,8 @@ summary: "We compared ten rules that let an AI agent decide without asking once 
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
-approved: 2026-12-10
+approved: 2026-12-17
 updated: 2026-12-17
-updates:
-  - date: 2026-12-17
-    note: "Revised to follow version 2 of the report. No result changed; the risk under dependent decisions is now given separately for B7, which re-judges every decision."
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab

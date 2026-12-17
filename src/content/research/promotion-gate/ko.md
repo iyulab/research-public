@@ -6,11 +6,8 @@ summary: "사람이 무작위로 다시 판정한 결과가 충분히 일치하�
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
-approved: 2026-12-10
+approved: 2026-12-17
 updated: 2026-12-17
-updates:
-  - date: 2026-12-17
-    note: "보고서 판 2 에 맞춰 고쳤습니다. 결과는 바뀌지 않았고, 닮은 결정이 섞일 때의 위험에서 모든 결정을 재판정하는 B7 을 따로 적었습니다."
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab

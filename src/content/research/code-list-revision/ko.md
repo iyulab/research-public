@@ -5,11 +5,8 @@ title: "코드 목록이 개정될 때 기억을 이어 가면 정밀도 약속�
 summary: "업무에 쓰는 분류 코드의 번호가 새로 매겨지면, 지난 기억으로 자신 있게 답하던 시스템이 크게 틀리기 시작합니다. 두 공개 기록에서 약속한 정밀도 0.94 · 0.87 이 0.44 · 0.007 로 떨어졌고, 개정 시점에서 기억을 새로 시작하면 약속이 지켜졌습니다."
 type: preprint
 published: 2026-11-16
-approved: 2026-12-10
+approved: 2026-12-17
 updated: 2026-12-17
-updates:
-  - date: 2026-12-17
-    note: "프리프린트 판 3 에 맞춰 고쳤습니다. 주요 결과는 그대로이고, 감시기가 설정에 얼마나 민감한지와 다른 목표 · 분류기에서의 확인을 더했습니다. 프리프린트에서 철회된 두 흐름은 세지 않습니다."
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab

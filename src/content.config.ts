@@ -20,7 +20,6 @@ const research = defineCollection({
     updated: z.coerce.date(),
     approved: z.coerce.date().optional(),
     retracted: z.object({ date: z.coerce.date(), reason: z.string() }).optional(),
-    updates: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
     areas: z.array(area),
     authors: z.array(z.string()).default([]),
     affiliation: z.string().optional(),
