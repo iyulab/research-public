@@ -34,11 +34,15 @@ SCAN_PATH="$work/tree" SCAN_EXTRA_PATTERNS="$extra" \
 
 # 2. Messages of the commits the upstream branch does not have yet.
 if range="$(git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)"; then
-  mkdir "$work/log"
-  git log --format='%H%n%B' "$range..HEAD" > "$work/log/messages.txt"
-  SCAN_PATH="$work/log" SCAN_EXTRA_PATTERNS="$extra" SCAN_EXTENSIONS="txt" SCAN_INCLUDE_NAMES="" \
-    SCAN_MIN_FILES=0 SCAN_MUST_CONTAIN="messages.txt" \
-    bash "$scanner"
+  if [ "$(git rev-list --count "$range..HEAD")" -eq 0 ]; then
+    echo "No unpushed commit messages to check."
+  else
+    mkdir "$work/log"
+    git log --format='%H%n%B' "$range..HEAD" > "$work/log/messages.txt"
+    SCAN_PATH="$work/log" SCAN_EXTRA_PATTERNS="$extra" SCAN_EXTENSIONS="txt" SCAN_INCLUDE_NAMES="" \
+      SCAN_MIN_FILES=0 SCAN_MUST_CONTAIN="messages.txt" \
+      bash "$scanner"
+  fi
 else
   echo "note: no upstream branch; commit messages not checked." >&2
 fi
