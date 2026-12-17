@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
-import { tech, techLinks } from "../lib/data";
+import { research, tech, techLinks } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; item: CollectionEntry<"tech">; page: CollectionEntry<"techPages">; hasOther: boolean }
 const { lang, item, page, hasOther } = Astro.props;
@@ -14,6 +14,8 @@ const toc = headings.filter((h) => h.depth === 2);
 const start = toc.find((h) => h.text === t.start);
 const link = await techLinks(lang);
 const related = (await tech()).filter((x) => p.related_tech.includes(x.data.id));
+// Research that names this technology, so the two pages lead to each other.
+const studies = (await research(lang)).filter((x) => x.data.has_page && x.data.related_tech.includes(d.id));
 const repoName = new URL(d.repo).pathname.slice(1);
 const pageUrl = new URL(url(lang, `/technology/${d.id}/`), Astro.site).href;
 const share = await shareImage(d.id);
@@ -76,6 +78,11 @@ const ld = {
             <ul class="outputs">{p.docs.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
           )}
         </div>
+        {studies.map((x) => (
+          <div class="card"><h4>{t.relResearch}</h4>
+            <a href={url(lang, `/research/${x.data.slug}/`)}><b>{x.data.title}</b></a>
+          </div>
+        ))}
         {related.map((x) => {
           const l = link(x.data.id, x.data.repo);
           return (
