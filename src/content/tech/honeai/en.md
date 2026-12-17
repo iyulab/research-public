@@ -9,6 +9,7 @@ docs:
   - label: "Charter (what it is and is not)"
     url: "https://github.com/iyulab/HoneAI/blob/main/docs/CHARTER.md"
 related_tech: [mloop]
+approved: 2026-12-18
 ---
 
 Picture a new inspector starting at a factory. Nobody hands over the approval stamp on the first day. The newcomer writes down a judgment, and a veteran does the stamping. Once the two are seen to agree, the newcomer takes over the easy parts first. Anything that looks defective still goes to the veteran, and now and then a part the newcomer passed is picked out and looked at again.

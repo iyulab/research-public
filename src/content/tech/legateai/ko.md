@@ -10,6 +10,7 @@ docs:
     url: "https://github.com/iyulab/LegateAI/blob/main/docs/method.md"
   - label: "기록 명세"
     url: "https://github.com/iyulab/LegateAI/blob/main/docs/spec.md"
+approved: 2026-12-18
 ---
 
 출장 간 사장이 직원에게 사무실을 맡겼다고 해 봅시다. 책상 정리까지 전화로 물어 오면 맡긴 보람이 없고, 계약서를 말없이 보내 버리면 큰일입니다. 좋은 직원은 작은 일은 알아서 하고 나중에 알리며, 큰일은 선택지를 정리해 와서 묻습니다.

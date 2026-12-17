@@ -10,6 +10,7 @@ docs:
     url: "https://github.com/iyulab/LegateAI/blob/main/docs/method.md"
   - label: "Records specification"
     url: "https://github.com/iyulab/LegateAI/blob/main/docs/spec.md"
+approved: 2026-12-18
 ---
 
 Picture a manager who leaves the office in an employee's hands while travelling. If the employee phones to ask about tidying a desk, nothing has really been handed over; if they send off a contract without a word, there is trouble. A good employee handles the small things and reports afterwards, and brings the big ones back with the options laid out.
