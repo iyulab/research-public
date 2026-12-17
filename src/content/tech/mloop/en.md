@@ -1,6 +1,7 @@
 ---
 id: mloop
 lang: en
+approved: 2026-12-17
 dek: "A tool that trains and serves a model with your own data on your own computer, and closes — in a few commands — the loop in which the model's wrong answers in the field are noticed from evidence and learned from again."
 license: MIT
 docs:
