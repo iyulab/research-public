@@ -7,33 +7,36 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
 approved: 2026-12-10
-updated: 2026-12-09
+updated: 2026-12-17
+updates:
+  - date: 2026-12-17
+    note: "보고서 판 2 에 맞춰 고쳤습니다. 결과는 바뀌지 않았고, 닮은 결정이 섞일 때의 위험에서 모든 결정을 재판정하는 B7 을 따로 적었습니다."
 areas: [ai-oversight]
-authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]
+authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: technical-report
     title: "Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk"
-    date: 2026-12-09
-    doi: "10.5281/zenodo.24994297"
+    date: 2026-12-16
+    doi: "10.5281/zenodo.25249949"
   - kind: kit
-    date: 2026-12-09
+    date: 2026-12-16
     title: "재현 키트 (Python · MIT)"
-    doi: "10.5281/zenodo.24994297"
+    doi: "10.5281/zenodo.25249949"
   - kind: preregistration
     date: 2026-12-05
     title: "사전 등록 v0.3 (2026-12-05 고정)"
-    doi: "10.5281/zenodo.24994297"
+    doi: "10.5281/zenodo.25249949"
 related_tech: [legateai]
-cite_doi: "10.5281/zenodo.24994297"
+cite_doi: "10.5281/zenodo.25249949"
 bibtex: |
   @techreport{jung2026promotion,
     title       = {Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk},
-    author      = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung},
+    author      = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung and Yoon, Sung-joon},
     institution = {iyulab},
     year        = {2026},
     type        = {Technical report},
-    doi         = {10.5281/zenodo.24994297}
+    doi         = {10.5281/zenodo.25249949}
   }
 ---
 
@@ -124,8 +127,8 @@ type = "exception"
 일치율 0.80 은 기준 0.85 보다 낮습니다. 그런데도 명세의 재판정 추출 방식에서 이 에이전트가 결정 10,000건 안에 한 번 이상 혼자 결정하게 될 확률은 0.3866 이었고(정확한 계산값), 재판정 확률이 0.2 로 일정하면 0.8247 까지 올라갔습니다. 다만 승급은 거둬들여지기 때문에, 길게 보면 이 에이전트가 혼자 처리하는 결정은 1.25% 에 그칩니다 — 결정 10,000건마다 혼자 내린 틀린 결정 24.97건, 혼자 일하는 기간은 평균 250건입니다.
 
 <figure>
-<img src="/figures/promotion-gate/recheck-probability.svg" alt="그림 3. 결정 10,000건 안에 혼자 결정하게 될 확률을 실제 일치율에 따라 규칙별로 그린 것(원문 그림 1). 출처: Jung, Kim, Lee (2026), CC BY 4.0." width="830" height="716" loading="lazy">
-<figcaption>그림 3. 결정 10,000건 안에 혼자 결정하게 될 확률을 실제 일치율에 따라 규칙별로 그린 것(원문 그림 1). 출처: Jung, Kim, Lee (2026), CC BY 4.0.</figcaption>
+<img src="/figures/promotion-gate/recheck-probability.svg" alt="그림 3. 결정 10,000건 안에 혼자 결정하게 될 확률을 실제 일치율에 따라 규칙별로 그린 것(원문 그림 1). 출처: Jung, Kim, Lee, Yoon (2026), CC BY 4.0." width="830" height="716" loading="lazy">
+<figcaption>그림 3. 결정 10,000건 안에 혼자 결정하게 될 확률을 실제 일치율에 따라 규칙별로 그린 것(원문 그림 1). 출처: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.</figcaption>
 </figure>
 
 ## 결과 2 — «가장 효율적인 규칙»은 재는 방법에 따라 바뀐다
@@ -161,18 +164,20 @@ xychart-beta
 
 **드문 결정 종류와 에이전트 교체.** 결정 종류가 20가지이고 그중 가장 잦은 하나만 기준 미달(0.80)일 때, 결정 10,000건 안에 기준 미달 종류가 하나라도 혼자 처리될 확률은 B0 에서 0.1033 이었습니다. 5,000건마다 에이전트가 교체되고 첫 교체 때 일치율이 0.95 에서 0.80 으로 떨어지는 경우, 혼자 결정하게 될 확률은 첫 판에서 0.9971, 마지막 판에서 0.1987 이었습니다. 이 실험은 명세 0.1.0 의 동작대로 재판정 확률의 기록이 교체를 넘어 이어지게 두었는데, 명세 관리자는 이것이 의도가 아니었다고 답했고 0.2.0 에서 추출 규칙을 고쳤습니다.
 
-**서로 닮은 결정은 위험을 크게 키웁니다.** 같은 작업 세션 안의 결정들이 함께 맞거나 함께 틀리는 경우(세션 평균 길이 50, 세션 내 상관 0.2, 재판정 확률 0.2 고정)를 넣자, 일치율 0.80 에이전트가 잘못 승급될 위험이 위험을 맞춘 규칙들(B0–B8)에서 0.0060 이하에서 0.0657(B1)–0.8450(B7) 사이로 올랐습니다. 명세의 재판정 추출 방식에서는 0.0184 이하로 묶였습니다.
+**서로 닮은 결정은 위험을 크게 키웁니다.** 같은 작업 세션 안의 결정들이 함께 맞거나 함께 틀리는 경우(세션 평균 길이 50, 세션 내 상관 0.2, 재판정 확률 0.2 고정)를 넣자, 일치율 0.80 에이전트가 잘못 승급될 위험이 위험을 맞춘 모든 규칙에서 크게 올랐습니다. 결정의 20% 를 고정으로 재판정하는 여덟 규칙(B0–B6, B8)에서는 0.0060 이하에서 0.0657(B1)–0.5381(B0) 사이로 올랐습니다. 승급 전까지 모든 결정을 재판정하는 B7 에서는 0.0037 에서 0.8450 으로 올랐습니다.
+
+명세의 재판정 추출 방식에서는 위험이 0.0184 이하에 머물렀지만, 거저 얻은 것은 아닙니다. 이 방식은 불일치가 나오면 더 자주 뽑기 때문에, 관문이 읽는 일치율이 실제보다 낮아집니다(일치율 0.80 에이전트에서 평균 0.645). 그래서 위험을 맞춘 규칙 대부분은 기준을 넘는 일치율 0.90 에이전트도 덜 승급시켰습니다.
 
 ## 무엇을 뜻하나
 
 - **승급 규칙은 중앙값 하나로 고르면 안 됩니다.** 빨리 끝나는 경우가 많은 규칙이 가끔은 아주 오래 끌 수 있습니다. 중앙값과 평균, 그리고 끝내 승급하지 못하는 비율을 함께 봐야 합니다.
-- **결정 사이의 닮음은 따로 다뤄야 합니다.** 같은 세션의 결정을 독립으로 취급하면 잘못된 승급 위험을 크게 낮춰 보게 됩니다. 재판정을 어떻게 추출하느냐가 이 위험을 묶어 두는 열쇠였습니다.
+- **결정 사이의 닮음은 따로 다뤄야 합니다.** 같은 세션의 결정을 독립으로 취급하면 잘못된 승급 위험을 크게 낮춰 보게 됩니다. 재판정을 어떻게 추출하느냐에 따라 관문이 읽는 일치율도 달라지므로, 잘못된 승급의 위험과 자격 있는 에이전트의 승급 비율을 함께 봐야 합니다.
 - **검토자도 관문의 일부입니다.** 관문의 판단은 검토자의 답만큼만 정확합니다. 어떤 답이 빠지는지까지 관리 대상입니다.
 
 ## 더 깊이 알고 싶다면
 
 원문에는 열 가지 규칙의 정확한 정의와 조절값, 모든 조건의 표와 그림, 사전 등록과의 대조, 그리고 이 결과가 다루는 범위가 있습니다.
 
-- 기술보고서: Jung, Kim, Lee (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.24994297](https://doi.org/10.5281/zenodo.24994297)
+- 기술보고서: Jung, Kim, Lee, Yoon (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.25249949](https://doi.org/10.5281/zenodo.25249949)
 - 재현 키트(Python, MIT)와 사전 등록은 같은 기록에 함께 있습니다.
 - 평가 대상 명세: [`LegateAI`](https://github.com/iyulab/LegateAI) 0.1.0

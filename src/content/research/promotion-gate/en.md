@@ -7,33 +7,36 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
 approved: 2026-12-10
-updated: 2026-12-09
+updated: 2026-12-17
+updates:
+  - date: 2026-12-17
+    note: "Revised to follow version 2 of the report. No result changed; the risk under dependent decisions is now given separately for B7, which re-judges every decision."
 areas: [ai-oversight]
-authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]
+authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: technical-report
     title: "Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk"
-    date: 2026-12-09
-    doi: "10.5281/zenodo.24994297"
+    date: 2026-12-16
+    doi: "10.5281/zenodo.25249949"
   - kind: kit
-    date: 2026-12-09
+    date: 2026-12-16
     title: "Reproduction kit (Python · MIT)"
-    doi: "10.5281/zenodo.24994297"
+    doi: "10.5281/zenodo.25249949"
   - kind: preregistration
     date: 2026-12-05
     title: "Pre-registration v0.3 (fixed 2026-12-05)"
-    doi: "10.5281/zenodo.24994297"
+    doi: "10.5281/zenodo.25249949"
 related_tech: [legateai]
-cite_doi: "10.5281/zenodo.24994297"
+cite_doi: "10.5281/zenodo.25249949"
 bibtex: |
   @techreport{jung2026promotion,
     title       = {Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk},
-    author      = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung},
+    author      = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung and Yoon, Sung-joon},
     institution = {iyulab},
     year        = {2026},
     type        = {Technical report},
-    doi         = {10.5281/zenodo.24994297}
+    doi         = {10.5281/zenodo.25249949}
   }
 ---
 
@@ -124,8 +127,8 @@ B0 at its defaults: the probability of being placed alone at least once, by agre
 An agreement of 0.80 is below the bar of 0.85. Even so, with re-judgments drawn by the specification's rule, this agent is placed alone at least once within 10,000 decisions with probability 0.3866 (computed exactly), and with a constant re-judgment probability of 0.2 the figure is 0.8247. Because promotion is withdrawn, the long-run share it settles alone is only 1.25% — 24.97 wrong decisions settled alone per 10,000, in alone spells of 250 decisions on average.
 
 <figure>
-<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee (2026), CC BY 4.0." width="830" height="716" loading="lazy">
-<figcaption>Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee (2026), CC BY 4.0.</figcaption>
+<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0." width="830" height="716" loading="lazy">
+<figcaption>Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.</figcaption>
 </figure>
 
 ## Result 2 — "the most efficient rule" depends on how you measure
@@ -161,18 +164,20 @@ At its matched value B0's minimum count becomes 49, and counted in re-judgments 
 
 **Sparse kinds and agent revisions.** With 20 decision kinds, only the most frequent below the bar (0.80), the chance that at least one unqualified kind is settled alone within 10,000 decisions was 0.1033 for B0. With a new agent revision every 5,000 decisions and agreement falling from 0.95 to 0.80 at the first one, the chance of being placed alone was 0.9971 in the first revision and 0.1987 in the last. The experiment let the re-judgment record carry over between revisions, as `LegateAI` 0.1.0 does; its maintainers said this was not intended, and release 0.2.0 changed the draw rule.
 
-**Decisions that resemble each other inflate the risk sharply.** When decisions in the same work session tend to be right or wrong together (sessions of mean length 50, within-session correlation 0.2, re-judgment probability fixed at 0.2), the false-promotion risk of an agent at 0.80 rose, for the risk-matched rules B0–B8, from at most 0.0060 to between 0.0657 (B1) and 0.8450 (B7). Under the specification's draws it stayed at or below 0.0184.
+**Decisions that resemble each other inflate the risk sharply.** When decisions in the same work session tend to be right or wrong together (sessions of mean length 50, within-session correlation 0.2, re-judgment probability fixed at 0.2), the false-promotion risk of an agent at 0.80 rose sharply for every risk-matched rule. For the eight rules that re-judge a fixed 20% of decisions (B0–B6 and B8) it went from at most 0.0060 to between 0.0657 (B1) and 0.5381 (B0). For B7, which re-judges every decision until promotion, it went from 0.0037 to 0.8450.
+
+Under the specification's draws the risk stayed at or below 0.0184, but not for free. Those draws pick more decisions when disagreements appear, so the gate reads a lower agreement than the agent really has (0.645 on average for an agent at 0.80). Most of the matched rules then also promoted an agent at 0.90, which clears the bar, less often.
 
 ## What it means
 
 - **Don't pick a promotion rule by its median alone.** A rule that usually finishes quickly can occasionally drag on for a very long time. Look at the median, the mean and the share that never promotes together.
-- **Dependence between decisions needs its own treatment.** Treating decisions from one session as independent badly understates the risk of a wrong promotion. How re-judgments are drawn was the key to keeping that risk bounded.
+- **Dependence between decisions needs its own treatment.** Treating decisions from one session as independent badly understates the risk of a wrong promotion. How re-judgments are drawn also changes the agreement a gate reads, so look at the risk of a wrong promotion together with how often agents that clear the bar are promoted.
 - **The reviewer is part of the gate.** A gate's verdict is only as accurate as the reviewer's answers, down to which answers go missing.
 
 ## Going deeper
 
 The report gives the exact definitions and tuning of all ten rules, the tables and figures for every condition, the comparison with the pre-registration, and what these results do and do not cover.
 
-- Technical report: Jung, Kim, Lee (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.24994297](https://doi.org/10.5281/zenodo.24994297)
+- Technical report: Jung, Kim, Lee, Yoon (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.25249949](https://doi.org/10.5281/zenodo.25249949)
 - The reproduction kit (Python, MIT) and the pre-registration are in the same record.
 - Specification under test: [`LegateAI`](https://github.com/iyulab/LegateAI) 0.1.0

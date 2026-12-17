@@ -6,26 +6,29 @@ summary: "When the codes used to classify records are renumbered, a system that 
 type: preprint
 published: 2026-11-16
 approved: 2026-12-10
-updated: 2026-11-16
+updated: 2026-12-17
+updates:
+  - date: 2026-12-17
+    note: "Revised to follow version 3 of the preprint. The main results are unchanged; added are the monitor's sensitivity to its settings and checks under other targets and classifiers, and two streams withdrawn from the preprint are no longer counted."
 areas: [ai-oversight]
-authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung"]
+authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: preprint
     title: "Preprint"
-    date: 2026-11-16
+    date: 2026-12-16
     doi: "10.5281/zenodo.24069103"
   - kind: kit
-    title: "Reproduction kit (public data → every table)"
+    title: "Reproduction kit (public data → main tables)"
     url: "https://github.com/iyulab/gil-replication"
   - kind: software
     title: "Gil (open-source record keeper)"
     url: "https://github.com/iyulab/gil"
 cite_doi: "10.5281/zenodo.24069103"
 bibtex: |
-  @misc{jung2026carrying,
-    title  = {Carrying memory across a code-list revision breaks a precision promise: two public streams, a monitor that notices, and a request for counterexamples},
-    author = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung},
+  @misc{jung2026code,
+    title  = {When a code list is revised, a stated precision stops holding: a measurement on two public record streams, and a monitor that notices},
+    author = {Jung, Un Jong and Kim, Su Il and Lee, June Hyung and Yoon, Sung-joon},
     year   = {2026},
     note   = {Preprint},
     publisher = {Zenodo},
@@ -81,7 +84,7 @@ A code-list revision is the plainest break of that assumption. When a new editio
 | One record | One violation in an inspection | One injury report |
 | Value to suggest | Violation number | Nature-of-injury code |
 | Revision | Revised food code, effective 2018-07-01 | OIICS 3.0 codes from 2024-01 |
-| Size of the revision | Numbers 1–70 became 1–64; 45 numbers occur on both sides | The four most common pre-revision codes: 0.73–0.77 of reports in Q4 2023, 0.05 in Q1 2024 |
+| Size of the revision | Numbers 1–70 became 1–64; 45 numbers occur on both sides | The four most common pre-revision codes: 0.73–0.76 of reports in each month of Q4 2023, 0.05 in each month of Q1 2024 |
 
 In Chicago the same numbers appear on both sides of the revision with different meanings; in OSHA the most common codes all but vanished overnight.
 
@@ -90,8 +93,8 @@ In Chicago the same numbers appear on both sides of the revision with different 
 The preprint sets out three claims and reports its results against them.
 
 1. **Break.** A keeper that carries its memory over a revision that rewrites code numbers promises far more than it realizes in the first records after the revision.
-2. **Split.** A keeper that starts its memory at the revision keeps its promise there.
-3. **Detection.** A monitor on the realized precision of the answers whose rightness came back notices the revision within a few hundred records, without being told about it, and does not fire on streams without a revision.
+2. **Split.** A keeper that starts its memory at the revision keeps its promise in every range in which it answers.
+3. **Detection.** A monitor on the realized precision of the answers whose rightness came back notices the revision without being told about it: in the default setting it first fired 54 and 163 records after the revision, and not once before it.
 
 ## Design
 
@@ -142,7 +145,7 @@ flowchart TD
 
 **Tools that freeze their threshold.** For comparison, two public score-threshold tools — CalibRoute 0.4.0 and the risk-control module of MAPIE 1.6.0 — were run as documented with one off-the-shelf text classifier (multinomial logistic regression on word 1–2-grams of the free text and one-hot categorical columns), trained on half of the pre-revision records, calibrated on a quarter and checked on the last quarter (five seeds). Two variants: one routes batches of 250 records through CalibRoute's own shift check; the other retrains and re-thresholds after the revision at the keeper's choice points.
 
-A public kit rebuilds every table from the public data with the published `iyulab-gil` 0.10.0 package. OSHA is pinned by the archive's SHA-256 and reproduces exactly; the Chicago portal keeps changing, and later downloads reproduce every rate within 0.002.
+A public kit rebuilds the main tables from the public data with the published `iyulab-gil` 0.10.0 package. OSHA is pinned by the archive's SHA-256 and reproduces exactly; the Chicago portal keeps changing, and later downloads reproduce every rate within 0.002.
 
 ## Result 1 — carrying memory over breaks the promise; splitting keeps it
 
@@ -157,7 +160,7 @@ The first 1,000 records after the revision. A last column near or below zero mea
 
 In counts it is starker. In Chicago, C answered 655 records and got about 289 right; N answered only 356 and got about 347 right — fewer answers, more of them right. In OSHA, C answered 153 and got one right; N was not yet confident, answered none, and left them all to people.
 
-Over the next 4,000 records C still promised more than it delivered (Chicago 0.802 promised, 0.611 realized; OSHA 0.536 and 0.038). N answered 2,570 records in Chicago at 0.982 against 0.975 promised, and 294 in OSHA at 0.929 against 0.910. N's difference was at or below zero in every Chicago range and in every OSHA range in which it answered. C recovered in Chicago only much later (0.972 realized against 0.967 promised over records 20,000–120,000) and not in OSHA within the 17,746 records available. The danger lasts until records of the new edition pile up enough to push the old memory out.
+Over the next 4,000 records C still promised more than it delivered (Chicago 0.802 promised, 0.611 realized; OSHA 0.536 and 0.038). N answered 2,570 records in Chicago at 0.982 against 0.975 promised, and 294 in OSHA at 0.929 against 0.910. In every range in which N answered, its promise ran ahead of its precision by at most 0.0002. C recovered in Chicago only much later (0.972 realized against 0.967 promised over records 20,000–120,000) and not in OSHA within the 17,746 records available. The danger lasts until records of the new edition pile up enough to push the old memory out.
 
 ## Result 2 — the monitor notices without being told
 
@@ -168,7 +171,9 @@ Over the next 4,000 records C still promised more than it delivered (Chicago 0.8
 
 Silent through nearly 90,000 records before the revision, the monitor fired within a few hundred after it. The later alarms say the carried-over memory was still answering with old codes more than 5,000 records on — the run does nothing with an alarm.
 
-On thirteen other public streams without a revision the same monitor with the same constants raised no alarm (a December 2026 correction note on the Zenodo record says that one of them had no answers and two had fewer than 1,000, so those three say little about false alarms). On three further streams not used in setting it, it fired once: a nine-day run of recalls from one firm, all answered wrongly by the memory — a burst from one source, not a revision. That is why the monitor **only reports; an alarm does not restart the memory.**
+How much room the monitor had differed between the two streams. The lowest share right among 100 answers before the revision was 0.92 in Chicago but 0.77 in OSHA, close to the alarm line of 0.75. Across nine combinations of window and margin, Chicago never raised a false alarm, while three of the more sensitive settings did in OSHA. Widening the window to 200 removed the false alarms, at the price of a later first alarm.
+
+On thirteen streams without a revision the same monitor with the same constants raised no alarm. Three of them had fewer than 1,000 answers, one of those none at all, so they say little about false alarms. On one further stream, counted later, it fired once: a nine-day run of recalls from one firm, all answered wrongly by the memory — a burst from one source, not a revision. That is why the monitor **only reports; an alarm does not restart the memory.**
 
 ## Result 3 — frozen thresholds are confidently wrong
 
@@ -216,6 +221,23 @@ The shift check stopped the frozen policy where the classifier's confidence move
 
 The last line matters too. Both ways of choosing again after the revision — the keeper started afresh and the retrained, re-thresholded classifier — stayed near the target, with different coverage (records 1,000–5,000: keeper 0.64 coverage at 0.98 precision on Chicago and 0.07 at 0.93 on OSHA; retrained 0.86 at 0.89 and 0.09 at 0.92). What the result shows is the price of freezing, not that one way beats retraining.
 
+Refitting only the threshold was not enough. With the classifier trained before the revision left as it was, it answered nothing on either stream: while the classifier points at renumbered codes, no threshold can help.
+
+## Result 4 — the reading holds under other targets and classifiers
+
+Is this an accident of the 0.9 target? The study repeated the runs at 0.80 and 0.95. The first 1,000 records after the revision, for the keeper that carried its memory over:
+
+| Stream | Target | Promise | Precision | First alarm after |
+|---|---|---|---|---|
+| Chicago | 0.80 | 0.923 | 0.426 | 59 records |
+| Chicago | 0.90 | 0.940 | 0.441 | 54 records |
+| Chicago | 0.95 | 0.956 | 0.518 | 54 records |
+| OSHA | 0.80 | 0.780 | 0.006 | 97 records |
+| OSHA | 0.90 | 0.869 | 0.007 | 163 records |
+| OSHA | 0.95 | 0.888 | 0.014 | 199 records |
+
+The promise broke at every target, and the monitor never fired before the revision. The keeper started afresh kept its promise at all three targets wherever it answered. The frozen tools failed just as badly when the classifier was swapped for naive Bayes or a random forest. These checks were made on the same two streams, so they show that the result does not hang on one setting, not that it holds for every revision.
+
 ## What it means
 
 - **An edition is a unit of memory.** Splitting memory where a new edition of the classification is declared was the most direct way to keep the promise — not "always start afresh", but "split where the edition changes".
@@ -224,8 +246,8 @@ The last line matters too. Both ways of choosing again after the revision — th
 
 ## Going deeper
 
-The preprint has the full design, the settings of the comparison tools, and what these results do and do not cover. The reproduction kit builds both streams from public data and prints every table in it.
+The preprint has the full design, the settings of the comparison tools, and what these results do and do not cover. The reproduction kit builds both streams from public data and prints its main tables.
 
-- Preprint: Jung, Kim, Lee (2026). *Carrying memory across a code-list revision breaks a precision promise: two public streams, a monitor that notices, and a request for counterexamples.* Zenodo. DOI [10.5281/zenodo.24069103](https://doi.org/10.5281/zenodo.24069103)
+- Preprint: Jung, Kim, Lee, Yoon (2026). *When a code list is revised, a stated precision stops holding: a measurement on two public record streams, and a monitor that notices.* Zenodo. DOI [10.5281/zenodo.24069103](https://doi.org/10.5281/zenodo.24069103)
 - Reproduction kit: [gil-replication](https://github.com/iyulab/gil-replication)
 - The keeper: [Gil](https://github.com/iyulab/gil)
