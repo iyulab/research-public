@@ -27,6 +27,7 @@ nav.main a{text-decoration:none;color:var(--ink-2)}nav.main a.on{color:var(--ink
 .lang button{border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;color:var(--muted);font:inherit}
 .lang button.on{background:var(--ink);color:var(--paper)}
 /* type */
+.nb{white-space:nowrap}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.25}
 .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
 /* home */

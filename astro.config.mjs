@@ -4,6 +4,7 @@ import { satteri } from "@astrojs/markdown-satteri";
 import { existsSync, renameSync, rmdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { diagrams } from "./src/lib/diagrams.mjs";
+import { keepTokensPlugin } from "./src/lib/tokens.mjs";
 
 // The host answers a missing address with the nearest `404.html` up the tree. Only the root
 // 404 is written as a file by default, so the per-language one is moved to `<lang>/404.html`
@@ -36,6 +37,6 @@ export default defineConfig({
     locales: ["ko", "en"],
     routing: { prefixDefaultLocale: false },
   },
-  markdown: { processor: satteri({ features: { smartPunctuation: false }, mdastPlugins: [diagrams] }) },
+  markdown: { processor: satteri({ features: { smartPunctuation: false }, mdastPlugins: [diagrams], hastPlugins: [keepTokensPlugin] }) },
   integrations: [localized404],
 });

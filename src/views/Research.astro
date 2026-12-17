@@ -4,6 +4,7 @@ import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
 import { tech, techLinks } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
+import { keepTokens } from "../lib/tokens.mjs";
 interface Props { lang: Lang; entry: CollectionEntry<"research">; hasOther: boolean }
 const { lang, entry, hasOther } = Astro.props;
 const d = entry.data;
@@ -146,7 +147,7 @@ const kindLabel = (k: string) => ({
             <ul class="outputs">
               {[...d.outputs].sort((a, b) => (a.date ? +a.date : Infinity) - (b.date ? +b.date : Infinity)).map((o) => (
                 <li>{o.date && <div class="when">{fmt(o.date)}</div>}
-                  <a href={o.doi ? `https://doi.org/${o.doi}` : o.url} target="_blank" rel="noopener">{["technical-report", "preprint", "paper"].includes(o.kind) ? `${kindLabel(o.kind)} (DOI)` : o.title}</a>
+                  <a href={o.doi ? `https://doi.org/${o.doi}` : o.url} target="_blank" rel="noopener" set:html={keepTokens(["technical-report", "preprint", "paper"].includes(o.kind) ? `${kindLabel(o.kind)} (DOI)` : o.title)} />
                 </li>
               ))}
             </ul>
