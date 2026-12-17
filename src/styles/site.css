@@ -7,7 +7,7 @@
   --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
   --w:1160px; --read:700px;
 }
-@media (prefers-color-scheme: dark){
+@media screen and (prefers-color-scheme: dark){
   :root{--paper:#121212;--surface:#1a1a1a;--ink:#ededed;--ink-2:#cfcfcf;--muted:#9a9a9a;--line:#2a2a2a;--line-2:#3a3a3a;--accent:#8fb0ff;--accent-soft:#1c2438;--note:#2b2412;--note-line:#8a7430;--retract:#2e1716;--retract-line:#c0504c}
 }
 *{box-sizing:border-box}
@@ -175,9 +175,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
 .diagram figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.6}
 .dg-dark{display:none}
-@media (prefers-color-scheme: dark){.dg-light{display:none}.dg-dark{display:block}}
-.dg-mermaid pre.mermaid{background:none;border:0;padding:0;margin:0;text-align:center;white-space:pre}
-.dg-mermaid pre.mermaid:not([data-processed]){color:transparent;min-height:120px}
+@media screen and (prefers-color-scheme: dark){.dg-light{display:none}.dg-dark{display:block}}
 .dg-declart svg{max-height:440px;width:auto}
 .dg-mermaid svg{max-height:620px}
 .lang button,.lang a{white-space:nowrap}
@@ -195,4 +193,12 @@ table.pt td.num{white-space:nowrap}
   table.pt td:first-child{display:block;margin-bottom:6px}
   table.pt td+td{font-size:13.5px;color:var(--muted)}
   table.pt td+td+td::before{content:" · "}
+}
+/* paper: always the light palette, the article without the site's controls */
+@media print{
+  header.site{position:static}
+  nav.main,.lang,.skip,.actions,.toc,.prose button{display:none}
+  img{color-scheme:light}
+  .diagram,table,.card{break-inside:avoid}
+  h2,h3{break-after:avoid}
 }

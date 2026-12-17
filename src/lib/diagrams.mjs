@@ -1,14 +1,57 @@
-// Turns ```declart and ```mermaid fences into figures.
-// declart is rendered to inline SVG at build time (a light and a dark copy, switched by CSS);
-// mermaid is left as source for the client script on the article page.
+// Turns ```declart and ```mermaid fences into figures: inline SVG drawn at build time, a light and
+// a dark copy switched by CSS. The reader's browser runs no diagram code, so a figure is there
+// without scripts and on paper too.
 // The rest of the fence's info string is the caption: ```declart 그림 2. …
 import { renderDetailed, render, describe } from "@iyulab/declart";
+import mermaidApi from "mermaid";
+
+// The Mermaid diagram types in use. Another type fails the build by name until it is added here.
+await mermaidApi.preload({ types: ["flowchart", "xychart"], themes: ["base"] });
+
+// Every color is named, from the palette in styles/site.css: a library theme's defaults change
+// between versions, and a transparent background lets lines cross edge labels.
+const FONT = '"Pretendard","Inter",system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+const PALETTE = {
+  light: { paper: "#fbfaf7", box: "#f1ede4", border: "#9a9384", ink: "#151515", line: "#555555", accent: "#1c3d8f" },
+  dark: { paper: "#121212", box: "#262626", border: "#8a8a8a", ink: "#ededed", line: "#b0b0b0", accent: "#8fb0ff" },
+};
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function figure(cls, inner, caption) {
   const cap = caption ? `<figcaption>${esc(caption)}</figcaption>` : "";
   return `<figure class="diagram ${cls}">${inner}${cap}</figure>`;
+}
+
+/** The two copies of a figure. @param {string} label @param {string} light @param {string} dark */
+function copies(label, light, dark) {
+  return `<div class="dg-light" role="img" aria-label="${esc(label)}">${light}</div>` +
+    `<div class="dg-dark" role="img" aria-label="${esc(label)}">${dark}</div>`;
+}
+
+function mermaid(src, caption, file) {
+  const draw = (/** @type {"light" | "dark"} */ scheme) => {
+    const c = PALETTE[scheme];
+    const { svg, warnings } = mermaidApi.renderSync(src, {
+      config: {
+        securityLevel: "strict",
+        theme: "base",
+        fontFamily: FONT,
+        themeVariables: {
+          fontFamily: FONT,
+          background: c.paper,
+          primaryColor: c.box,
+          primaryBorderColor: c.border,
+          primaryTextColor: c.ink,
+          lineColor: c.line,
+          xyChart: { plotColorPalette: c.accent, backgroundColor: "transparent" },
+        },
+      },
+    });
+    for (const w of warnings ?? []) console.warn(`mermaid: ${file}: ${w.message ?? w}`);
+    return svg;
+  };
+  return figure("dg-mermaid", copies(caption || "diagram", draw("light"), draw("dark")), caption);
 }
 
 function declart(src, caption, file) {
@@ -19,10 +62,7 @@ function declart(src, caption, file) {
   const dark = render(src, "dark", undefined, { transparent: true });
   let alt = "";
   try { alt = describe(src); } catch { /* optional */ }
-  const label = esc(alt || caption || "diagram");
-  const inner =
-    `<div class="dg-light" role="img" aria-label="${label}">${svg}</div>` +
-    `<div class="dg-dark" role="img" aria-label="${label}">${dark}</div>`;
+  const inner = copies(alt || caption || "diagram", svg, dark);
   const kind = (src.match(/^\s*kind\s*=\s*"([a-z_]+)"/m) || [])[1] || "x";
   return figure(`dg-declart dg-${kind}`, inner, caption);
 }
@@ -33,9 +73,8 @@ export const diagrams = {
   code(node, ctx) {
     if (node.lang !== "declart" && node.lang !== "mermaid") return;
     const caption = (node.meta || "").trim();
-    const value = node.lang === "declart"
-      ? declart(node.value, caption, ctx?.file?.path ?? "")
-      : figure("dg-mermaid", `<pre class="mermaid">${esc(node.value)}</pre>`, caption);
+    const draw = node.lang === "declart" ? declart : mermaid;
+    const value = draw(node.value, caption, ctx?.file?.path ?? "");
     ctx.replaceNode(node, { type: "html", value });
   },
 };

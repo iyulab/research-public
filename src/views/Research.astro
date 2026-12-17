@@ -188,30 +188,4 @@ const kindLabel = (k: string) => ({
     b.textContent = b.dataset.done ?? "";
     setTimeout(() => (b.textContent = label), 1600);
   }));
-  if (document.querySelector("pre.mermaid")) {
-    import("mermaid").then(({ default: mermaid }) => {
-      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-      const page = getComputedStyle(document.documentElement);
-      const color = (name: string) => page.getPropertyValue(name).trim();
-      const font = getComputedStyle(document.body).fontFamily;
-      // Every color is named here, from the page's own palette where it has one: a library theme's
-      // defaults change between versions, and a transparent background lets lines cross edge labels.
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: "strict",
-        theme: "base",
-        fontFamily: font,
-        themeVariables: {
-          fontFamily: font,
-          background: color("--paper"),
-          primaryColor: dark ? "#262626" : "#f1ede4",
-          primaryBorderColor: dark ? "#8a8a8a" : "#9a9384",
-          primaryTextColor: color("--ink"),
-          lineColor: dark ? "#b0b0b0" : "#555",
-          xyChart: { plotColorPalette: color("--accent"), backgroundColor: "transparent" },
-        },
-      });
-      mermaid.run({ querySelector: "pre.mermaid" });
-    });
-  }
 </script>
