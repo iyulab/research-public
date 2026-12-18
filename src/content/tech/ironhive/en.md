@@ -59,7 +59,7 @@ A person's approval can be required before a given agent acts. In a sequential r
 
 <div class="principles">
 <div><b>It runs without the cloud</b>The design is local-first. With the model on your own computer or an in-house server, the same code works where there is no internet connection and where data may not leave.</div>
-<div><b>The framework deals with fussy models</b>Some models refuse a whole request over one common setting. IronHive leaves out sampling values that a model does not accept. It also turns each company's "input too long" error into a single exception type.</div>
+<div><b>The framework deals with fussy models</b>Some models refuse a whole request over one common setting. IronHive leaves out sampling values that a model does not accept and says so in a warning on the response. It also turns each company's "input too long" error into a single exception type.</div>
 <div><b>A graph always ends</b>A graph with a loop in it is refused when it is built. Work that has to repeat belongs to hub-and-spoke or group chat, where a number of rounds or a stopping condition is set.</div>
 </div>
 
