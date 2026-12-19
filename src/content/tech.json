@@ -73,5 +73,19 @@
       "title": "HoneAI — predictions that say who answered and why",
       "summary": "A .NET library that arranges ML models, rules, language models and people as tiers, cheapest first, lets a tier answer only where it has earned that, and makes every answer carry which tier gave it and why."
     }
+  },
+  {
+    "id": "gil",
+    "date": "2026-12-17",
+    "area": "ai-oversight",
+    "repo": "https://github.com/iyulab/gil",
+    "ko": {
+      "title": "Gil — 확정된 기록에서 배워 빈칸을 제안하고, 약속을 센다",
+      "summary": "사람들이 확정한 기록을 순서대로 다시 돌려 보아 양식의 빈칸에 넣을 값을 얼마나 믿을지 정하고, 그 약속이 지켜졌는지 세는 라이브러리입니다."
+    },
+    "en": {
+      "title": "Gil — suggestions learned from settled records, with a counted promise",
+      "summary": "A library that replays the records people have settled to decide how far a suggested form value can be trusted, and counts whether that promise was kept."
+    }
   }
 ]

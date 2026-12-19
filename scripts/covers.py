@@ -227,6 +227,30 @@ def honeai() -> str:
     return svg("".join(out))
 
 
+def gil() -> str:
+    """Rows of settled records; in each new row the last field is either filled from memory
+    or left open for a person, and the share filled grows as the rows accumulate."""
+    r = random.Random(23)
+    out = []
+    rows, x0, y0, dy = 20, 120, 100, 37
+    box_x = 1290
+    for k in range(rows):
+        y = y0 + k * dy
+        x = x0
+        while x < box_x - 110:
+            w = r.choice([46, 70, 96, 130])
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="13" rx="6.5" fill="{SOFT}"/>')
+            x += w + 16
+        known = r.random() < 0.15 + 0.75 * k / (rows - 1)
+        if known:
+            out.append(f'<rect x="{box_x}" y="{y - 6}" width="190" height="25" rx="5" fill="{NAVY}"/>')
+        else:
+            out.append(f'<rect x="{box_x}" y="{y - 6}" width="190" height="25" rx="5" fill="none" stroke="{OCHRE}" stroke-width="5"/>')
+            out.append(f'<circle cx="{box_x + 240}" cy="{y + 6}" r="11" fill="{RUST}"/>')
+    out.append(f'<line x1="{box_x - 40}" y1="60" x2="{box_x - 40}" y2="{H - 60}" stroke="{INK}" stroke-width="3" stroke-dasharray="10 9"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -235,6 +259,7 @@ COVERS = {
     "formology": formology,
     "ironhive": ironhive,
     "honeai": honeai,
+    "gil": gil,
 }
 
 if __name__ == "__main__":

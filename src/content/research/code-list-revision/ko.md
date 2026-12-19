@@ -21,6 +21,7 @@ outputs:
   - kind: software
     title: "Gil (오픈소스 기록 보조기)"
     url: "https://github.com/iyulab/gil"
+related_tech: [gil]
 cite_doi: "10.5281/zenodo.24069103"
 bibtex: |
   @misc{jung2026code,
