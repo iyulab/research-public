@@ -10,6 +10,7 @@ docs:
     url: "https://github.com/iyulab/gil/blob/main/docs/settled-records.md"
   - label: "변경 기록"
     url: "https://github.com/iyulab/gil/blob/main/CHANGELOG.md"
+approved: 2026-12-19
 ---
 
 민원 창구에 오래 앉은 직원은 접수증의 «담당 부서» 칸을 거의 보지도 않고 채웁니다. 비슷한 건을 수백 번 처리했기 때문입니다. 처음 보는 종류의 건이 오면 그 직원도 칸을 비워 두고 선임에게 묻습니다. 잘하는 직원은 많이 아는 사람이기 전에, 아는 것과 모르는 것을 가르는 사람입니다.

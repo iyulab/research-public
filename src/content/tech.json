@@ -86,6 +86,7 @@
     "en": {
       "title": "Gil — suggestions learned from settled records, with a counted promise",
       "summary": "A library that replays the records people have settled to decide how far a suggested form value can be trusted, and counts whether that promise was kept."
-    }
+    },
+    "approved": "2026-12-19"
   }
 ]

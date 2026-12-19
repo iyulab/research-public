@@ -10,6 +10,7 @@ docs:
     url: "https://github.com/iyulab/gil/blob/main/docs/settled-records.md"
   - label: Changelog
     url: "https://github.com/iyulab/gil/blob/main/CHANGELOG.md"
+approved: 2026-12-19
 ---
 
 A clerk who has sat at a service desk for years fills in the "responsible team" box almost without looking. They have handled hundreds of cases like it. When a case of a kind they have never seen arrives, the same clerk leaves the box empty and asks someone senior. What makes a clerk good is less how much they know than how well they tell what they know from what they do not.
