@@ -12,6 +12,7 @@ docs:
     url: "https://docs.rs/undoc"
   - label: Changelog
     url: "https://github.com/iyulab/undoc/blob/main/CHANGELOG.md"
+approved: 2026-12-20
 ---
 
 Most people have pasted a Word report into a plain text editor at some point. The words arrive, but the headings no longer stand apart from the body, and a table turns into a pile of words out of line. A person can still read it by remembering the original. A program that has to read it in their place cannot.

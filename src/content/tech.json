@@ -101,6 +101,7 @@
     "en": {
       "title": "undoc — text out of office documents, with the structure kept",
       "summary": "A Rust library that takes the content out of Word, Excel and PowerPoint files with the structure of headings, lists and tables intact, and writes it as Markdown, plain text or JSON."
-    }
+    },
+    "approved": "2026-12-20"
   }
 ]

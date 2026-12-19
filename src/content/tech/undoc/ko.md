@@ -12,6 +12,7 @@ docs:
     url: "https://docs.rs/undoc"
   - label: "변경 기록"
     url: "https://github.com/iyulab/undoc/blob/main/CHANGELOG.md"
+approved: 2026-12-20
 ---
 
 Word 로 쓴 보고서를 메모장에 붙여 넣어 본 적이 있을 것입니다. 글자는 그대로 따라오지만 제목은 본문과 구별되지 않고, 표는 줄이 어긋난 낱말 더미가 됩니다. 사람은 원본을 떠올리며 읽어 낼 수 있습니다. 그 글을 대신 읽을 프로그램은 그러지 못합니다.
