@@ -88,5 +88,19 @@
       "summary": "A library that replays the records people have settled to decide how far a suggested form value can be trusted, and counts whether that promise was kept."
     },
     "approved": "2026-12-19"
+  },
+  {
+    "id": "undoc",
+    "date": "2026-12-16",
+    "area": "knowledge",
+    "repo": "https://github.com/iyulab/undoc",
+    "ko": {
+      "title": "undoc — 사무용 문서에서 구조를 지킨 채 글을 꺼낸다",
+      "summary": "Word · Excel · PowerPoint 파일에서 제목, 목록, 표의 구조를 지킨 채 내용을 꺼내 Markdown · 일반 텍스트 · JSON 으로 옮기는 Rust 라이브러리입니다."
+    },
+    "en": {
+      "title": "undoc — text out of office documents, with the structure kept",
+      "summary": "A Rust library that takes the content out of Word, Excel and PowerPoint files with the structure of headings, lists and tables intact, and writes it as Markdown, plain text or JSON."
+    }
   }
 ]

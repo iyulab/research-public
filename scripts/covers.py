@@ -251,6 +251,43 @@ def gil() -> str:
     return svg("".join(out))
 
 
+def undoc() -> str:
+    """Pages on the left, each with a heading, lines and a table whose header cell spans two columns;
+    on the right the same parts in one column, the heading still a heading and the cells still in their columns."""
+    r = random.Random(53)
+    out = []
+
+    def table(x: float, y: float, cw: float, ch: float, rows: int) -> None:
+        out.append(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" fill="{SOFT}"/>')
+        out.append(f'<rect x="{x + cw + 6}" y="{y}" width="{2 * cw + 6}" height="{ch}" fill="{OCHRE}"/>')
+        for k in range(1, rows):
+            for c in range(3):
+                fill = SOFT if (k + c) % 3 else INK
+                out.append(f'<rect x="{x + c * (cw + 6)}" y="{y + k * (ch + 6)}" width="{cw}" height="{ch}" fill="{fill}" opacity=".8"/>')
+
+    for i in range(3):
+        px, py = 120 + i * 46, 110 + i * 40
+        out.append(f'<rect x="{px}" y="{py}" width="430" height="600" fill="{BG}" stroke="{INK}" stroke-width="4"/>')
+    px, py = 212, 190
+    out.append(f'<rect x="{px + 40}" y="{py + 44}" width="230" height="24" fill="{NAVY}"/>')
+    for k in range(4):
+        out.append(f'<rect x="{px + 40}" y="{py + 100 + k * 30}" width="{r.choice([300, 340, 260, 350])}" height="11" rx="5.5" fill="{SOFT}"/>')
+    table(px + 40, py + 250, 108, 34, 5)
+    out.append(f'<line x1="700" y1="450" x2="850" y2="450" stroke="{RUST}" stroke-width="7"/>')
+    out.append(f'<path d="M850 450 l-26 -18 v36 z" fill="{RUST}"/>')
+    x, y = 930, 130
+    for block in range(2):
+        out.append(f'<rect x="{x}" y="{y}" width="{340 - block * 90}" height="30" fill="{NAVY}"/>')
+        y += 62
+        for k in range(3):
+            out.append(f'<rect x="{x}" y="{y}" width="{r.choice([520, 470, 560, 430])}" height="13" rx="6.5" fill="{SOFT}"/>')
+            y += 34
+        y += 20
+        table(x, y, 176, 34, 4 if block == 0 else 3)
+        y += (4 if block == 0 else 3) * 40 + 44
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -260,6 +297,7 @@ COVERS = {
     "ironhive": ironhive,
     "honeai": honeai,
     "gil": gil,
+    "undoc": undoc,
 }
 
 if __name__ == "__main__":
