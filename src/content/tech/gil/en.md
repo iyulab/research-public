@@ -25,6 +25,16 @@ Filling such a field automatically is hard for two reasons. The choices cannot a
 
 Gil handles both from the saved settled records alone, with no separately trained model. Values come from the records, so no list has to be fixed beforehand. How often they will be right is measured by replaying those records.
 
+## What it does well
+
+**It promises low.** How often a trusted answer will be right is not promised at the precision measured on recent records. It is lowered to the bottom of a statistical interval, to be read as a floor, not a forecast. The documentation also says first that none of its numbers is a guarantee about the records to come.
+
+**It does not learn from values it filled itself.** A value filled without a person settling it stays in the record, but memory does not learn it. Otherwise an answer would come back as evidence for itself. For an application that fills values on its own there is a check: decisions are drawn at random with a probability fixed beforehand, a person settles them again without seeing the filled value, and the probability enters the count so the promise does not tilt.
+
+**When it cannot answer the value, it can still answer the class.** Where the leading characters of a value name its class, as with the chapter of a fault code or the class of a classification symbol, a value that cannot be answered can still be given its class. Which fields decide a value is not guessed by a person either. It is chosen by replaying the records.
+
+**No model, no server, one package.** The decision core is written in Rust, and .NET and Python use the same core. The .NET package carries the native library for eight runtimes and needs no other package. The text normalization rules are documented, so another implementation can be checked to give the same result, byte for byte, on the same input.
+
 ## How it works
 
 In the figure below, watch where an answer splits into "trusted answer" and "a person decides". Each layer of evidence has a threshold, and only an answer above it is trusted.
