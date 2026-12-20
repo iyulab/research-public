@@ -116,6 +116,7 @@
     "en": {
       "title": "U-Nesting — where parts go on a sheet and boxes in a container",
       "summary": "A Rust library that finds where to put parts of many shapes on a sheet and boxes of many sizes in a container without overlap. It handles geometry and search, and leaves the industry context to the application."
-    }
+    },
+    "approved": "2026-12-20"
   }
 ]

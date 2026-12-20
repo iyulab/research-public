@@ -14,6 +14,7 @@ docs:
     url: "https://docs.rs/u-nesting"
   - label: "변경 기록"
     url: "https://github.com/iyulab/u-nesting/blob/main/CHANGELOG.md"
+approved: 2026-12-20
 ---
 
 밀어 놓은 반죽에 쿠키 틀을 찍어 본 사람은 압니다. 틀을 아무 데나 찍으면 반죽이 절반쯤 남고, 틀을 돌려 가며 서로 바짝 붙이면 같은 반죽에서 몇 개가 더 나옵니다. 틀이 한 가지 모양이면 금방 요령이 생깁니다. 모양이 아홉 가지에 쉰 개를 찍어야 한다면 이야기가 달라집니다.

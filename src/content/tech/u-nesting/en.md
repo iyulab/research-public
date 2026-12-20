@@ -14,6 +14,7 @@ docs:
     url: "https://docs.rs/u-nesting"
   - label: "Changelog"
     url: "https://github.com/iyulab/u-nesting/blob/main/CHANGELOG.md"
+approved: 2026-12-20
 ---
 
 Anyone who has cut cookies out of rolled dough knows the problem. Press the cutter down anywhere and half the dough is left over; turn it and pack the cuts tightly and the same dough gives a few more. With one shape the knack comes quickly. With nine shapes and fifty pieces to cut, it does not.
