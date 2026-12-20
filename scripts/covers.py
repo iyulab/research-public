@@ -381,6 +381,28 @@ def document_parsers() -> str:
     return svg("".join(out))
 
 
+def lm_supply() -> str:
+    """A small empty package on the left; machines of three sizes on the right, each drawing down
+    a block sized to what it can hold."""
+    out = []
+    out.append(f'<rect x="150" y="360" width="200" height="180" fill="{BG}" stroke="{INK}" stroke-width="5"/>')
+    out.append(f'<line x1="150" y1="420" x2="350" y2="420" stroke="{INK}" stroke-width="4"/>')
+    out.append(f'<rect x="232" y="360" width="36" height="60" fill="{OCHRE}"/>')
+    shelf_y = 150
+    blocks = [(620, 300), (920, 200), (1220, 110)]
+    out.append(f'<line x1="540" y1="{shelf_y}" x2="1460" y2="{shelf_y}" stroke="{INK}" stroke-width="4" stroke-dasharray="16 12"/>')
+    for i, (x, size) in enumerate(blocks):
+        w = 230
+        top = 760 - size - 60
+        out.append(f'<rect x="{x}" y="{top}" width="{w}" height="{size + 60}" fill="{BG}" stroke="{INK}" stroke-width="5"/>')
+        out.append(f'<rect x="{x + 22}" y="{760 - size - 22}" width="{w - 44}" height="{size}" fill="{NAVY if i == 0 else (OCHRE if i == 1 else SOFT)}"/>')
+        out.append(f'<line x1="{x + w / 2}" y1="{shelf_y}" x2="{x + w / 2}" y2="{top - 26}" stroke="{RUST}" stroke-width="6"/>')
+        out.append(f'<path d="M{x + w / 2} {top - 4} l-18 -26 h36 z" fill="{RUST}"/>')
+        out.append(f'<rect x="{x - 12}" y="760" width="{w + 24}" height="14" fill="{INK}"/>')
+    out.append(f'<line x1="350" y1="450" x2="520" y2="450" stroke="{RUST}" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -393,6 +415,7 @@ COVERS = {
     "undoc": undoc,
     "u-nesting": u_nesting,
     "document-parsers": document_parsers,
+    "lm-supply": lm_supply,
 }
 
 if __name__ == "__main__":
