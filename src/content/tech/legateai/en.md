@@ -31,6 +31,18 @@ Every decision carries one of three weights.
 | Provisional | Writes down the options and acts on its own recommendation | Confirms or corrects it later |
 | Ask | Gives grounds and trade-offs for each option and recommends one; does not act | Chooses |
 
+## What it does well
+
+**An approval is not counted as evidence of trust.** When a person approves a question, they have already seen the agent's recommendation. That is a choice, not an independent second judgment, so it is never counted as agreement. The only evidence that widens the range is a recheck made without seeing the agent's answer.
+
+**The agent cannot know what will be looked at again.** The key that draws the decisions to recheck is held by the adopter, never by the agent. The probability and the method are recorded before anyone judges, and anyone holding the key can repeat the draw.
+
+**The same records give the same judgment.** The calculation that sets the weight reads only the records and the settings. It uses no clock, no key and no hidden state, so the same inputs give the same weight and the same reasons. The result carries its reasons and the evidence it read, and a decision without its grounds cannot be written in the record format at all.
+
+**When the agent changes, trust is earned again.** What widens the range is measured agreement, not elapsed time or confidence. An agent whose model, prompt or tools have changed is a new revision, and each kind of decision starts its record of agreement anew.
+
+**No dependencies, and any language.** The reference implementation, a .NET library and the `legate` command, depends on no other package. The records an implementation must accept and the ones it must refuse are published as conformance data, so an implementation in another language can be checked against the same set.
+
 ## How it works
 
 What to notice in the figure below is the order. The agent's record is looked at last.
