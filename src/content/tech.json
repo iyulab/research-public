@@ -118,5 +118,19 @@
       "summary": "A Rust library that finds where to put parts of many shapes on a sheet and boxes of many sizes in a container without overlap. It handles geometry and search, and leaves the industry context to the application."
     },
     "approved": "2026-12-20"
+  },
+  {
+    "id": "document-parsers",
+    "date": "2026-12-20",
+    "area": "knowledge",
+    "repo": "https://github.com/iyulab/unpdf",
+    "ko": {
+      "title": "unpdf · undoc · unhwp — PDF, 오피스, 한글 문서에서 구조를 지킨 채 글을 꺼낸다",
+      "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 지킨 채 내용을 꺼내는 세 Rust 라이브러리입니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
+    },
+    "en": {
+      "title": "unpdf, undoc, unhwp — text out of PDF, office and HWP documents, with the structure kept",
+      "summary": "Three Rust libraries that take the content out of PDF, Word, Excel and PowerPoint, and Korean HWP documents with headings, lists and tables intact. PDF extraction ranks second of 16 engines on a public benchmark."
+    }
   }
 ]

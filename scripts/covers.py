@@ -334,6 +334,53 @@ def u_nesting() -> str:
     return svg("".join(out))
 
 
+def document_parsers() -> str:
+    """Three kinds of page on the left (a two-column page, a page with a table, a page with numbered
+    paragraphs) converge on one structured column on the right."""
+    out = []
+    pages = [(120, 90), (120, 340), (120, 590)]
+    for i, (px, py) in enumerate(pages):
+        out.append(f'<rect x="{px}" y="{py}" width="380" height="220" fill="{BG}" stroke="{INK}" stroke-width="4"/>')
+        out.append(f'<rect x="{px + 24}" y="{py + 22}" width="150" height="18" fill="{NAVY}"/>')
+        if i == 0:
+            for c in range(2):
+                for k in range(6):
+                    out.append(f'<rect x="{px + 24 + c * 172}" y="{py + 62 + k * 24}" width="{150 - (k % 3) * 18}" height="9" rx="4.5" fill="{SOFT}"/>')
+        elif i == 1:
+            out.append(f'<rect x="{px + 24}" y="{py + 62}" width="104" height="26" fill="{SOFT}"/>')
+            out.append(f'<rect x="{px + 134}" y="{py + 62}" width="214" height="26" fill="{OCHRE}"/>')
+            for k in range(1, 4):
+                for c in range(3):
+                    out.append(f'<rect x="{px + 24 + c * 110}" y="{py + 62 + k * 32}" width="104" height="26" fill="{SOFT if (k + c) % 3 else INK}" opacity=".8"/>')
+        else:
+            for k in range(5):
+                out.append(f'<circle cx="{px + 34}" cy="{py + 70 + k * 28}" r="9" fill="{OCHRE}"/>')
+                out.append(f'<rect x="{px + 56}" y="{py + 65 + k * 28}" width="{280 - (k % 2) * 60}" height="10" rx="5" fill="{SOFT}"/>')
+        out.append(f'<path d="M520 {py + 110} C 660 {py + 110}, 700 450, 840 450" fill="none" stroke="{RUST}" stroke-width="6"/>')
+    out.append(f'<path d="M866 450 l-28 -19 v38 z" fill="{RUST}"/>')
+    x, y = 930, 110
+    out.append(f'<rect x="{x - 30}" y="{y - 30}" width="590" height="740" fill="{BG}" stroke="{INK}" stroke-width="4"/>')
+    out.append(f'<rect x="{x}" y="{y}" width="300" height="28" fill="{NAVY}"/>')
+    y += 58
+    for w in (500, 440, 520, 380):
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="12" rx="6" fill="{SOFT}"/>')
+        y += 30
+    y += 14
+    out.append(f'<rect x="{x}" y="{y}" width="170" height="30" fill="{SOFT}"/>')
+    out.append(f'<rect x="{x + 178}" y="{y}" width="348" height="30" fill="{OCHRE}"/>')
+    for k in range(1, 4):
+        for c in range(3):
+            out.append(f'<rect x="{x + c * 178}" y="{y + k * 38}" width="170" height="30" fill="{SOFT if (k + c) % 3 else INK}" opacity=".8"/>')
+    y += 4 * 38 + 22
+    out.append(f'<rect x="{x}" y="{y}" width="220" height="24" fill="{NAVY}"/>')
+    y += 50
+    for k in range(5):
+        out.append(f'<circle cx="{x + 10}" cy="{y + 6}" r="10" fill="{OCHRE}"/>')
+        out.append(f'<rect x="{x + 34}" y="{y}" width="{460 - (k % 2) * 90}" height="12" rx="6" fill="{SOFT}"/>')
+        y += 34
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -345,6 +392,7 @@ COVERS = {
     "gil": gil,
     "undoc": undoc,
     "u-nesting": u_nesting,
+    "document-parsers": document_parsers,
 }
 
 if __name__ == "__main__":
