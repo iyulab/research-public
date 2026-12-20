@@ -22,6 +22,16 @@ A small model is cheap and fast, but you cannot tell when it will be wrong. Lang
 
 HoneAI looks at the record of being right instead of at confidence. And it attaches to each answer who gave it, and on what standing.
 
+## What it does well
+
+**It attaches lightly.** The core package, `HoneAI.Core`, takes no third-party package. It reaches a model server over HTTP, never as an SDK reference, so swapping the server leaves your dependencies as they are. This is before 1.0 and the API may change, but the base contracts that carry an answer and its provenance are additive-only within 0.x, and a test enforces it.
+
+**Waiting for a person is not tied to a process.** A review is stored state, not a wait in memory. One process opens it and a person decides it from another, hours or days later. Each step of retraining, review and replacement is saved as well, so whichever process resumes the run finishes it, after a restart too. Automated tests run the whole loop against a real MLoop server.
+
+**Thin evidence is not promoted, and a decline is rolled back without approval.** When promotion is decided on evidence without a person, the new model and the one in production are scored on the same labels and paired row by row. If the evidence is thin, the gate refuses and production stays. If a promoted model then loses its standing on the record, putting back the model it replaced needs no approval.
+
+**The provenance of every answer is kept as a ledger.** An audit trail is included that appends who answered and why to a line-based file, and never rewrites it. Records written by older versions still read in the current format, and a line cut short mid-write is skipped.
+
 ## How it works
 
 What to notice in the figure below is the two reasons an answer goes up: the tier has not earned the right yet, or the answer is one that must not be missed. Those always reach the top tier.
