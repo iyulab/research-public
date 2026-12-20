@@ -24,6 +24,14 @@ When a system is designed, a developer usually listens to the work and translate
 
 A form is different. The people who do the work made it and use it every day. What gets written, who fills it in and what gets attached are already settled. Formology takes forms as the input to design, so the design begins where those people can check it in their own words.
 
+## What it does well
+
+**The business side and the developers agreed on one list in a single workshop.** In the manufacturing case published with the method, every participant agreed on the spot to the list of forms the workshop produced, and requirements gathering ended with that list. No further requirements session was held during development. Forms were added, but all of them as increments on the existing list, and no change overturned the design. This is one case, with no control group.
+
+**Every result points to the form and the field it came from.** Each claim in the derived structure has to be able to point to the document and the field that produced it, and no claim is made without a source. Whether two documents refer to the same thing is answered with one of three: the same, unknown, or different. "Unknown" goes to a person.
+
+**The rules can be judged.** Each rule ends with the observation that counts as breaking it, so whether it was followed is settled by observation, not by interpretation. The rules do not have to be met all at once either. They are grouped into profiles, so they can be adopted in parts, starting from the basic one.
+
 ## How it works
 
 What to notice in the figure below is the two routes to the ontology. What a form states is computed by rule. What it leaves unstated is proposed by AI and then confirmed by a person.
