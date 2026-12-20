@@ -103,5 +103,19 @@
       "summary": "A Rust library that takes the content out of Word, Excel and PowerPoint files with the structure of headings, lists and tables intact, and writes it as Markdown, plain text or JSON."
     },
     "approved": "2026-12-20"
+  },
+  {
+    "id": "u-nesting",
+    "date": "2026-12-19",
+    "area": "industrial",
+    "repo": "https://github.com/iyulab/u-nesting",
+    "ko": {
+      "title": "U-Nesting — 판 위의 부품과 상자 속의 짐이 놓일 자리를 찾는다",
+      "summary": "판 위에 여러 모양의 부품을, 컨테이너 안에 여러 크기의 상자를 겹치지 않게 놓는 자리를 찾는 Rust 라이브러리입니다. 도형 계산과 탐색만 다루고 산업의 맥락은 쓰는 쪽에 둡니다."
+    },
+    "en": {
+      "title": "U-Nesting — where parts go on a sheet and boxes in a container",
+      "summary": "A Rust library that finds where to put parts of many shapes on a sheet and boxes of many sizes in a container without overlap. It handles geometry and search, and leaves the industry context to the application."
+    }
   }
 ]

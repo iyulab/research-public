@@ -288,6 +288,52 @@ def undoc() -> str:
     return svg("".join(out))
 
 
+def u_nesting() -> str:
+    """A sheet on the left with parts scattered loosely; on the right parts of the same kinds turned and
+    packed against the bottom-left corner, the unused length of the sheet left clear."""
+    out = []
+    # (w, h, fill) for each part; an L-shape is drawn as a path from its bounding box
+    parts = [(150, 90, NAVY), (90, 150, SOFT), (120, 120, OCHRE), (180, 70, SOFT), (70, 180, NAVY),
+             (110, 110, SOFT), (160, 100, OCHRE), (100, 160, SOFT), (130, 80, NAVY)]
+
+    def part(x: float, y: float, w: float, h: float, fill: str, ell: bool, turn: float = 0) -> None:
+        if ell:
+            d = f"M{x} {y} h{w} v{h * .45} h{-w * .55} v{h * .55} h{-w * .45} z"
+        else:
+            d = f"M{x} {y} h{w} v{h} h{-w} z"
+        t = f' transform="rotate({turn} {x + w / 2} {y + h / 2})"' if turn else ""
+        out.append(f'<path d="{d}" fill="{fill}" stroke="{INK}" stroke-width="3"{t}/>')
+
+    r = random.Random(61)
+    sx, sy, sw, sh = 110, 130, 560, 640
+    out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    cells = [(c, k) for k in range(3) for c in range(3)]
+    for i, (w, h, fill) in enumerate(parts):
+        c, k = cells[i]
+        x = sx + 24 + c * 180 + r.uniform(0, 30)
+        y = sy + 24 + k * 205 + r.uniform(0, 20)
+        part(x, y, min(w, 130), min(h, 150), fill, i % 3 == 1, r.choice([-14, -8, 9, 16]))
+    out.append(f'<line x1="720" y1="450" x2="870" y2="450" stroke="{RUST}" stroke-width="7"/>')
+    out.append(f'<path d="M870 450 l-26 -18 v36 z" fill="{RUST}"/>')
+    sx = 930
+    out.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="none" stroke="{INK}" stroke-width="4"/>')
+    gap, x, base = 10, sx + 14, sy + sh - 14
+    rows = [[(150, 90, NAVY, False), (180, 90, SOFT, False), (190, 90, OCHRE, True)],
+            [(120, 120, OCHRE, False), (110, 120, SOFT, True), (160, 120, NAVY, False), (110, 120, SOFT, False)],
+            [(100, 150, SOFT, False), (130, 150, NAVY, True), (150, 150, OCHRE, False), (120, 150, SOFT, False)]]
+    y = base
+    for row in rows:
+        h = row[0][1]
+        y -= h
+        x = sx + 14
+        for w, hh, fill, ell in row:
+            part(x, y, w, hh, fill, ell)
+            x += w + gap
+        y -= gap
+    out.append(f'<line x1="{sx + 14}" y1="{y - 16}" x2="{sx + sw - 14}" y2="{y - 16}" stroke="{RUST}" stroke-width="3" stroke-dasharray="14 10"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -298,6 +344,7 @@ COVERS = {
     "honeai": honeai,
     "gil": gil,
     "undoc": undoc,
+    "u-nesting": u_nesting,
 }
 
 if __name__ == "__main__":
