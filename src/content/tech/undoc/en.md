@@ -27,6 +27,23 @@ One part of a table that breaks easily is a merged cell. When one header cell sp
 
 undoc reads these files with that structure kept. It handles the current formats (DOCX, XLSX, PPTX) and the binary formats of the 97-2003 era (DOC, XLS, PPT).
 
+## What it does well
+
+**Whether structure survives is measured on a public benchmark.** No public dataset pairs Word documents with a ground truth in Markdown, so the 200 ground-truth documents of the public [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench) were typeset as Word documents and the output was scored with that benchmark's own evaluator. undoc 0.16.0 scores 0.993 overall, out of 1.
+
+| What is measured | Score | Documents scored |
+|:---|---:|---:|
+| Overall | 0.993 | 200 |
+| Text in reading order | 0.991 | 200 |
+| Table structure | 0.970 | 42 |
+| Heading structure | 0.996 | 107 |
+
+This test measures whether the structure a document declares survives extraction. It is a different test from the PDF benchmark, where structure has to be inferred from the layout of the page, and the scores cannot be set side by side. The script that builds the corpus and the scoring steps are in the repository's [benchmark document](https://github.com/iyulab/undoc/blob/main/docs/BENCHMARKS.md), so anyone can run it again.
+
+**A result with something missing is not called a success.** A result that quietly skipped one slide or one sheet cannot be told apart by whoever receives it. A successful result from undoc is always the whole document.
+
+**Merged cells are carried in the way the use needs.** Choose among the default, where a spanning header stays above its own data, a rendering that keeps the merge itself, and one where a single row reads on its own.
+
 ## How it works
 
 The thing to look at in the figure is the document structure in the middle. Whatever the format, a file is first read into the same structure, and all three outputs come from it.
