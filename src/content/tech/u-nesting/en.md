@@ -28,6 +28,16 @@ The difficulty is the number of cases. As parts are added, the combinations of o
 
 U-Nesting is a computation engine that joins the two. In the plane it places polygons, with holes, inside a rectangular or polygonal boundary. In space it places boxes in a container under a mass limit, gravity and stability.
 
+## What it does well
+
+**More time never costs you.** A search leans on randomness, so a long run can end worse than a simple method. U-Nesting's search strategies for the plane do not return a layout that places fewer parts, or uses more length, than the layout filled from the bottom left on the same input. What the quick method gives is always the floor.
+
+**It checks the layouts it makes.** A checker that judges a layout against its problem ships with the engine. The measurement in the README solves the twelve ESICUP irregular strip-packing instances, a public standard set of the field, with the seven strategies, and judges every layout with this checker before measuring it. No run had a violation. The measurement is published as it is, including the gap to the best results known in the literature, and one command runs it again.
+
+**One engine for the plane and for space.** Placing polygons with holes inside a polygonal boundary, and loading boxes under a mass limit, gravity and stability, are solved with the same settings and a result of the same shape.
+
+**The same engine from the browser to the server.** It is used from Rust, C, .NET, Python and JavaScript, and the demo page solves in the browser itself through WebAssembly.
+
 ## How it works
 
 The figure below shows the flow when a search strategy is chosen. The part to look at is the "baseline layout" in the middle. What a search finds is compared with a quickly built layout, and a layout worse than that one is not returned.
