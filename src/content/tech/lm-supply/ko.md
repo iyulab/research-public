@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/GPU_PROVIDERS.md"
   - label: "메모리 요건"
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/MEMORY_REQUIREMENTS.md"
+approved: 2026-12-20
 ---
 
 AI 기능을 프로그램에 넣는 가장 쉬운 길은 바깥의 서비스를 부르는 것입니다. 그러면 문서와 대화가 회사 밖으로 나가고, 쓰는 만큼 요금이 붙고, 인터넷이 끊기면 기능도 멈춥니다. 모델을 내 컴퓨터에서 돌리면 이 셋이 사라집니다. 대신 다른 일이 생깁니다. 어떤 모델을 받을지, 이 기계의 그래픽 카드로 돌릴 수 있는지, 수 기가바이트짜리 파일을 어디에 둘지를 정해야 합니다.

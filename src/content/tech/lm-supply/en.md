@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/GPU_PROVIDERS.md"
   - label: "Memory requirements"
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/MEMORY_REQUIREMENTS.md"
+approved: 2026-12-20
 ---
 
 The easiest way to put an AI feature into a program is to call a service outside. Then documents and conversations leave the company, a bill grows with use, and the feature stops when the connection does. Running the model on your own computer removes all three. It brings other work instead: which model to fetch, whether this machine's graphics card can run it, where to keep a file of several gigabytes.

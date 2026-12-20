@@ -20,6 +20,7 @@ docs:
     url: "https://iyulab.github.io/undoc/"
   - label: "브라우저에서 써 보기 — 한글 문서"
     url: "https://iyulab.github.io/unhwp/"
+approved: 2026-12-20
 ---
 
 회사의 지식은 문서에 들어 있습니다. 계약서는 PDF 로, 보고서는 Word 와 PowerPoint 로, 공문은 한글 파일로 쌓입니다. 사람은 이 문서를 열어 읽으면 됩니다. 검색 엔진이나 언어 모델에 읽히려면 먼저 글로 바꿔야 하고, 이때 제목과 표가 무너지면 그 뒤의 모든 단계가 어두워집니다.

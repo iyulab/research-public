@@ -20,6 +20,7 @@ docs:
     url: "https://iyulab.github.io/undoc/"
   - label: "Try it in the browser: HWP documents"
     url: "https://iyulab.github.io/unhwp/"
+approved: 2026-12-20
 ---
 
 A company's knowledge sits in documents. Contracts pile up as PDF, reports as Word and PowerPoint, official notices in Korea as HWP files. A person opens them and reads. For a search engine or a language model they have to be turned into text first, and if headings and tables collapse at that point, every later step works in the dark.
