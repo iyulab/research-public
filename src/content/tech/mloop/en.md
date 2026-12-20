@@ -22,6 +22,18 @@ Making the model is not the end. A model out in the field starts to go wrong —
 
 Putting one predictive model into the field usually takes several tools and people: data preparation, model selection, training and deployment. MLoop shrinks this to three commands — `init` → `train` → `predict` — with nothing but the .NET SDK. It is built on Microsoft's ML.NET and fills the gap left by the discontinued ML.NET CLI.
 
+## What it does well
+
+**It tells you whether a difference between two models is chance.** A slightly higher score does not make the new model better. The gap may be one that flips with which rows happened to be drawn. For classifiers and regressors, `mloop evaluate --against` scores both models on the same rows, pairs them row by row, and gives the difference with its 95% interval. The verdict is one of three: the candidate is better, the baseline is better, or the two cannot be told apart.
+
+**It judges the retraining signal by the weight of the evidence.** Feedback from the field tends to arrive mostly for wrong answers. MLoop judges a drop in accuracy on the evidence gathered, not on a single figure, so a handful of complaints does not read as a collapse. A condition that cannot be measured yet is not counted as met and is shown as empty, because an accuracy nobody measured is not 0%.
+
+**A model no better than a trivial baseline is not promoted.** A model that does no better than always answering the most common class is refused, with the reason, when you try to promote it. Promoting it anyway takes an explicit force, and the reason is still printed as a warning.
+
+**The answers programs read stay the same across versions.** In `--json` output, the HTTP API and the MCP tools, a field keeps its name, its type and its meaning. The promise holds now, before 1.0. When a field has to change, the release notes say so, and MLoop's own build fails on a change they do not name.
+
+**It reads the files people actually have.** Korean text saved as CP949 or EUC-KR is converted automatically, and Hangul stored in decomposed form is read as the same text.
+
 ## How it works
 
 What to notice in the figure below is that training does not happen only once.
