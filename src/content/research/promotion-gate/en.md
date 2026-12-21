@@ -2,7 +2,7 @@
 slug: promotion-gate
 lang: en
 title: "When may an AI agent decide alone? Comparing promotion gates driven by blind human re-judgment"
-summary: "We compared ten rules that let an AI agent decide without asking once a person's blind re-judgment of a random sample agrees often enough, on synthetic data and at matched risk."
+summary: "We compared ten rules that let an AI agent decide without asking once a person's blind re-judgment of a random sample agrees often enough, on synthetic data and at matched risk. An agent below the bar could still be promoted, and when similar decisions travel together the risk of a wrong promotion rose more than tenfold."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
