@@ -1,6 +1,6 @@
 ---
 import { T, areaName, fmt, type Lang } from "../lib/i18n";
-import type { Row } from "../lib/data";
+import { repoName, type Row } from "../lib/data";
 interface Props { lang: Lang; items: Row[]; filterable?: boolean; page?: number }
 const { lang, items, filterable = false, page = 12 } = Astro.props;
 const t = T[lang];
@@ -24,7 +24,7 @@ let lastYear = "";
           </div>
           <div class="side">
             {i.doi && <a href={`https://doi.org/${i.doi}`} target="_blank" rel="noopener">DOI {i.doi}</a>}
-            {i.repo && <a href={i.repo} target="_blank" rel="noopener">{t.repo} ↗</a>}
+            {i.repos?.map((r, _, all) => <a href={r} target="_blank" rel="noopener">{all.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
           </div>
         </li>
       </>

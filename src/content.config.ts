@@ -39,7 +39,8 @@ const tech = defineCollection({
     id: z.string(),
     date: z.coerce.date(),
     area,
-    repo: z.url(),
+    // One or more public repositories; a page that covers several libraries lists each.
+    repos: z.array(z.url()).min(1),
     approved: z.coerce.date().optional(),
     ko: z.object({ title: z.string(), summary: z.string() }),
     en: z.object({ title: z.string(), summary: z.string() }),
