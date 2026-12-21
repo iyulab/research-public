@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
-import { research, tech, techLinks } from "../lib/data";
+import { repoName, research, tech, techLinks } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; item: CollectionEntry<"tech">; page: CollectionEntry<"techPages">; hasOther: boolean }
 const { lang, item, page, hasOther } = Astro.props;
@@ -16,7 +16,6 @@ const link = await techLinks(lang);
 const related = (await tech()).filter((x) => p.related_tech.includes(x.data.id));
 // Research that names this technology, so the two pages lead to each other.
 const studies = (await research(lang)).filter((x) => x.data.has_page && x.data.related_tech.includes(d.id));
-const repoName = new URL(d.repo).pathname.slice(1);
 const pageUrl = new URL(url(lang, `/technology/${d.id}/`), Astro.site).href;
 const share = await shareImage(d.id);
 const org = { "@type": "Organization", name: "iyulab", url: "https://iyulab.com" };
@@ -37,7 +36,7 @@ const ld = {
   about: {
     "@type": "SoftwareSourceCode",
     name: d[lang].title.split(" — ")[0],
-    codeRepository: d.repo,
+    codeRepository: d.repos.length > 1 ? d.repos : d.repos[0],
     license: `https://spdx.org/licenses/${p.license}.html`,
     author: org,
   },
@@ -51,7 +50,7 @@ const ld = {
       <h1>{d[lang].title}</h1>
       <p class="dek">{p.dek}</p>
       <div class="actions">
-        <a class="btn" href={d.repo} target="_blank" rel="noopener">{t.repo} ↗</a>
+        {d.repos.map((r) => <a class="btn" href={r} target="_blank" rel="noopener">{d.repos.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
         {start && <a class="btn ghost" href={`#${start.slug}`}>{t.start}</a>}
       </div>
       <img class="art-cover" src={cover(d.id).src} alt="" width="1600" height="900" />
@@ -72,7 +71,7 @@ const ld = {
       </article>
       <aside class="aside">
         <div class="card"><h4>{t.sourceLabel}</h4>
-          <a href={d.repo} target="_blank" rel="noopener"><b>{repoName}</b> ↗</a>
+          {d.repos.map((r) => <div><a href={r} target="_blank" rel="noopener"><b>{repoName(r)}</b> ↗</a></div>)}
           <div style="margin-top:4px">{t.publicRepo} · {p.license}</div>
           {p.docs.length > 0 && (
             <ul class="outputs">{p.docs.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
@@ -84,7 +83,7 @@ const ld = {
           </div>
         ))}
         {related.map((x) => {
-          const l = link(x.data.id, x.data.repo);
+          const l = link(x.data.id, x.data.repos);
           return (
             <div class="card"><h4>{t.relTech}</h4>
               <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>

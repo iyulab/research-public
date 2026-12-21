@@ -20,11 +20,14 @@ export async function techPages(lang: Lang) {
   return getCollection("techPages", (e) => e.data.lang === lang && visible(e));
 }
 
-// Where a technology links to: its explainer page when one is visible in that language, else its repository.
+// The owner/name of a repository URL, for labels.
+export const repoName = (repo: string) => new URL(repo).pathname.slice(1);
+
+// Where a technology links to: its explainer page when one is visible in that language, else its first repository.
 export async function techLinks(lang: Lang) {
   const base = lang === "en" ? "/en" : "";
   const pages = new Set((await techPages(lang)).map((e) => e.data.id));
-  return (id: string, repo: string) => (pages.has(id) ? { href: `${base}/technology/${id}/`, external: false } : { href: repo, external: true });
+  return (id: string, repos: string[]) => (pages.has(id) ? { href: `${base}/technology/${id}/`, external: false } : { href: repos[0], external: true });
 }
 
 export async function patents() {
@@ -43,7 +46,7 @@ export async function liveAreas() {
 
 export type Row = {
   key: string; kind: string; group: "report" | "note" | "tech"; date: Date; area: string;
-  title: string; summary: string; href: string; external: boolean; doi?: string; repo?: string; cover: string;
+  title: string; summary: string; href: string; external: boolean; doi?: string; repos?: string[]; cover: string;
 };
 
 export async function rows(lang: Lang): Promise<Row[]> {
@@ -61,7 +64,7 @@ export async function rows(lang: Lang): Promise<Row[]> {
   const link = await techLinks(lang);
   const t = (await tech()).map((e) => ({
     key: e.data.id, kind: "tech", group: "tech", date: e.data.date, area: e.data.area,
-    title: e.data[lang].title, summary: e.data[lang].summary, ...link(e.data.id, e.data.repo), repo: e.data.repo, cover: cover(e.data.id).src,
+    title: e.data[lang].title, summary: e.data[lang].summary, ...link(e.data.id, e.data.repos), repos: e.data.repos, cover: cover(e.data.id).src,
   } satisfies Row));
   return [...r, ...t].sort((a, b) => +b.date - +a.date);
 }

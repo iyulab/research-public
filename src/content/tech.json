@@ -3,7 +3,7 @@
     "id": "legateai",
     "date": "2026-12-06",
     "area": "ai-oversight",
-    "repo": "https://github.com/iyulab/LegateAI",
+    "repos": ["https://github.com/iyulab/LegateAI"],
     "ko": {
       "title": "LegateAI — AI 에이전트의 단계적 자율과 승인",
       "summary": "작은 일은 혼자 결정하고, 중요한 일은 선택지와 트레이드오프를 들고 묻고, 그 기준을 일관되게 지키게 하는 명세와 라이브러리입니다."
@@ -18,7 +18,7 @@
     "id": "mloop",
     "date": "2026-12-09",
     "area": "automl",
-    "repo": "https://github.com/iyulab/MLoop",
+    "repos": ["https://github.com/iyulab/MLoop"],
     "ko": {
       "title": "MLoop — CSV 한 장에서 예측 모델까지",
       "summary": "AutoML 로 CSV 데이터에서 모델 학습을 자동화하는 ML.NET 기반 도구로, 표 분류부터 딥러닝까지 16가지 작업을 지원합니다."
@@ -33,7 +33,7 @@
     "id": "formology",
     "date": "2026-11-23",
     "area": "knowledge",
-    "repo": "https://github.com/iyulab/Formology",
+    "repos": ["https://github.com/iyulab/Formology"],
     "ko": {
       "title": "Formology — 서식 우선 개발",
       "summary": "문서를 도메인 모델로 삼아, 종이 서식의 개체와 관계가 CRUD 표로 무너지지 않고 소프트웨어까지 살아남게 하는 개발 방법의 공개 명세입니다."
@@ -48,7 +48,7 @@
     "id": "ironhive",
     "date": "2026-12-13",
     "area": "ai-apps",
-    "repo": "https://github.com/iyulab/ironhive",
+    "repos": ["https://github.com/iyulab/ironhive"],
     "approved": "2026-12-14",
     "ko": {
       "title": "IronHive — 여러 언어 모델과 에이전트를 하나의 파이프라인으로",
@@ -63,7 +63,7 @@
     "id": "honeai",
     "date": "2026-12-13",
     "area": "ai-oversight",
-    "repo": "https://github.com/iyulab/HoneAI",
+    "repos": ["https://github.com/iyulab/HoneAI"],
     "approved": "2026-12-14",
     "ko": {
       "title": "HoneAI — 답마다 누가 왜 답했는지 남기는 예측",
@@ -78,7 +78,7 @@
     "id": "gil",
     "date": "2026-12-17",
     "area": "ai-oversight",
-    "repo": "https://github.com/iyulab/gil",
+    "repos": ["https://github.com/iyulab/gil"],
     "ko": {
       "title": "Gil — 확정된 기록에서 배워 빈칸을 제안하고, 약속을 센다",
       "summary": "사람들이 확정한 기록을 순서대로 다시 돌려 보아 양식의 빈칸에 넣을 값을 얼마나 믿을지 정하고, 그 약속이 지켜졌는지 세는 라이브러리입니다."
@@ -93,7 +93,7 @@
     "id": "u-nesting",
     "date": "2026-12-19",
     "area": "industrial",
-    "repo": "https://github.com/iyulab/u-nesting",
+    "repos": ["https://github.com/iyulab/u-nesting"],
     "ko": {
       "title": "U-Nesting — 판 위의 부품과 상자 속의 짐이 놓일 자리를 찾는다",
       "summary": "판 위에 여러 모양의 부품을, 컨테이너 안에 여러 크기의 상자를 겹치지 않게 놓는 자리를 찾는 Rust 라이브러리입니다. 도형 계산과 탐색만 다루고 산업의 맥락은 쓰는 쪽에 둡니다."
@@ -108,7 +108,7 @@
     "id": "document-parsers",
     "date": "2026-12-20",
     "area": "knowledge",
-    "repo": "https://github.com/iyulab/unpdf",
+    "repos": ["https://github.com/iyulab/unpdf", "https://github.com/iyulab/undoc", "https://github.com/iyulab/unhwp"],
     "ko": {
       "title": "unpdf · undoc · unhwp — PDF, 오피스, 한글 문서에서 구조를 지킨 채 글을 꺼낸다",
       "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 지킨 채 내용을 꺼내는 세 Rust 라이브러리입니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
@@ -123,7 +123,7 @@
     "id": "lm-supply",
     "date": "2026-12-12",
     "area": "ai-apps",
-    "repo": "https://github.com/iyulab/lm-supply",
+    "repos": ["https://github.com/iyulab/lm-supply"],
     "ko": {
       "title": "LMSupply — 모델을 싣지 않고, 그 기계에 맞는 AI 를 내 컴퓨터에서",
       "summary": "임베딩, 생성, 번역, 음성, 이미지 모델을 내 컴퓨터에서 돌리는 .NET 라이브러리입니다. 프로그램에 모델을 싣지 않고, 처음 쓸 때 그 기계에 맞는 모델을 골라 받아 옵니다."

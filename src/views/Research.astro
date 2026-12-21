@@ -155,7 +155,7 @@ const kindLabel = (k: string) => ({
           <a href="#cite" style="display:inline-block;margin-top:6px">{t.cite} ↓</a>
         </div>
         {techs.map((x) => {
-          const l = techLink(x.data.id, x.data.repo);
+          const l = techLink(x.data.id, x.data.repos);
           return (
             <div class="card"><h4>{t.relTech}</h4>
               <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>
