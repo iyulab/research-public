@@ -366,6 +366,36 @@ def lm_supply() -> str:
     return svg("".join(out))
 
 
+def formdown() -> str:
+    """Lines of text on a page at the left, some of them marked as fields; at the right the same rows, line
+    for line, as the boxes of a form, one of them shown only because the choice above it is made."""
+    out = []
+    lx, rx, w, top, step = 130, 880, 590, 150, 104
+    for x in (lx, rx):
+        out.append(f'<rect x="{x}" y="90" width="{w}" height="720" fill="none" stroke="{INK}" stroke-width="4"/>')
+    out.append(f'<rect x="{lx + 40}" y="{top - 14}" width="250" height="22" fill="{INK}"/>')
+    out.append(f'<rect x="{rx + 40}" y="{top - 14}" width="250" height="22" fill="{INK}"/>')
+    rows = [(150, NAVY), (110, NAVY), (190, OCHRE), (140, RUST), (170, NAVY)]
+    for i, (n, col) in enumerate(rows):
+        y = top + 84 + i * step
+        out.append(f'<circle cx="{lx + 52}" cy="{y + 9}" r="11" fill="{col}"/>')
+        out.append(f'<rect x="{lx + 78}" y="{y}" width="{n}" height="18" rx="9" fill="{col}"/>')
+        bx = lx + 78 + n + 26
+        out.append(f'<path d="M{bx + 14} {y - 10} h-14 v38 h14 M{bx + 76} {y - 10} h14 v38 h-14" fill="none" stroke="{INK}" stroke-width="5"/>')
+        out.append(f'<line x1="{lx + w + 14}" y1="{y + 9}" x2="{rx - 14}" y2="{y + 9}" stroke="{SOFT}" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>')
+        out.append(f'<rect x="{rx + 40}" y="{y - 22}" width="{n * .7:.0f}" height="12" rx="6" fill="{SOFT}"/>')
+        if i == 2:
+            for k in range(3):
+                cx = rx + 58 + k * 150
+                out.append(f'<circle cx="{cx}" cy="{y + 22}" r="16" fill="none" stroke="{INK}" stroke-width="4"/>')
+                out.append(f'<rect x="{cx + 28}" y="{y + 15}" width="78" height="14" rx="7" fill="{SOFT}"/>')
+            out.append(f'<circle cx="{rx + 58}" cy="{y + 22}" r="8" fill="{OCHRE}"/>')
+        else:
+            dash = f' stroke-dasharray="14 9"' if i == 3 else ""
+            out.append(f'<rect x="{rx + 40}" y="{y}" width="{w - 80}" height="46" fill="none" stroke="{RUST if i == 3 else INK}" stroke-width="4"{dash}/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -378,6 +408,7 @@ COVERS = {
     "u-nesting": u_nesting,
     "document-parsers": document_parsers,
     "lm-supply": lm_supply,
+    "formdown": formdown,
 }
 
 if __name__ == "__main__":

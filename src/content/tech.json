@@ -133,5 +133,19 @@
       "summary": "A .NET library that runs embedding, generation, translation, speech and image models on your own computer. The program ships no models; on first use it picks and fetches the one that fits the machine."
     },
     "approved": "2026-12-20"
+  },
+  {
+    "id": "formdown",
+    "date": "2026-12-17",
+    "area": "knowledge",
+    "repos": ["https://github.com/iyulab/formdown"],
+    "ko": {
+      "title": "Formdown — 글로 적으면 양식이 된다",
+      "summary": "마크다운에 입력 칸을 적는 문법을 더해, 읽으면 글이고 띄우면 양식인 파일을 만듭니다. 조건에 따라 나타나는 칸과 계산되는 칸, 입력 검사까지 글 안에 담습니다."
+    },
+    "en": {
+      "title": "Formdown — write it as text, open it as a form",
+      "summary": "It adds a syntax for input fields to Markdown, so one file reads as text and opens as a form. Conditional fields, computed fields and validation all live in the text."
+    }
   }
 ]
