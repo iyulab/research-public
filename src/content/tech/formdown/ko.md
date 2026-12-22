@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
   - label: "데모"
     url: "https://formdown.dev/demo"
-related_tech: [lowline, formology]
+related_tech: [lowline, formbase, formology]
 ---
 
 견적 요청서, 점검표, 신청서. 종이였을 때 양식은 누구나 고칠 수 있는 문서였습니다. 화면으로 옮기는 순간 양식은 코드가 됩니다. 칸 하나를 더하거나 문구 하나를 바꾸는 데 개발자가 필요하고, 그 양식이 무엇을 묻는지는 코드를 읽어야 알 수 있습니다.

@@ -426,6 +426,38 @@ def lowline() -> str:
     return svg("".join(out))
 
 
+def formbase() -> str:
+    """Records of uneven shape stacked as they came at the left; the same records as rows of one table at
+    the right, where a value that did not fit is left as an open cell."""
+    r = random.Random(17)
+    out = []
+    rows, lx, tx, top, step = 9, 110, 860, 130, 74
+    cols = [150, 190, 130, 150]
+    tw = sum(cols)
+    empty = {(3, 2), (6, 1)}
+    out.append(f'<rect x="{tx}" y="{top - 40}" width="{tw}" height="34" fill="{INK}"/>')
+    for i in range(rows):
+        y = top + i * step
+        x = lx + r.choice([0, 18, 40, 64])
+        for j in range(4):
+            if (i, j) in empty:
+                w, col = 96, RUST
+            else:
+                w, col = r.choice([44, 62, 80, 104]), (NAVY, OCHRE, NAVY, SOFT)[j]
+            out.append(f'<rect x="{x}" y="{y + 18}" width="{w}" height="26" rx="13" fill="{col}"/>')
+            x += w + 14
+        out.append(f'<line x1="{x + 14}" y1="{y + 31}" x2="{tx - 22}" y2="{y + 31}" stroke="{SOFT}" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>')
+        cx = tx
+        for j, cw in enumerate(cols):
+            out.append(f'<rect x="{cx}" y="{y}" width="{cw}" height="{step - 12}" fill="none" stroke="{INK}" stroke-width="3"/>')
+            if (i, j) in empty:
+                out.append(f'<rect x="{cx + 10}" y="{y + 10}" width="{cw - 20}" height="{step - 32}" fill="none" stroke="{RUST}" stroke-width="5" stroke-dasharray="12 8"/>')
+            else:
+                out.append(f'<rect x="{cx + 22}" y="{y + 21}" width="{cw - 66}" height="20" rx="10" fill="{(NAVY, OCHRE, NAVY, SOFT)[j]}"/>')
+            cx += cw
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -440,6 +472,7 @@ COVERS = {
     "lm-supply": lm_supply,
     "formdown": formdown,
     "lowline": lowline,
+    "formbase": formbase,
 }
 
 if __name__ == "__main__":

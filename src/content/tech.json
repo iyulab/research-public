@@ -199,5 +199,23 @@
       "summary": "It learns from the records people confirmed and suggests values for empty fields, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
     },
     "approved": "2026-12-22"
+  },
+  {
+    "id": "formbase",
+    "name": "Formbase",
+    "date": "2026-12-22",
+    "area": "knowledge",
+    "repos": [
+      "https://github.com/iyulab/Formbase",
+      "https://github.com/iyulab/MorphDB"
+    ],
+    "ko": {
+      "title": "먼저 쌓고, 표는 나중에 정한다",
+      "summary": "들어오는 기록을 그대로 쌓아 두고, 항목을 정하면 그때 표로 만듭니다. 항목이 바뀌면 원본에서 표를 다시 만들고, 읽지 못한 값은 지어내지 않고 빈칸으로 남겨 까닭을 적습니다."
+    },
+    "en": {
+      "title": "Store first, decide the table later",
+      "summary": "It keeps records just as they arrive and makes a table of them once the columns are decided. When the columns change, the table is made again from the originals, and a value it cannot read is left empty with the reason, never made up."
+    }
   }
 ]

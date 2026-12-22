@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
   - label: "Demo"
     url: "https://formdown.dev/demo"
-related_tech: [lowline, formology]
+related_tech: [lowline, formbase, formology]
 ---
 
 A quote request, a checklist, an application. On paper, a form was a document anyone could change. Moved to a screen, it becomes code. Adding a field or changing a phrase takes a developer, and finding out what the form asks means reading the code.
