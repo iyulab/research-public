@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
   - label: "Demo"
     url: "https://formdown.dev/demo"
+related_tech: [lowline, formology]
 ---
 
 A quote request, a checklist, an application. On paper, a form was a document anyone could change. Moved to a screen, it becomes code. Adding a field or changing a phrase takes a developer, and finding out what the form asks means reading the code.
@@ -66,6 +67,10 @@ flowchart TD
 ```
 
 There are three packages. `@formdown/core` is the engine that reads the text and produces HTML and a schema, `@formdown/ui` is the web component that shows the form, and `@formdown/editor` puts the text and the form side by side. With the engine alone, a server without a screen can get a form's schema and check values.
+
+### Where a form written as text leads
+
+Because the form is text and its fields are data, other technologies read the same file as it is. [Lowline](/en/technology/lowline/) suggests values while a Formdown form is filled in, and which fields take suggestions is written in the form too, as `suggest:role=judged`. [Formbase](https://github.com/iyulab/Formbase) reads the same form's declaration, keeps filled forms as typed data and builds tables from them. This is where the idea of [Formology](/en/technology/formology/), that the form is the model of the business, continues into tools.
 
 ## Three principles
 

@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
-import { repoName, research, tech, techLinks } from "../lib/data";
+import { overview, repoName, research, tech, techLinks } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; item: CollectionEntry<"tech">; page: CollectionEntry<"techPages">; hasOther: boolean }
 const { lang, item, page, hasOther } = Astro.props;
@@ -16,8 +16,12 @@ const link = await techLinks(lang);
 const related = (await tech()).filter((x) => p.related_tech.includes(x.data.id));
 // Research that names this technology, so the two pages lead to each other.
 const studies = (await research(lang)).filter((x) => x.data.has_page && x.data.related_tech.includes(d.id));
+const picture = await overview(lang);
+const stage = picture?.data.stages.find((s) => s.items.some((i) => i.id === d.id));
 const pageUrl = new URL(url(lang, `/technology/${d.id}/`), Astro.site).href;
 const share = await shareImage(d.id);
+const licenses = p.license.join(" · ");
+const spdx = (id: string) => `https://spdx.org/licenses/${id}.html`;
 const org = { "@type": "Organization", name: "iyulab", url: "https://iyulab.com" };
 // The page is the organisation's explainer; the software it explains is a separate record.
 const ld = {
@@ -37,7 +41,7 @@ const ld = {
     "@type": "SoftwareSourceCode",
     name: d[lang].title.split(" — ")[0],
     codeRepository: d.repos.length > 1 ? d.repos : d.repos[0],
-    license: `https://spdx.org/licenses/${p.license}.html`,
+    license: p.license.length > 1 ? p.license.map(spdx) : spdx(p.license[0]),
     author: org,
   },
 };
@@ -57,7 +61,7 @@ const ld = {
       <dl class="facts">
         <div><dt>{t.date}</dt><dd><time datetime={fmt(d.date)}>{fmt(d.date)}</time></dd></div>
         <div><dt>{t.areaLabel}</dt><dd><a href={url(lang, `/areas/${d.area}/`)}>{areaName(lang, d.area)}</a></dd></div>
-        <div><dt>{t.sourceLabel}</dt><dd>{t.publicRepo} · {p.license}</dd></div>
+        <div><dt>{t.sourceLabel}</dt><dd>{t.publicRepo} · {licenses}</dd></div>
       </dl>
     </div>
     <div class="art">
@@ -72,11 +76,17 @@ const ld = {
       <aside class="aside">
         <div class="card"><h4>{t.sourceLabel}</h4>
           {d.repos.map((r) => <div><a href={r} target="_blank" rel="noopener"><b>{repoName(r)}</b> ↗</a></div>)}
-          <div style="margin-top:4px">{t.publicRepo} · {p.license}</div>
+          <div style="margin-top:4px">{t.publicRepo} · {licenses}</div>
           {p.docs.length > 0 && (
             <ul class="outputs">{p.docs.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.label}</a></li>)}</ul>
           )}
         </div>
+        {stage && (
+          <div class="card"><h4>{t.inPicture}</h4>
+            <a href={url(lang, "/technology/#picture")}><b>{stage.title}</b></a>
+            <div style="margin-top:4px">{stage.text}</div>
+          </div>
+        )}
         {studies.map((x) => (
           <div class="card"><h4>{t.relResearch}</h4>
             <a href={url(lang, `/research/${x.data.slug}/`)}><b>{x.data.title}</b></a>

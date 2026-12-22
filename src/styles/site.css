@@ -201,3 +201,14 @@ table.pt td.num{white-space:nowrap}
   .diagram,table,.card{break-inside:avoid}
   h2,h3{break-after:avoid}
 }
+.picture{padding:40px 0 34px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.picture h2{font-size:28px;margin:0 0 10px}
+.picture .lead{font-size:17px;line-height:1.75;color:var(--ink-2);max-width:820px;margin:0}
+.picture-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.picture-body>*{min-width:0}
+.stages{list-style:none;counter-reset:stage;margin:28px 0 0;padding:0}
+.stages li{counter-increment:stage;padding:18px 0 20px;border-top:1px solid var(--line)}
+.stages h3{font-size:19px;margin:0 0 6px}.stages h3::before{content:counter(stage) ". ";color:var(--muted)}
+.stages p{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin:0 0 10px}
+.stage-links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
+@media(max-width:860px){.picture-body{grid-template-columns:minmax(0,1fr);gap:0}}

@@ -30,6 +30,11 @@ export async function techLinks(lang: Lang) {
   return (id: string, repos: string[]) => (pages.has(id) ? { href: `${base}/technology/${id}/`, external: false } : { href: repos[0], external: true });
 }
 
+// The overview of how the technologies connect, when it is visible in that language.
+export async function overview(lang: Lang) {
+  return (await getCollection("overview", (e) => e.data.lang === lang && visible(e)))[0];
+}
+
 export async function patents() {
   return (await getCollection("patents", visible)).sort((a, b) => +b.data.registered - +a.data.registered);
 }

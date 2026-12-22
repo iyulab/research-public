@@ -147,5 +147,19 @@
       "title": "Formdown — write it as text, open it as a form",
       "summary": "It adds a syntax for input fields to Markdown, so one file reads as text and opens as a form. Conditional fields, computed fields and validation all live in the text."
     }
+  },
+  {
+    "id": "lowline",
+    "date": "2026-12-19",
+    "area": "ai-oversight",
+    "repos": ["https://github.com/iyulab/lowline", "https://github.com/iyulab/lowline-desktop"],
+    "ko": {
+      "title": "Lowline — 쓸수록 배우는 양식",
+      "summary": "사람들이 확정한 기록에서 빈칸에 넣을 값을 근거와 함께 제안하는 양식 엔진과 데스크톱 앱입니다. 충분히 맞는다는 것이 기록에서 확인된 칸에만 제안하고, 확정은 언제나 사람이 합니다."
+    },
+    "en": {
+      "title": "Lowline — forms that learn as they are used",
+      "summary": "A form engine and desktop app that suggest values for empty fields from the records people confirmed, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
+    }
   }
 ]

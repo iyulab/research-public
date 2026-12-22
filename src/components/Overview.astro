@@ -1,0 +1,34 @@
+---
+// How the technologies connect: a lead, one figure, and a stage per column with its technologies.
+import { render } from "astro:content";
+import { overview, techLinks } from "../lib/data";
+import type { Lang } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const entry = await overview(lang);
+const Figure = entry && (await render(entry)).Content;
+const link = await techLinks(lang);
+---
+{entry && Figure && (
+  <section id="picture" class="picture" aria-labelledby="picture-h">
+    <h2 id="picture-h">{entry.data.title}</h2>
+    <p class="lead">{entry.data.lead}</p>
+    <div class="picture-body">
+      <div class="prose"><Figure /></div>
+      <ol class="stages">
+        {entry.data.stages.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <div class="stage-links">
+              {s.items.map((i) => {
+                const l = link(i.id, [i.url]);
+                return <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{i.name}{l.external && " ↗"}</a>;
+              })}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}

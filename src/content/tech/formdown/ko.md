@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
   - label: "데모"
     url: "https://formdown.dev/demo"
+related_tech: [lowline, formology]
 ---
 
 견적 요청서, 점검표, 신청서. 종이였을 때 양식은 누구나 고칠 수 있는 문서였습니다. 화면으로 옮기는 순간 양식은 코드가 됩니다. 칸 하나를 더하거나 문구 하나를 바꾸는 데 개발자가 필요하고, 그 양식이 무엇을 묻는지는 코드를 읽어야 알 수 있습니다.
@@ -66,6 +67,10 @@ flowchart TD
 ```
 
 패키지는 셋으로 나뉩니다. `@formdown/core` 는 글을 읽고 HTML 과 스키마를 만드는 엔진이고, `@formdown/ui` 는 양식을 띄우는 웹 컴포넌트, `@formdown/editor` 는 글과 양식을 나란히 놓는 편집기입니다. 엔진만 따로 쓰면 화면이 없는 서버에서도 양식의 스키마를 얻고 값을 검사할 수 있습니다.
+
+### 글로 적은 양식이 이어지는 곳
+
+양식이 글이고 칸 목록이 데이터라서, 같은 파일을 다른 기술이 그대로 읽습니다. [Lowline](/technology/lowline/) 은 Formdown 양식을 채우는 동안 빈칸의 값을 제안합니다. 어느 칸을 제안받을지도 양식의 글에 `suggest:role=judged` 처럼 적습니다. [Formbase](https://github.com/iyulab/Formbase) 는 같은 양식의 선언을 읽어, 채운 양식을 형식이 맞는 데이터로 쌓고 표로 만듭니다. 서식을 업무의 모델로 삼는 [Formology](/technology/formology/) 의 생각이 여기서 도구로 이어집니다.
 
 ## 세 가지 원칙
 

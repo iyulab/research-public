@@ -56,9 +56,27 @@ const techPages = defineCollection({
     lang,
     dek: z.string(),
     approved: z.coerce.date().optional(),
-    license: z.string(),
+    // SPDX ids; one per repository when they differ.
+    license: z.union([z.string(), z.array(z.string())]).transform((v) => [v].flat()),
     docs: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     related_tech: z.array(z.string()).default([]),
+  }),
+});
+
+// How the technologies connect, shown above the technology list; one file per language.
+// An item links to its explainer page when one is published, else to `url`.
+const overview = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/overview" }),
+  schema: z.object({
+    lang,
+    title: z.string(),
+    lead: z.string(),
+    approved: z.coerce.date().optional(),
+    stages: z.array(z.object({
+      title: z.string(),
+      text: z.string(),
+      items: z.array(z.object({ id: z.string(), name: z.string(), url: z.url() })).min(1),
+    })),
   }),
 });
 
@@ -77,4 +95,4 @@ const patents = defineCollection({
   }),
 });
 
-export const collections = { research, tech, techPages, patents };
+export const collections = { research, tech, techPages, overview, patents };

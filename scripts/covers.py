@@ -396,6 +396,36 @@ def formdown() -> str:
     return svg("".join(out))
 
 
+def lowline() -> str:
+    """Settled forms stacked on the left, one column of them agreeing; a line from that column reaches the one
+    open field of the form on the right, whose suggestion is still an outline until a person takes it."""
+    out = []
+    for i in range(5):
+        x, y = 110 + i * 34, 130 + i * 44
+        out.append(f'<rect x="{x}" y="{y}" width="400" height="460" fill="{BG}" stroke="{INK}" stroke-width="4"/>')
+        out.append(f'<rect x="{x + 28}" y="{y + 12}" width="130" height="16" fill="{SOFT}"/>')
+        out.append(f'<circle cx="{x + 366}" cy="{y + 21}" r="11" fill="{OCHRE}"/>')
+    x, y = 110 + 4 * 34, 130 + 4 * 44
+    for k, (w, col) in enumerate([(300, SOFT), (230, SOFT), (270, SOFT), (190, OCHRE)]):
+        yy = y + 74 + k * 94
+        out.append(f'<rect x="{x + 28}" y="{yy}" width="344" height="58" fill="none" stroke="{INK}" stroke-width="3"/>')
+        out.append(f'<rect x="{x + 46}" y="{yy + 21}" width="{w}" height="16" rx="8" fill="{col}"/>')
+    fx, fy = 930, 130
+    out.append(f'<rect x="{fx}" y="{fy}" width="560" height="640" fill="{BG}" stroke="{INK}" stroke-width="5"/>')
+    out.append(f'<rect x="{fx + 44}" y="{fy + 44}" width="240" height="24" fill="{INK}"/>')
+    for k, w in enumerate((330, 250, 300)):
+        yy = fy + 116 + k * 116
+        out.append(f'<rect x="{fx + 44}" y="{yy}" width="472" height="76" fill="none" stroke="{INK}" stroke-width="4"/>')
+        out.append(f'<rect x="{fx + 68}" y="{yy + 28}" width="{w}" height="20" rx="10" fill="{NAVY}"/>')
+    yy = fy + 116 + 3 * 116
+    out.append(f'<rect x="{fx + 44}" y="{yy}" width="472" height="76" fill="none" stroke="{RUST}" stroke-width="6"/>')
+    out.append(f'<rect x="{fx + 68}" y="{yy + 28}" width="210" height="20" rx="10" fill="none" stroke="{OCHRE}" stroke-width="5" stroke-dasharray="12 8"/>')
+    sy = y + 74 + 3 * 94 + 29
+    out.append(f'<path d="M{x + 400} {sy} C 760 {sy}, 780 {yy + 38}, {fx + 14} {yy + 38}" fill="none" stroke="{RUST}" stroke-width="6"/>')
+    out.append(f'<path d="M{fx + 38} {yy + 38} l-28 -18 v36 z" fill="{RUST}"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -409,6 +439,7 @@ COVERS = {
     "document-parsers": document_parsers,
     "lm-supply": lm_supply,
     "formdown": formdown,
+    "lowline": lowline,
 }
 
 if __name__ == "__main__":

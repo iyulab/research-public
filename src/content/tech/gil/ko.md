@@ -10,6 +10,7 @@ docs:
     url: "https://github.com/iyulab/gil/blob/main/docs/settled-records.md"
   - label: "변경 기록"
     url: "https://github.com/iyulab/gil/blob/main/CHANGELOG.md"
+related_tech: [lowline]
 approved: 2026-12-19
 ---
 
