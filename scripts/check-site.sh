@@ -24,28 +24,40 @@ while read -r p; do
 done < "$tmp/pages"
 sort -u "$tmp/links" > "$tmp/uniq"
 
-internal=0
-while read -r l; do
-  internal=$((internal + 1))
-  c=$(code -L "$base$l")
-  [ "$c" = 200 ] || { echo "FAIL $c internal $l"; fail=1; }
-done < <(grep '^/' "$tmp/uniq")
-
-external=0; warned=0
-while read -r l; do
-  external=$((external + 1))
+# Links are asked for at the same time, eight by eight: one after another takes minutes.
+check_link() {
+  local kind="$1" l="$2" c
+  if [ "$kind" = internal ]; then
+    c=$(code -L "$base$l")
+    [ "$c" = 200 ] || echo "FAIL $c internal $l"
+    return 0
+  fi
   c=$(code -L "$l")
   case "$c" in
     2*) ;;
     *)
       # A registered DOI redirects even when its landing page refuses automated requests.
       if [[ "$l" == https://doi.org/* ]] && [[ "$(code "$l")" == 30* ]]; then
-        echo "WARN $c landing page of registered DOI $l"; warned=$((warned + 1))
+        echo "WARN $c landing page of registered DOI $l"
       else
-        echo "FAIL $c external $l"; fail=1
+        echo "FAIL $c external $l"
       fi ;;
   esac
-done < <(grep '^https\?://' "$tmp/uniq" | grep -v "^$site" | grep -v "^$base")
+  return 0
+}
+export base
+export -f code check_link
+
+grep '^/' "$tmp/uniq" > "$tmp/internal"
+grep '^https\?://' "$tmp/uniq" | grep -v "^$site" | grep -v "^$base" > "$tmp/external"
+for kind in internal external; do
+  tr '\n' '\0' < "$tmp/$kind" | xargs -0 -n 1 -P 8 bash -c 'check_link "$0" "$1"' "$kind" || { echo "FAIL $kind links were not all checked"; fail=1; }
+done > "$tmp/results"
+cat "$tmp/results"
+grep -q '^FAIL' "$tmp/results" && fail=1
+internal=$(grep -c . "$tmp/internal")
+external=$(grep -c . "$tmp/external")
+warned=$(grep -c '^WARN' "$tmp/results")
 
 echo "pages $pages · internal links $internal · external links $external · warnings $warned"
 [ "$fail" = 0 ] && echo "OK" || { echo "FAILED"; exit 1; }
