@@ -4,7 +4,7 @@ export const LANGS: Lang[] = ["ko", "en"];
 export const AREAS = [
   { id: "ai-oversight", ko: ["AI 판단과 사람의 감독", "AI 가 언제 혼자 결정하고 언제 사람에게 물어야 하는지, 그 약속을 어떻게 측정하고 지키는지."], en: ["AI judgment and human oversight", "When an AI should decide alone or ask a person, and how to measure and keep that promise."] },
   { id: "automl", ko: ["자동 기계학습", "표 데이터 한 장에서 예측 모델을 만드는 과정을 자동화하고 그 설계를 검증합니다."], en: ["Automated machine learning", "Automating the path from a table of data to a predictive model, and testing its design."] },
-  { id: "knowledge", ko: ["문서 · 지식 모델링", "서식과 문서에 담긴 구조를 소프트웨어의 도메인 모델로 옮기는 방법."], en: ["Document and knowledge modelling", "Carrying the structure held in forms and documents into the software's domain model."] },
+  { id: "knowledge", ko: ["문서 · 지식 모델링", "파일과 기록에 흩어진 구조와 지식을 꺼내, 소프트웨어와 AI 가 쓸 수 있게 정리하는 방법."], en: ["Document and knowledge modelling", "Drawing out the structure and knowledge scattered across files and records, and setting it in order for software and AI to use."] },
   { id: "ai-apps", ko: ["AI 에이전트와 응용 기반", "여러 언어 모델과 에이전트를 엮어 응용 프로그램을 짓는 바탕 기술."], en: ["AI agents and application groundwork", "The groundwork for building applications out of language models and agents."] },
   { id: "industrial", ko: ["산업 시스템", "제조 현장의 관제 · 진단 · 일정 · 설비 관리 기술."], en: ["Industrial systems", "Monitoring, diagnosis, scheduling and equipment management for manufacturing."] },
 ] as const;

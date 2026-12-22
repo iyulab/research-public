@@ -1,7 +1,7 @@
 ---
 id: formology
 lang: en
-dek: "A design methodology that starts from the forms people already use at work and derives the data structure, the workflow and the ontology from them."
+dek: "A design method that keeps the context and relationships that tend to vanish when work moves into a system. It takes the forms people use as evidence and draws the data structure and the flow of work from them."
 license: CC BY 4.0
 docs:
   - label: "README (Korean)"
@@ -23,6 +23,12 @@ Move that work into a system and the first screen is often "User registration". 
 When a system is designed, a developer usually listens to the work and translates it into a developer's language. Lately there is a further demand, made on behalf of AI: design the ontology first. An ontology writes down the concepts in a line of work and how they relate, in a form machines can handle. Either way, the people who do the work find the result hard to read, and mistranslations surface only once the screens exist.
 
 A form is different. The people who do the work made it and use it every day. What gets written, who fills it in and what gets attached are already settled. This method takes forms as the input to design, so the design begins where those people can check it in their own words.
+
+### Isn't getting rid of documents the point of going digital?
+
+Copy paper work onto a screen as it is, and slow work only becomes slow on a computer. This method sets out to do the opposite. It does not collect forms; it questions them. Who reads this? What happens if nobody fills it in? A form that has no answer does not enter the system. If "we have always done it" is the only reason, the form is marked as a candidate for removal.
+
+What is taken from a form is not the look of the paper but the purpose, context, relationships and flow of the work held in it. The paper can go, but these have to remain in the system.
 
 ## What it does well
 

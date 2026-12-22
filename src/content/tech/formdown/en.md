@@ -71,7 +71,7 @@ There are three packages. `@formdown/core` is the engine that reads the text and
 
 ### Where a form written as text leads
 
-Because the form is text and its fields are data, the same file serves the next step as it is. [Forms that learn as they are used](/en/technology/lowline/), which suggest values from past records, read this text, and which fields take suggestions is written in it too, as `suggest:role=judged`. An [engine](https://github.com/iyulab/Formbase) that keeps filled forms as typed data and builds tables from them reads it as well. This is where the idea of [system design that starts from the form](/en/technology/formology/), in which the form is the model of the business, continues into tools.
+Because the form is text and its fields are data, the same file serves the next step as it is. [Input screens that learn as they are used](/en/technology/lowline/), which suggest values from past records, read this text, and which fields take suggestions is written in it too, as `suggest:role=judged`. An [engine](https://github.com/iyulab/Formbase) that keeps filled forms as typed data and builds tables from them reads it as well. It also connects with a [design method](/en/technology/formology/) that carries the words and relationships of the work through into the system.
 
 ## Three principles
 
