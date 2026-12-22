@@ -234,6 +234,7 @@
     "en": {
       "title": "Finding things and relations in records, with the grounds attached",
       "summary": "It recognizes the same person and the same thing in records written differently, and proposes how they are related. Every proposal names the records it rests on, and an answer with invented grounds is sent back whole."
-    }
+    },
+    "approved": "2026-12-23"
   }
 ]

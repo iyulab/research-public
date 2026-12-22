@@ -2,6 +2,7 @@
 id: eyu
 lang: en
 dek: "It recognizes the same person and the same thing in records written differently in different places, and proposes how they are related. Every proposal comes with the records it rests on, and one that cannot name its records cannot be made."
+approved: 2026-12-23
 license: MIT
 docs:
   - label: README
