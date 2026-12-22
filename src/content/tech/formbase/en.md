@@ -2,6 +2,7 @@
 id: formbase
 lang: en
 dek: "Records are kept just as they arrive, and the shape of the table is decided later. When the columns change, the table is made again from the originals, and a value that cannot be read is left empty with the reason."
+approved: 2026-12-23
 license: Apache-2.0
 docs:
   - label: README

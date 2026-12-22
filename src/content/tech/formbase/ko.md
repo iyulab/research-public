@@ -2,6 +2,7 @@
 id: formbase
 lang: ko
 dek: "들어오는 기록을 먼저 그대로 쌓고, 표의 모양은 나중에 정합니다. 항목이 바뀌면 원본에서 표를 다시 만들고, 읽지 못한 값은 빈칸으로 남겨 까닭을 적습니다."
+approved: 2026-12-23
 license: Apache-2.0
 docs:
   - label: README

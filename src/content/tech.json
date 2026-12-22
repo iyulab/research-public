@@ -216,6 +216,7 @@
     "en": {
       "title": "Store first, decide the table later",
       "summary": "It keeps records just as they arrive and makes a table of them once the columns are decided. When the columns change, the table is made again from the originals, and a value it cannot read is left empty with the reason, never made up."
-    }
+    },
+    "approved": "2026-12-23"
   }
 ]
