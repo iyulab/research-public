@@ -1,166 +1,202 @@
 [
   {
     "id": "legateai",
+    "name": "LegateAI",
     "date": "2026-12-06",
     "area": "ai-oversight",
-    "repos": ["https://github.com/iyulab/LegateAI"],
+    "repos": [
+      "https://github.com/iyulab/LegateAI"
+    ],
     "ko": {
-      "title": "LegateAI — AI 에이전트의 단계적 자율과 승인",
-      "summary": "작은 일은 혼자 결정하고, 중요한 일은 선택지와 트레이드오프를 들고 묻고, 그 기준을 일관되게 지키게 하는 명세와 라이브러리입니다."
+      "title": "AI 가 혼자 정할 일과 물어볼 일을 가른다",
+      "summary": "작은 일은 AI 가 혼자 정하고, 중요한 일은 선택지와 장단점을 들고 사람에게 묻게 합니다. 사람의 판단과 맞아 온 기록이 쌓이면 맡기는 범위를 넓힙니다."
     },
     "en": {
-      "title": "LegateAI — graduated autonomy and approval for AI agents",
-      "summary": "A specification and library for agents that decide alone when it is small, ask with options and trade-offs when it matters, and keep the criteria consistent."
+      "title": "What an AI may settle alone, and what it must ask",
+      "summary": "Small matters the AI settles alone; what matters it brings to a person with options and trade-offs. As the record shows its judgment matching the person's, more is handed over."
     },
     "approved": "2026-12-10"
   },
   {
     "id": "mloop",
+    "name": "MLoop",
     "date": "2026-12-09",
     "area": "automl",
-    "repos": ["https://github.com/iyulab/MLoop"],
+    "repos": [
+      "https://github.com/iyulab/MLoop"
+    ],
     "ko": {
-      "title": "MLoop — CSV 한 장에서 예측 모델까지",
-      "summary": "AutoML 로 CSV 데이터에서 모델 학습을 자동화하는 ML.NET 기반 도구로, 표 분류부터 딥러닝까지 16가지 작업을 지원합니다."
+      "title": "표 한 장에서 예측 모델까지",
+      "summary": "표로 정리한 데이터(CSV)를 넣으면 여러 학습 방법을 스스로 시험해 가장 잘 맞는 예측 모델을 만듭니다. 표 분류부터 딥러닝까지 16가지 작업을 다룹니다."
     },
     "en": {
-      "title": "MLoop — from a CSV file to a predictive model",
-      "summary": "An ML.NET-based tool that automates model training from CSV data with AutoML, supporting 16 task types from tabular classification to deep learning."
+      "title": "From one table to a predictive model",
+      "summary": "Give it data in a table (CSV) and it tries several learning methods by itself and builds the predictive model that fits best. It covers 16 kinds of task, from classifying rows to deep learning."
     },
     "approved": "2026-12-10"
   },
   {
     "id": "formology",
+    "name": "Formology",
     "date": "2026-11-23",
     "area": "knowledge",
-    "repos": ["https://github.com/iyulab/Formology"],
+    "repos": [
+      "https://github.com/iyulab/Formology"
+    ],
     "ko": {
-      "title": "Formology — 서식 우선 개발",
-      "summary": "문서를 도메인 모델로 삼아, 종이 서식의 개체와 관계가 CRUD 표로 무너지지 않고 소프트웨어까지 살아남게 하는 개발 방법의 공개 명세입니다."
+      "title": "서식에서 시작하는 시스템 설계",
+      "summary": "종이 서식에 이미 적혀 있는 대상과 관계를 잃지 않고 소프트웨어의 구조로 옮기는 개발 방법입니다. 누구나 읽을 수 있는 명세로 공개했습니다."
     },
     "en": {
-      "title": "Formology — form-first development",
-      "summary": "An open specification that treats the document as the domain model, so a paper record's entities and relationships survive into the software instead of collapsing into CRUD tables."
+      "title": "System design that starts from the form",
+      "summary": "A way of building software that carries the things and relationships already written on a paper form into the structure of the system, without losing them. It is published as an open specification."
     },
     "approved": "2026-12-10"
   },
   {
     "id": "ironhive",
+    "name": "IronHive",
     "date": "2026-12-13",
     "area": "ai-apps",
-    "repos": ["https://github.com/iyulab/ironhive"],
+    "repos": [
+      "https://github.com/iyulab/ironhive"
+    ],
     "approved": "2026-12-14",
     "ko": {
-      "title": "IronHive — 여러 언어 모델과 에이전트를 하나의 파이프라인으로",
-      "summary": "여러 회사의 언어 모델과 OpenAI 호환 서버의 모델을 같은 방식으로 불러 쓰고, 여러 에이전트가 일을 나눠 맡도록 엮는 .NET 프레임워크입니다."
+      "title": "여러 회사의 AI 모델을 하나의 방식으로",
+      "summary": "회사마다 부르는 방법이 다른 언어 모델을 같은 코드로 쓰고, 여러 AI 에이전트가 일을 나눠 맡도록 엮습니다. 내 컴퓨터에서 도는 모델도 같은 방식으로 부릅니다."
     },
     "en": {
-      "title": "IronHive — one pipeline for many language models and agents",
-      "summary": "A .NET framework that calls language models from several providers and from OpenAI-compatible servers through one interface, and coordinates multiple agents on a task."
+      "title": "Many companies' AI models, called one way",
+      "summary": "It calls language models from different companies with the same code and coordinates several AI agents on one task. Models running on your own computer are called the same way."
     }
   },
   {
     "id": "honeai",
+    "name": "HoneAI",
     "date": "2026-12-13",
     "area": "ai-oversight",
-    "repos": ["https://github.com/iyulab/HoneAI"],
+    "repos": [
+      "https://github.com/iyulab/HoneAI"
+    ],
     "approved": "2026-12-14",
     "ko": {
-      "title": "HoneAI — 답마다 누가 왜 답했는지 남기는 예측",
-      "summary": "ML 모델, 규칙, 언어 모델, 사람을 싼 쪽부터 층으로 세워 맡을 자격을 얻은 층이 답하게 하고, 모든 답에 어느 층이 왜 답했는지를 남기는 .NET 라이브러리입니다."
+      "title": "답마다 누가 왜 답했는지 남기는 예측",
+      "summary": "빠르고 싼 모델이나 규칙이 먼저 답하고, 아직 맡을 자격을 얻지 못한 일은 언어 모델이나 사람에게 올립니다. 모든 답에 누가 왜 답했는지가 남습니다."
     },
     "en": {
-      "title": "HoneAI — predictions that say who answered and why",
-      "summary": "A .NET library that arranges ML models, rules, language models and people as tiers, cheapest first, lets a tier answer only where it has earned that, and makes every answer carry which tier gave it and why."
+      "title": "Predictions that say who answered and why",
+      "summary": "A fast, cheap model or a rule answers first, and what it has not yet earned goes up to a language model or a person. Every answer carries who gave it and why."
     }
   },
   {
     "id": "gil",
+    "name": "Gil",
     "date": "2026-12-17",
     "area": "ai-oversight",
-    "repos": ["https://github.com/iyulab/gil"],
+    "repos": [
+      "https://github.com/iyulab/gil"
+    ],
     "ko": {
-      "title": "Gil — 확정된 기록에서 배워 빈칸을 제안하고, 약속을 센다",
-      "summary": "사람들이 확정한 기록을 순서대로 다시 돌려 보아 양식의 빈칸에 넣을 값을 얼마나 믿을지 정하고, 그 약속이 지켜졌는지 세는 라이브러리입니다."
+      "title": "지난 기록에서 배워 빈칸을 제안하고, 약속을 센다",
+      "summary": "사람들이 확정한 기록을 순서대로 다시 돌려 보아, 빈칸에 넣을 값을 얼마나 믿을지 정합니다. 그리고 그 약속이 지켜졌는지 셉니다."
     },
     "en": {
-      "title": "Gil — suggestions learned from settled records, with a counted promise",
-      "summary": "A library that replays the records people have settled to decide how far a suggested form value can be trusted, and counts whether that promise was kept."
+      "title": "Suggestions learned from past records, with a counted promise",
+      "summary": "It replays the records people have settled to decide how far a suggested value can be trusted, then counts whether that promise was kept."
     },
     "approved": "2026-12-19"
   },
   {
     "id": "u-nesting",
+    "name": "U-Nesting",
     "date": "2026-12-19",
     "area": "industrial",
-    "repos": ["https://github.com/iyulab/u-nesting"],
+    "repos": [
+      "https://github.com/iyulab/u-nesting"
+    ],
     "ko": {
-      "title": "U-Nesting — 판 위의 부품과 상자 속의 짐이 놓일 자리를 찾는다",
-      "summary": "판 위에 여러 모양의 부품을, 컨테이너 안에 여러 크기의 상자를 겹치지 않게 놓는 자리를 찾는 Rust 라이브러리입니다. 도형 계산과 탐색만 다루고 산업의 맥락은 쓰는 쪽에 둡니다."
+      "title": "판 위의 부품과 상자 속의 짐이 놓일 자리를 찾는다",
+      "summary": "판 위에 여러 모양의 부품을, 컨테이너 안에 여러 크기의 상자를 겹치지 않게 놓는 자리를 계산으로 찾습니다."
     },
     "en": {
-      "title": "U-Nesting — where parts go on a sheet and boxes in a container",
-      "summary": "A Rust library that finds where to put parts of many shapes on a sheet and boxes of many sizes in a container without overlap. It handles geometry and search, and leaves the industry context to the application."
+      "title": "Where parts go on a sheet and boxes in a container",
+      "summary": "It works out where to put parts of many shapes on a sheet, and boxes of many sizes in a container, without overlap."
     },
     "approved": "2026-12-20"
   },
   {
     "id": "document-parsers",
+    "name": "unpdf · undoc · unhwp",
     "date": "2026-12-20",
     "area": "knowledge",
-    "repos": ["https://github.com/iyulab/unpdf", "https://github.com/iyulab/undoc", "https://github.com/iyulab/unhwp"],
+    "repos": [
+      "https://github.com/iyulab/unpdf",
+      "https://github.com/iyulab/undoc",
+      "https://github.com/iyulab/unhwp"
+    ],
     "ko": {
-      "title": "unpdf · undoc · unhwp — PDF, 오피스, 한글 문서에서 구조를 지킨 채 글을 꺼낸다",
-      "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 지킨 채 내용을 꺼내는 세 Rust 라이브러리입니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
+      "title": "PDF, 오피스, 한글 문서에서 구조를 지킨 채 글을 꺼낸다",
+      "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 지킨 채 내용을 꺼냅니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
     },
     "en": {
-      "title": "unpdf, undoc, unhwp — text out of PDF, office and HWP documents, with the structure kept",
-      "summary": "Three Rust libraries that take the content out of PDF, Word, Excel and PowerPoint, and Korean HWP documents with headings, lists and tables intact. PDF extraction ranks second of 16 engines on a public benchmark."
+      "title": "Text out of PDF, office and HWP documents, with the structure kept",
+      "summary": "It takes the content out of PDF, Word, Excel and PowerPoint, and Korean HWP documents with headings, lists and tables intact. PDF extraction ranks second of 16 engines on a public benchmark."
     },
     "approved": "2026-12-20"
   },
   {
     "id": "lm-supply",
+    "name": "LMSupply",
     "date": "2026-12-12",
     "area": "ai-apps",
-    "repos": ["https://github.com/iyulab/lm-supply"],
+    "repos": [
+      "https://github.com/iyulab/lm-supply"
+    ],
     "ko": {
-      "title": "LMSupply — 모델을 싣지 않고, 그 기계에 맞는 AI 를 내 컴퓨터에서",
-      "summary": "임베딩, 생성, 번역, 음성, 이미지 모델을 내 컴퓨터에서 돌리는 .NET 라이브러리입니다. 프로그램에 모델을 싣지 않고, 처음 쓸 때 그 기계에 맞는 모델을 골라 받아 옵니다."
+      "title": "그 기계에 맞는 AI 를 내 컴퓨터에서",
+      "summary": "글 생성, 번역, 음성, 이미지를 다루는 AI 모델을 내 컴퓨터에서 돌립니다. 프로그램에 모델을 싣지 않고, 처음 쓸 때 그 기계에 맞는 모델을 골라 받아 옵니다."
     },
     "en": {
-      "title": "LMSupply — AI on your own computer, with no bundled models and a fit for each machine",
-      "summary": "A .NET library that runs embedding, generation, translation, speech and image models on your own computer. The program ships no models; on first use it picks and fetches the one that fits the machine."
+      "title": "AI on your own computer, fitted to the machine",
+      "summary": "It runs AI models for text, translation, speech and images on your own computer. The program ships no models; on first use it picks and fetches the one that fits the machine."
     },
     "approved": "2026-12-20"
   },
   {
     "id": "formdown",
+    "name": "Formdown",
     "date": "2026-12-17",
     "area": "knowledge",
-    "repos": ["https://github.com/iyulab/formdown"],
+    "repos": [
+      "https://github.com/iyulab/formdown"
+    ],
     "ko": {
-      "title": "Formdown — 글로 적으면 양식이 된다",
-      "summary": "마크다운에 입력 칸을 적는 문법을 더해, 읽으면 글이고 띄우면 양식인 파일을 만듭니다. 조건에 따라 나타나는 칸과 계산되는 칸, 입력 검사까지 글 안에 담습니다."
+      "title": "글로 적으면 양식이 된다",
+      "summary": "글을 쓰듯 적은 몇 줄이 그대로 입력 양식이 됩니다. 조건에 따라 나타나는 칸, 스스로 계산되는 칸, 입력 검사까지 글 안에 담습니다."
     },
     "en": {
-      "title": "Formdown — write it as text, open it as a form",
-      "summary": "It adds a syntax for input fields to Markdown, so one file reads as text and opens as a form. Conditional fields, computed fields and validation all live in the text."
+      "title": "Write it as text, open it as a form",
+      "summary": "A few lines written like a note become an input form. Fields that appear on a condition, fields that compute themselves and checks on what is entered all live in the text."
     },
     "approved": "2026-12-22"
   },
   {
     "id": "lowline",
+    "name": "Lowline",
     "date": "2026-12-19",
     "area": "ai-oversight",
-    "repos": ["https://github.com/iyulab/lowline", "https://github.com/iyulab/lowline-desktop"],
+    "repos": [
+      "https://github.com/iyulab/lowline",
+      "https://github.com/iyulab/lowline-desktop"
+    ],
     "ko": {
-      "title": "Lowline — 쓸수록 배우는 양식",
-      "summary": "사람들이 확정한 기록에서 빈칸에 넣을 값을 근거와 함께 제안하는 양식 엔진과 데스크톱 앱입니다. 충분히 맞는다는 것이 기록에서 확인된 칸에만 제안하고, 확정은 언제나 사람이 합니다."
+      "title": "쓸수록 배우는 양식",
+      "summary": "사람들이 확정한 기록에서 배워 빈칸에 넣을 값을 근거와 함께 제안합니다. 충분히 맞는다는 것이 기록에서 확인된 칸에만 제안하고, 확정은 언제나 사람이 합니다."
     },
     "en": {
-      "title": "Lowline — forms that learn as they are used",
-      "summary": "A form engine and desktop app that suggest values for empty fields from the records people confirmed, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
+      "title": "Forms that learn as they are used",
+      "summary": "It learns from the records people confirmed and suggests values for empty fields, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
     },
     "approved": "2026-12-22"
   }

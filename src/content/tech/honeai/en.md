@@ -14,19 +14,19 @@ approved: 2026-12-18
 
 Picture a new inspector starting at a factory. Nobody hands over the approval stamp on the first day. The newcomer writes down a judgment, and a veteran does the stamping. Once the two are seen to agree, the newcomer takes over the easy parts first. Anything that looks defective still goes to the veteran, and now and then a part the newcomer passed is picked out and looked at again.
 
-HoneAI brings that arrangement to AI. The newcomer's place is taken by a fast, cheap model or a rule; the veteran's by a language model or a person. Because a cheap tier takes over only as much as it has earned, expensive judgment goes where it is needed.
+This technology brings that arrangement to AI. The newcomer's place is taken by a fast, cheap model or a rule; the veteran's by a language model or a person. Because a cheap tier takes over only as much as it has earned, expensive judgment goes where it is needed.
 
 ## What it solves
 
 A small model is cheap and fast, but you cannot tell when it will be wrong. Language models and people are more dependable, but too slow and costly to look at everything. The usual compromise is to trust the model whenever it says it is confident, and models are confident when they are wrong, too.
 
-HoneAI looks at the record of being right instead of at confidence. And it attaches to each answer who gave it, and on what standing.
+This technology looks at the record of being right instead of at confidence. And it attaches to each answer who gave it, and on what standing.
 
 ## What it does well
 
-**It attaches lightly.** The core package, `HoneAI.Core`, takes no third-party package. It reaches a model server over HTTP, never as an SDK reference, so swapping the server leaves your dependencies as they are. This is before 1.0 and the API may change, but the base contracts that carry an answer and its provenance are additive-only within 0.x, and a test enforces it.
+**It attaches lightly.** The core package takes no third-party package. It reaches a model server over HTTP, never as an SDK reference, so swapping the server leaves your dependencies as they are. This is before 1.0 and the API may change, but the base contracts that carry an answer and its provenance are additive-only within 0.x, and a test enforces it.
 
-**Waiting for a person is not tied to a process.** A review is stored state, not a wait in memory. One process opens it and a person decides it from another, hours or days later. Each step of retraining, review and replacement is saved as well, so whichever process resumes the run finishes it, after a restart too. Automated tests run the whole loop against a real MLoop server.
+**Waiting for a person is not tied to a process.** A review is stored state, not a wait in memory. One process opens it and a person decides it from another, hours or days later. Each step of retraining, review and replacement is saved as well, so whichever process resumes the run finishes it, after a restart too. Automated tests run the whole loop against a real model server.
 
 **Thin evidence is not promoted, and a decline is rolled back without approval.** When promotion is decided on evidence without a person, the new model and the one in production are scored on the same labels and paired row by row. If the evidence is thin, the gate refuses and production stays. If a promoted model then loses its standing on the record, putting back the model it replaced needs no approval.
 
@@ -56,7 +56,7 @@ The right to answer is earned **for each kind of work**, not for the model as a 
 
 The first evidence comes from the shadow state, where the answers written down are compared with what the tier above decided. After that, **blind rechecks** keep watch. Some of the decisions a cheap tier settled are drawn, and a tier above judges them again without knowing the first answer. The probability of being drawn is recorded before the upper tier answers, so a sample is enough to work out, without bias, how often the whole is right. That probability never reaches zero, so even the first mistake in a quiet corner can come to light.
 
-Answers confirmed from above become the cheap tier's next training material. For a model built with [MLoop](https://github.com/iyulab/MLoop), this continues through retraining, review and replacement.
+Answers confirmed from above become the cheap tier's next training material. For a model built with [the tool that turns one table into a predictive model](/en/technology/mloop/), this continues through retraining, review and replacement.
 
 ## Three principles
 
@@ -70,7 +70,7 @@ Answers confirmed from above become the cheap tier's next training material. For
 
 It is aimed at work that repeats similar judgments many times with a few cases that must not be missed: quality inspection, log triage, predictive maintenance. Which answers must not be missed, and how often a tier has to be right before it is trusted, are set by whoever adopts it.
 
-HoneAI does not train models or supply language models. It lines up the models, rules, language models and people you already have.
+It does not train models or supply language models. It lines up the models, rules, language models and people you already have.
 
 ## Getting started
 
@@ -112,4 +112,4 @@ foreach (var step in decision.Steps)
 Console.WriteLine($"{decision.Prediction.Value} by {decision.Prediction.Provenance.TierId}");
 ```
 
-When you run it, the rule has already answered "normal" and you are asked all the same, because nothing has been trusted yet (`snapshot: () => null`). The rule's answer is recorded as a shadow and becomes evidence for trusting it later. How trust is granted and withdrawn is described in the repository. HoneAI is still before 1.0, so a new version may require changes to your code.
+When you run it, the rule has already answered "normal" and you are asked all the same, because nothing has been trusted yet (`snapshot: () => null`). The rule's answer is recorded as a shadow and becomes evidence for trusting it later. How trust is granted and withdrawn is described in the repository. The library is still before 1.0, so a new version may require changes to your code.

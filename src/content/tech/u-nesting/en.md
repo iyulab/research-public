@@ -19,7 +19,7 @@ approved: 2026-12-20
 
 Anyone who has cut cookies out of rolled dough knows the problem. Press the cutter down anywhere and half the dough is left over; turn it and pack the cuts tightly and the same dough gives a few more. With one shape the knack comes quickly. With nine shapes and fifty pieces to cut, it does not.
 
-U-Nesting is a library that does this job by computation. In the plane it places polygon parts on a sheet; in space it stacks boxes in a container. It returns where each piece goes and which way it faces.
+This technology does the job by computation. In the plane it places polygon parts on a sheet; in space it stacks boxes in a container. It returns where each piece goes and which way it faces.
 
 ## What it solves
 
@@ -27,11 +27,11 @@ A plant cutting parts out of sheet metal, a plant cutting patterns out of cloth 
 
 The difficulty is the number of cases. As parts are added, the combinations of order and orientation grow too fast to try one by one. So two things are needed: geometry that decides exactly whether two shapes overlap, and a search that moves toward a better layout within the time allowed.
 
-U-Nesting is a computation engine that joins the two. In the plane it places polygons, with holes, inside a rectangular or polygonal boundary. In space it places boxes in a container under a mass limit, gravity and stability.
+It is a computation engine that joins the two. In the plane it places polygons, with holes, inside a rectangular or polygonal boundary. In space it places boxes in a container under a mass limit, gravity and stability.
 
 ## What it does well
 
-**More time never costs you.** A search leans on randomness, so a long run can end worse than a simple method. U-Nesting's search strategies for the plane do not return a layout that places fewer parts, or uses more length, than the layout filled from the bottom left on the same input. What the quick method gives is always the floor.
+**More time never costs you.** A search leans on randomness, so a long run can end worse than a simple method. Its search strategies for the plane do not return a layout that places fewer parts, or uses more length, than the layout filled from the bottom left on the same input. What the quick method gives is always the floor.
 
 **It checks the layouts it makes.** A checker that judges a layout against its problem ships with the engine. The measurement in the README solves the twelve ESICUP irregular strip-packing instances, a public standard set of the field, with the seven strategies, and judges every layout with this checker before measuring it. No run had a violation. The measurement is published as it is, including the gap to the best results known in the literature, and one command runs it again.
 

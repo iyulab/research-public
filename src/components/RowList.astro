@@ -24,7 +24,8 @@ let lastYear = "";
           </div>
           <div class="side">
             {i.doi && <a href={`https://doi.org/${i.doi}`} target="_blank" rel="noopener">DOI {i.doi}</a>}
-            {i.repos?.map((r, _, all) => <a href={r} target="_blank" rel="noopener">{all.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
+            {/* A technology with an explainer page names itself and its repositories there. */}
+            {i.external && i.repos?.map((r, _, all) => <a href={r} target="_blank" rel="noopener">{all.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
           </div>
         </li>
       </>

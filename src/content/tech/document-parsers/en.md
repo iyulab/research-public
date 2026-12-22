@@ -25,7 +25,7 @@ approved: 2026-12-20
 
 A company's knowledge sits in documents. Contracts pile up as PDF, reports as Word and PowerPoint, official notices in Korea as HWP files. A person opens them and reads. For a search engine or a language model they have to be turned into text first, and if headings and tables collapse at that point, every later step works in the dark.
 
-unpdf, undoc and unhwp are three libraries for that first step. There is one per family of formats, and all three do the same job: they keep track of which line is a heading, which is a list item, and which cell belongs to which column, and write the result as Markdown, plain text or JSON.
+iyulab developed three libraries for that first step. There is one per family of formats, and all three do the same job: they keep track of which line is a heading, which is a list item, and which cell belongs to which column, and write the result as Markdown, plain text or JSON.
 
 ## What it solves
 
@@ -41,7 +41,7 @@ A PDF records only how the page looks. It says at which coordinates each charact
 
 ## What it does well
 
-**PDF extraction ranks second of 16 engines on a public benchmark.** On [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public benchmark of 200 PDFs with ground truth in Markdown, unpdf 0.56.0 scores 0.905 overall, out of 1. Its heading-structure score is the highest of the engines compared. Measured document by document, the difference from the first-ranked engine is not statistically distinguishable.
+**PDF extraction ranks second of 16 engines on a public benchmark.** On [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public benchmark of 200 PDFs with ground truth in Markdown, the library for PDF (unpdf 0.56.0) scores 0.905 overall, out of 1. Its heading-structure score is the highest of the engines compared. Measured document by document, the difference from the first-ranked engine is not statistically distinguishable.
 
 | Rank | Engine | Overall | Text in reading order | Table structure | Heading structure |
 |---:|:---|---:|---:|---:|---:|
@@ -51,11 +51,11 @@ A PDF records only how the page looks. It says at which coordinates each charact
 | 4 | nutrient 1.0.1 | 0.885 | 0.925 | 0.708 | 0.819 |
 | 5 | liteparse 2.15.1 | 0.883 | 0.912 | 0.818 | 0.821 |
 
-**It reaches that quality without a GPU.** Several of the engines compared run vision models on a GPU. unpdf reads the text layer of the PDF on a CPU, and took 20.5 milliseconds per page on the same test (measured on one 8-thread laptop CPU). There is no PDF engine to install either: it is pure Rust.
+**It reaches that quality without a GPU.** Several of the engines compared run vision models on a GPU. This library reads the text layer of the PDF on a CPU, and took 20.5 milliseconds per page on the same test (measured on one 8-thread laptop CPU). There is no PDF engine to install either: it is pure Rust.
 
-**In office documents, the declared structure comes through almost intact.** When the 200 ground-truth documents of the same benchmark were typeset as Word documents and scored with its evaluator, undoc 0.16.0 scored 0.993 overall (table structure 0.970, heading structure 0.996). That test measures whether the structure a document declares survives extraction, so it cannot be set beside the PDF scores above, where structure has to be worked out from the page.
+**In office documents, the declared structure comes through almost intact.** When the 200 ground-truth documents of the same benchmark were typeset as Word documents and scored with its evaluator, the library for office documents (undoc 0.16.0) scored 0.993 overall (table structure 0.970, heading structure 0.996). That test measures whether the structure a document declares survives extraction, so it cannot be set beside the PDF scores above, where structure has to be worked out from the page.
 
-**HWP documents are read the same way.** unhwp carries HWP and HWPX into the same outputs as the other two libraries. It writes paragraph numbers ("1.", "가)", "(1)", "①") counted by the document's own numbering definition, takes out a table nested in a cell as a table of its own, and carries equations. A distribution document, whose body is encrypted, yields only a notice; unhwp flags that, so the notice is not indexed as if it were the content.
+**HWP documents are read the same way.** The library for HWP carries HWP and HWPX into the same outputs as the other two libraries. It writes paragraph numbers ("1.", "가)", "(1)", "①") counted by the document's own numbering definition, takes out a table nested in a cell as a table of its own, and carries equations. A distribution document, whose body is encrypted, yields only a notice; the library flags that, so the notice is not indexed as if it were the content.
 
 **What was lost is not hidden.** If part of a document cannot be read and the result is quietly shorter, whoever receives it has no way to know. Each of the three libraries prevents that in the way its format calls for. PDF, where partial damage is common, is read as far as it can be, and every kind of loss is counted and reported. An HWP document fails as a whole if even one section cannot be read. For office documents there is no mode that skips at all.
 
@@ -67,9 +67,9 @@ The part to look at in the figure below is the "document structure" in the middl
 
 ```mermaid Figure 1. A different library reads each format, and what is read goes into a document structure of the same shape. The three outputs come from that structure. A part that could not be read shows up as an error or a report.
 flowchart TD
-  A([PDF]) --> P1[unpdf: works the structure out from the page]
-  B([Word, Excel, PowerPoint]) --> P2[undoc: reads the declared structure]
-  C([HWP, HWPX]) --> P3[unhwp: reads the declared structure]
+  A([PDF]) --> P1[Works the structure out from the page]
+  B([Word, Excel, PowerPoint]) --> P2[Reads the declared structure]
+  C([HWP, HWPX]) --> P3[Reads the declared structure]
   P1 --> S[(Document structure: sections, paragraphs, tables, images)]
   P2 --> S
   P3 --> S
@@ -81,9 +81,9 @@ flowchart TD
   S --> J([JSON])
 ```
 
-unpdf does the most work of the three. It splits a page set in several columns into its columns, leaves the page numbers of headers and footers out of the text, joins the line breaks of Korean, Chinese and Japanese text without a space in the middle of a word, and puts right-to-left scripts such as Arabic and Hebrew in order. It reports a scanned document that has no text layer, and as an optional feature a vision model can be asked to describe images and scanned pages.
+Reading PDF is the most work of the three. The library splits a page set in several columns into its columns, leaves the page numbers of headers and footers out of the text, joins the line breaks of Korean, Chinese and Japanese text without a space in the middle of a word, and puts right-to-left scripts such as Arabic and Hebrew in order. It reports a scanned document that has no text layer, and as an optional feature a vision model can be asked to describe images and scanned pages.
 
-A table with merged cells is carried by undoc and unhwp in the same three ways: the default, which puts a merged cell's text in its first cell and leaves the cells it covers empty; one that keeps the merge itself as HTML `rowspan` and `colspan`; and one that writes the text in every covered cell, so a single row reads on its own.
+A table with merged cells is carried in the same three ways from office and HWP documents: the default, which puts a merged cell's text in its first cell and leaves the cells it covers empty; one that keeps the merge itself as HTML `rowspan` and `colspan`; and one that writes the text in every covered cell, so a single row reads on its own.
 
 The output is chosen by use. Markdown holds headings, lists, tables and inline formatting; plain text holds the words only; JSON holds the whole document structure with its metadata. Images and embedded resources are taken out as files.
 
@@ -99,7 +99,7 @@ The output is chosen by use. Markdown holds headings, lists, tables and inline f
 
 It fits the first stage of turning documents into a search index or the input of a language model. For that use there are cleanup presets in several strengths, and a large document can be handed over one page or section at a time, which bounds memory use. It is also used to take only the tables out as CSV, or only the images as files.
 
-There are limits to know. unpdf reads the text layer of a PDF, so the text of a scanned document with no text layer needs a vision model attached. The encrypted body of an HWP distribution document is not decrypted. The three libraries have different error-handling defaults, so a program that drives all three should not assume a shared one.
+There are limits to know. For PDF the text layer is read, so the text of a scanned document with no text layer needs a vision model attached. The encrypted body of an HWP distribution document is not decrypted. The three libraries have different error-handling defaults, so a program that drives all three should not assume a shared one.
 
 ## Getting started
 

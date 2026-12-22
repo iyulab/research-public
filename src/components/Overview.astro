@@ -23,7 +23,7 @@ const link = await techLinks(lang);
             <div class="stage-links">
               {s.items.map((i) => {
                 const l = link(i.id, [i.url]);
-                return <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{i.name}{l.external && " ↗"}</a>;
+                return <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{i.label}{l.external && " ↗"}</a>;
               })}
             </div>
           </li>

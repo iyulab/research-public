@@ -37,6 +37,8 @@ const tech = defineCollection({
   loader: file("./src/content/tech.json"),
   schema: z.object({
     id: z.string(),
+    // What the technology is called. Shown once, on its page; titles and summaries say what it does.
+    name: z.string(),
     date: z.coerce.date(),
     area,
     // One or more public repositories; a page that covers several libraries lists each.
@@ -64,7 +66,8 @@ const techPages = defineCollection({
 });
 
 // How the technologies connect, shown above the technology list; one file per language.
-// An item links to its explainer page when one is published, else to `url`.
+// An item says what a technology does, not what it is called; it links to its explainer page when one
+// is published, else to `url`.
 const overview = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/overview" }),
   schema: z.object({
@@ -75,7 +78,7 @@ const overview = defineCollection({
     stages: z.array(z.object({
       title: z.string(),
       text: z.string(),
-      items: z.array(z.object({ id: z.string(), name: z.string(), url: z.url() })).min(1),
+      items: z.array(z.object({ id: z.string(), label: z.string(), url: z.url() })).min(1),
     })),
   }),
 });

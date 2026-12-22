@@ -39,20 +39,21 @@ const ld = {
   license: "https://creativecommons.org/licenses/by/4.0/",
   about: {
     "@type": "SoftwareSourceCode",
-    name: d[lang].title.split(" — ")[0],
+    name: d.name,
     codeRepository: d.repos.length > 1 ? d.repos : d.repos[0],
     license: p.license.length > 1 ? p.license.map(spdx) : spdx(p.license[0]),
     author: org,
   },
 };
 ---
-<Base lang={lang} title={d[lang].title} description={p.dek} path={`/technology/${d.id}/`} nav={3} alternate={hasOther} fallback="/technology/" image={share}>
+<Base lang={lang} title={`${d[lang].title} — ${d.name}`} description={p.dek} path={`/technology/${d.id}/`} nav={3} alternate={hasOther} fallback="/technology/" image={share}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />
   <div class="wrap">
     <div class="art-head">
       <div class="crumb"><a href={url(lang, "/technology/")}>{t.nav[3]}</a> · <a href={url(lang, `/areas/${d.area}/`)}>{areaName(lang, d.area)}</a></div>
       <h1>{d[lang].title}</h1>
       <p class="dek">{p.dek}</p>
+      <p class="named">{t.named} <b>{d.name}</b>{t.namedEnd}</p>
       <div class="actions">
         {d.repos.map((r) => <a class="btn" href={r} target="_blank" rel="noopener">{d.repos.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
         {start && <a class="btn ghost" href={`#${start.slug}`}>{t.start}</a>}
@@ -96,7 +97,7 @@ const ld = {
           const l = link(x.data.id, x.data.repos);
           return (
             <div class="card"><h4>{t.relTech}</h4>
-              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>
+              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title}</b>{l.external && " ↗"}</a>
               <div style="margin-top:4px">{x.data[lang].summary}</div>
             </div>
           );

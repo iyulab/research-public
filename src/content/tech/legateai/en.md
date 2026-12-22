@@ -15,11 +15,11 @@ approved: 2026-12-18
 
 Picture a manager who leaves the office in an employee's hands while travelling. If the employee phones to ask about tidying a desk, nothing has really been handed over; if they send off a contract without a word, there is trouble. A good employee handles the small things and reports afterwards, and brings the big ones back with the options laid out.
 
-An AI agent needs the same sense. LegateAI is a specification and a library that sort each decision an agent meets into one it may settle alone and one it must ask about. As the record shows the agent's judgment matching the person's, it widens what is handed over, one kind of decision at a time.
+An AI agent needs the same sense. This technology is a specification and a library that sort each decision an agent meets into one it may settle alone and one it must ask about. As the record shows the agent's judgment matching the person's, it widens what is handed over, one kind of decision at a time.
 
 ## What it solves
 
-Hand work to an agent and it will meet decisions nobody listed in advance. Ask about all of them and people wear out; hand over all of them and the person loses their say on what matters. LegateAI answers three questions the same way every time: what may be settled alone, what must be brought back, and how that line moves.
+Hand work to an agent and it will meet decisions nobody listed in advance. Ask about all of them and people wear out; hand over all of them and the person loses their say on what matters. This technology answers three questions the same way every time: what may be settled alone, what must be brought back, and how that line moves.
 
 ## Three weights
 
@@ -60,7 +60,7 @@ flowchart TD
 
 A decision covered by a criterion starts out provisional. The right to settle it alone is earned by **blind re-judgment**: some of the decisions settled alone or provisionally are drawn, and a person judges them again without seeing the agent's answer. With the starting settings, a kind of decision may be settled alone once a conservative estimate of agreement over the latest 30 (the Wilson lower bound) is at least 0.85 and at least 20 have been judged since the last disagreement. One disagreement, or one correction of a decision the agent settled alone, narrows it at once and the count starts again.
 
-These numbers are starting points, not answers, and whoever adopts LegateAI sets them. How often rules like this let through an agent that falls short of the bar was measured in the [promotion gate study](/en/research/promotion-gate/), which compared the rule of LegateAI 0.1.0 with nine others.
+These numbers are starting points, not answers, and whoever adopts them sets their own. How often rules like this let through an agent that falls short of the bar was measured in the [promotion gate study](/en/research/promotion-gate/), which compared the rule of version 0.1.0 of this library with nine others.
 
 ## Three principles
 
@@ -72,9 +72,9 @@ These numbers are starting points, not answers, and whoever adopts LegateAI sets
 
 ## Where to use it
 
-LegateAI is built into products by people who make agents that decide on their own. Its records — decisions, criteria, questions — are JSON and tied to no programming language: .NET code uses the library, and any other language gets the same judgment from the `legate` command, one line of JSON at a time.
+It is built into products by people who make agents that decide on their own. Its records — decisions, criteria, questions — are JSON and tied to no programming language: .NET code uses the library, and any other language gets the same judgment from the `legate` command, one line of JSON at a time.
 
-LegateAI owns only the form of the judgment. What a criterion says is up to the adopter. Collecting the re-judgments that measure agreement, and the screens that show a question, belong to the product; LegateAI reads that record and sets the weight. It is at an early stage; the records specification is draft 0.2.
+It owns only the form of the judgment. What a criterion says is up to the adopter. Collecting the re-judgments that measure agreement, and the screens that show a question, belong to the product; the library reads that record and sets the weight. It is at an early stage; the records specification is draft 0.2.
 
 ## Getting started
 

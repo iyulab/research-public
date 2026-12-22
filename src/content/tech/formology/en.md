@@ -16,13 +16,13 @@ approved: 2026-12-18
 
 Before computers, a health club kept a membership card for each person. A name and phone number, a start date and a length, a tick beside "premium", the name of the trainer in charge: it all fits on one card. Anyone who reads it can tell how this person stands with the club.
 
-Move that work into a system and the first screen is often "User registration". It asks for an ID and a password, the member becomes a user, and the trainer disappears. Formology reverses the order. It puts the card on the table first and carries what is already written there into the structure of the system.
+Move that work into a system and the first screen is often "User registration". It asks for an ID and a password, the member becomes a user, and the trainer disappears. This method reverses the order. It puts the card on the table first and carries what is already written there into the structure of the system.
 
 ## What it solves
 
 When a system is designed, a developer usually listens to the work and translates it into a developer's language. Lately there is a further demand, made on behalf of AI: design the ontology first. An ontology writes down the concepts in a line of work and how they relate, in a form machines can handle. Either way, the people who do the work find the result hard to read, and mistranslations surface only once the screens exist.
 
-A form is different. The people who do the work made it and use it every day. What gets written, who fills it in and what gets attached are already settled. Formology takes forms as the input to design, so the design begins where those people can check it in their own words.
+A form is different. The people who do the work made it and use it every day. What gets written, who fills it in and what gets attached are already settled. This method takes forms as the input to design, so the design begins where those people can check it in their own words.
 
 ## What it does well
 
@@ -56,14 +56,14 @@ The rules follow what you can see on the form.
 | An attachment | The value as it was then, with its source |
 | A document that must come first | Which forms can be written now |
 
-Of these, **the difference between a field and an attachment** matters most. The contact person on a purchase order should point to whoever holds the job now. The copy of a business registration attached to a contract should stay as it was, even if the company moves. From a database alone it is hard to tell which values are copies frozen on purpose. Formology asks this question field by field and keeps the answer in the result. Where the business has not decided, the field is marked "undecided".
+Of these, **the difference between a field and an attachment** matters most. The contact person on a purchase order should point to whoever holds the job now. The copy of a business registration attached to a contract should stay as it was, even if the company moves. From a database alone it is hard to tell which values are copies frozen on purpose. So the method asks this question field by field and keeps the answer in the result. Where the business has not decided, the field is marked "undecided".
 
 When AI makes a proposal, people are asked in the language of their work: not "are these two classes equivalent?" but "are these two the same customer?"
 
 ## Three principles
 
 <div class="principles">
-<div><b>Forms first, ontology as the outcome</b>Formology does not reject ontologies. It only declines to demand one from everybody up front. People write forms, and the structure follows.</div>
+<div><b>Forms first, ontology as the outcome</b>This method does not reject ontologies. It only declines to demand one from everybody up front. People write forms, and the structure follows.</div>
 <div><b>What is undecided stays undecided</b>Gaps are not filled with defaults. Whatever could not be carried over is counted and reported.</div>
 <div><b>State in advance what would prove it wrong</b>The specification names three observations that would make us back down. One of them has been measured on two public standards with an indirect indicator. One result pointed toward falsification, the other was inconclusive, and both are published as they are.</div>
 </div>
@@ -72,11 +72,11 @@ When AI makes a proposal, people are asked in the language of their work: not "a
 
 Use it to bring one line of work that runs on forms, such as quality inspection or purchase requests, into a system. A workshop procedure is published with it: five to ten people, from the business and from development, spend half a day listing the forms, connecting the flow and sketching the important ones. The point is not to copy every existing form. Asking who reads a form, and what would happen without it, also shows which ones to drop.
 
-Work in which no value is ever settled, such as real-time control or sensor signal processing, is out of scope. Formology begins at the moment a signal is settled and becomes a document, like the equipment log written at the end of a shift.
+Work in which no value is ever settled, such as real-time control or sensor signal processing, is out of scope. The method begins at the moment a signal is settled and becomes a document, like the equipment log written at the end of a shift.
 
 ## Getting started
 
-Formology is a written specification, and there is no tool to install. Whether a person derives the structure by hand or a program does it, the same rules apply. To begin, put one form you use today on the table and ask the people who use it.
+What is published is a written specification, and there is no tool to install. Whether a person derives the structure by hand or a program does it, the same rules apply. To begin, put one form you use today on the table and ask the people who use it.
 
 | Ask | What it tells you |
 |---|---|

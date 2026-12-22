@@ -18,7 +18,7 @@ related_tech: [lowline, formology]
 
 A quote request, a checklist, an application. On paper, a form was a document anyone could change. Moved to a screen, it becomes code. Adding a field or changing a phrase takes a developer, and finding out what the form asks means reading the code.
 
-Formdown turns the form back into a document. It adds a syntax for fields to Markdown, so one file reads as text and opens as a form.
+This technology turns the form back into a document. It adds a syntax for fields to Markdown, a way of writing in which headings and lists are marked with plain characters, so one file reads as text and opens as a form.
 
 ## What it solves
 
@@ -44,7 +44,7 @@ After the at sign comes the field's name, in parentheses the words people see, a
 
 **A mistake in the text is never passed over quietly.** When a line cannot be understood, reading neither stops nor drops it without a word. It returns a list saying what is wrong, at which line and column, and the correction when it can tell what was meant: for `@due: date` it suggests `@due: [date]`. A condition that names a field the form does not have is reported as well.
 
-**A program can edit the form without spoiling the text.** Every field remembers where it was written in the source. One attribute of one field can change while the rest of the text stays exactly as it was. In the other direction, a list of fields held as data can be written out as Formdown, and reading it back gives the same fields. A form made by a tool or an AI model stays a text that people can read and correct.
+**A program can edit the form without spoiling the text.** Every field remembers where it was written in the source. One attribute of one field can change while the rest of the text stays exactly as it was. In the other direction, a list of fields held as data can be written out in the same syntax, and reading it back gives the same fields. A form made by a tool or an AI model stays a text that people can read and correct.
 
 **It fits any screen.** The part that shows the form is a standard web component. It goes in as one tag in React, Vue or Angular, or in a plain HTML page that uses none of them.
 
@@ -71,7 +71,7 @@ There are three packages. `@formdown/core` is the engine that reads the text and
 
 ### Where a form written as text leads
 
-Because the form is text and its fields are data, other technologies read the same file as it is. [Lowline](/en/technology/lowline/) suggests values while a Formdown form is filled in, and which fields take suggestions is written in the form too, as `suggest:role=judged`. [Formbase](https://github.com/iyulab/Formbase) reads the same form's declaration, keeps filled forms as typed data and builds tables from them. This is where the idea of [Formology](/en/technology/formology/), that the form is the model of the business, continues into tools.
+Because the form is text and its fields are data, the same file serves the next step as it is. [Forms that learn as they are used](/en/technology/lowline/), which suggest values from past records, read this text, and which fields take suggestions is written in it too, as `suggest:role=judged`. An [engine](https://github.com/iyulab/Formbase) that keeps filled forms as typed data and builds tables from them reads it as well. This is where the idea of [system design that starts from the form](/en/technology/formology/), in which the form is the model of the business, continues into tools.
 
 ## Three principles
 
@@ -85,7 +85,7 @@ Because the form is text and its fields are data, other technologies read the sa
 
 It fits where forms change often: site checklists and intake forms whose owners edit the wording and the fields themselves, forms kept under version control with the text around them, and surveys or applications placed inside a document. When an AI model drafts a form, the result is a short text that a person can skim and correct.
 
-There are limits to know. Formdown draws and checks the form; storing or sending the values is the program's job, and a file field only hands the chosen files over. When showing a form someone else wrote, turn on the setting that shows HTML in the body as plain characters (`body-html="escape"`). It is still before 1.0 and some things change between versions, so read the changelog before upgrading.
+There are limits to know. This technology draws and checks the form; storing or sending the values is the program's job, and a file field only hands the chosen files over. When showing a form someone else wrote, turn on the setting that shows HTML in the body as plain characters (`body-html="escape"`). It is still before 1.0 and some things change between versions, so read the changelog before upgrading.
 
 ## Getting started
 

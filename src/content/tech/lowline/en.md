@@ -1,7 +1,7 @@
 ---
 id: lowline
 lang: en
-dek: "Forms filled in again and again learn from the records people confirmed. Lowline suggests values for the empty fields with what they rest on, and suggests nothing until the records show it is right often enough."
+dek: "Forms filled in again and again learn from the records people confirmed. Values for the empty fields are suggested with what they rest on, and nothing is suggested until the records show it is right often enough."
 approved: 2026-12-22
 license: [MIT, AGPL-3.0-only]
 docs:
@@ -18,13 +18,13 @@ related_tech: [formdown, gil]
 
 Checklists, intake slips, defect reports. Fill in the same form a few hundred times and the answer to some fields is plain before you write it. This machine with this symptom always goes to that team. Yet the form never learns that, and a newcomer has to ask from the beginning.
 
-Lowline is a form that learns as it is used. It suggests values for empty fields from the records people confirmed, and learns again from whether they took a suggestion or changed it. Nothing is saved until a person confirms it.
+This technology makes a form learn as it is used. It suggests values for empty fields from the records people confirmed, and learns again from whether they took a suggestion or changed it. Nothing is saved until a person confirms it.
 
 ## What it solves
 
 Forms that fill themselves in are common. The trouble is wrong suggestions. When they are often wrong, nobody looks at them; when they are plausibly wrong, they are saved as they are. A form that suggests has to know **when to stay silent** as well as what to say.
 
-In Lowline a form is written as text, and that text also says which fields take suggestions.
+Here a form is written as text, and that text also says which fields take suggestions.
 
 ```
 @equipment: [text]
@@ -38,7 +38,7 @@ Equipment and symptom are written down as seen; the owner is a judgment. Once th
 
 **It checks that it is right before it suggests.** The engine replays the confirmed records in order and picks, for each field, the threshold at which its suggestions were right at least 80% of the time. A field that has not reached it is shown nothing, with the reason, and how close it has come can be read.
 
-**Suggestions cannot praise themselves.** Count only the values people took with a suggestion in view, and suggestions always look right. About one time in twenty Lowline holds its suggestion back and has the person write the value, so accuracy is measured on values written with nothing in view.
+**Suggestions cannot praise themselves.** Count only the values people took with a suggestion in view, and suggestions always look right. So about one time in twenty the suggestion is held back and the person writes the value, so accuracy is measured on values written with nothing in view.
 
 **It can suggest from the first day.** Records you already have are learned first, on one condition: only records a person actually settled. Values a program filled in by itself are not used for learning.
 
@@ -50,7 +50,7 @@ Equipment and symptom are written down as seen; the owner is a judgment. Once th
 
 The part to look at in the figure is the line that goes back up. What a person confirmed becomes the grounds for the next form.
 
-```mermaid Figure 1. A judgment field is given a suggestion in the light of the confirmed records. Below the threshold, Lowline says why and leaves the field to the person. Either way a person confirms, and the result becomes a record again.
+```mermaid Figure 1. A judgment field is given a suggestion in the light of the confirmed records. Below the threshold, the form says why and leaves the field to the person. Either way a person confirms, and the result becomes a record again.
 flowchart TD
   O([Fields written as seen]) --> Q{Were such suggestions<br/>right often enough?}
   Q -- yes --> S[Suggest, with<br/>what it rests on]
@@ -61,7 +61,7 @@ flowchart TD
   R -- grounds for the next one --> Q
 ```
 
-Lowline stands on two technologies. The form is written in [Formdown](/en/technology/formdown/): the fields' names and types, and which of them take suggestions, are all in that text. What to suggest and how far to trust it is decided by [Gil](/en/technology/gil/). Between the two, Lowline looks after what happens while a form is filled in. It records what was shown and whether the person took it, changed it or turned it down, and turns that into something to learn from.
+Two technologies are inside. One is [a syntax for writing forms as text](/en/technology/formdown/): the fields' names and types, and which of them take suggestions, are all in that text. The other is [the technology that suggests values from past records and decides how far to trust them](/en/technology/gil/). On top of these, the engine looks after what happens while a form is filled in. It records what was shown and whether the person took it, changed it or turned it down, and turns that into something to learn from.
 
 There are two things to use. The **engine**, to put into your own program, comes as .NET and Rust packages and a `<lowline-form>` element for web pages. The **desktop app**, ready to use, is built on the same engine.
 

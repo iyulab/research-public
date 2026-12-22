@@ -17,13 +17,13 @@ approved: 2026-12-20
 
 The easiest way to put an AI feature into a program is to call a service outside. Then documents and conversations leave the company, a bill grows with use, and the feature stops when the connection does. Running the model on your own computer removes all three. It brings other work instead: which model to fetch, whether this machine's graphics card can run it, where to keep a file of several gigabytes.
 
-LMSupply is a .NET library that takes that work over. The program only says "give me an embedding model"; fetching, storing, choosing and running are the library's job.
+This technology is a .NET library that takes that work over. The program only says "give me an embedding model"; fetching, storing, choosing and running are the library's job.
 
 ## What it solves
 
 Running a model yourself takes more preparation than inference code. A tokenizer has to be loaded, an inference session created, the input turned into numbers and the output shaped back. Before that comes distribution. Shipping a model inside the program makes the installer several gigabytes, and every user's machine is different: some have a graphics card and some do not.
 
-LMSupply reduces that preparation to one line.
+The library reduces that preparation to one line.
 
 ```
 await using var model = await LocalEmbedder.LoadAsync("auto");

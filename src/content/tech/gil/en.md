@@ -16,7 +16,7 @@ approved: 2026-12-19
 
 A clerk who has sat at a service desk for years fills in the "responsible team" box almost without looking. They have handled hundreds of cases like it. When a case of a kind they have never seen arrives, the same clerk leaves the box empty and asks someone senior. What makes a clerk good is less how much they know than how well they tell what they know from what they do not.
 
-Gil brings that sense to software. It suggests a value for an empty field from the records people have settled so far, and it stays silent where the evidence is thin. Then it counts, on the records that follow, whether its promise of "this will be right about this often" was kept.
+This technology brings that sense to software. It suggests a value for an empty field from the records people have settled so far, and it stays silent where the evidence is thin. Then it counts, on the records that follow, whether its promise of "this will be right about this often" was kept.
 
 ## What it solves
 
@@ -24,11 +24,11 @@ Some forms are filled in again and again: support tickets, service requests, mai
 
 Filling such a field automatically is hard for two reasons. The choices cannot all be written down in advance: teams come and go, and a fault code has several hundred values. And you need to know how often an automatic value will be right before you rely on it.
 
-Gil handles both from the saved settled records alone, with no separately trained model. Values come from the records, so no list has to be fixed beforehand. How often they will be right is measured by replaying those records.
+This technology handles both from the saved settled records alone, with no separately trained model. Values come from the records, so no list has to be fixed beforehand. How often they will be right is measured by replaying those records.
 
 ## What it does well
 
-**It answered more at the same target.** The repository holds a [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) on public biological sample records (human samples of NCBI BioSample) that compares Gil, on the same information, with the association-rule value recommender of the CEDAR metadata workbench, re-implemented from its published source. Over 11,347 test lookups at a precision target of 0.9, the recommender answered 160 with 82.5% right, and the Gil arm that narrows the fields keying each value answered 1,065 with 95.6% right. At a target of 0.8 the recommender answered 489 with 80.8% right, holding the target, and the Gil arm answered 1,344 with 93.2% right. The figures were measured with `iyulab-gil` 0.8.0 on one download of the data, dated 2026-09-27, and another Gil arm fell short of the 0.9 target. The commands to run it again and its limits are published with it.
+**It answered more at the same target.** The repository holds a [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) on public biological sample records (human samples of NCBI BioSample) that compares it, on the same information, with the association-rule value recommender of the CEDAR metadata workbench, re-implemented from its published source. Over 11,347 test lookups at a precision target of 0.9, the recommender answered 160 with 82.5% right, and the arm of this technology that narrows the fields keying each value answered 1,065 with 95.6% right. At a target of 0.8 the recommender answered 489 with 80.8% right, holding the target, and this technology's arm answered 1,344 with 93.2% right. The figures were measured with `iyulab-gil` 0.8.0 on one download of the data, dated 2026-09-27, and another of its arms fell short of the 0.9 target. The commands to run it again and its limits are published with it.
 
 **It promises low.** How often a trusted answer will be right is not promised at the precision measured on recent records. It is lowered to the bottom of a statistical interval, to be read as a floor, not a forecast. The documentation also says first that none of its numbers is a guarantee about the records to come.
 
@@ -60,11 +60,11 @@ There are two layers of evidence.
 | Values settled together | A value that was settled alongside the same value of another field, weighted toward the more recent |
 | Similar settled records | A vote among the settled records most like the one being filled, compared by their characters with no model |
 
-Where neither layer has evidence, a judge outside Gil can be asked. An embedding model, a classifier or a rule engine plugs into that place (this part is still experimental).
+Where neither layer has evidence, an outside judge can be asked. An embedding model, a classifier or a rule engine plugs into that place (this part is still experimental).
 
-Nobody sets the thresholds by feel. You state the precision you want, and Gil **replays the saved records in the order they were settled**. For each record it asks whether this threshold would have answered then, and whether the answer would have been right, and it chooses for each layer the threshold that holds the target. A chosen threshold carries a promise: a figure for how often a trusted answer will be right.
+Nobody sets the thresholds by feel. You state the precision you want, and the program **replays the saved records in the order they were settled**. For each record it asks whether this threshold would have answered then, and whether the answer would have been right, and it chooses for each layer the threshold that holds the target. A chosen threshold carries a promise: a figure for how often a trusted answer will be right.
 
-As records accumulate, the right thresholds move. Gil says when the settled records have grown or shrunk enough that a choice no longer stands, and the application has it choose again. The value shown and its promise are kept on the record, so the promised precision and the share that turned out right can be read side by side.
+As records accumulate, the right thresholds move. The program says when the settled records have grown or shrunk enough that a choice no longer stands, and the application has it choose again. The value shown and its promise are kept on the record, so the promised precision and the share that turned out right can be read side by side.
 
 ## Three principles
 

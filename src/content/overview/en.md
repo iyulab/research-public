@@ -1,42 +1,42 @@
 ---
 lang: en
 title: "From a single form to the grounds of an AI's answer"
-lead: "Several of the technologies on this list run in one line. People fill in forms as they always have, and those records become the grounds for the next suggestion, then tables, then knowledge of the business that lets an AI answer with its sources. Formology states the principle behind the line: people write documents, the system manages data, and AI proposes the ontology."
+lead: "Checklists, intake slips, purchase orders: a company's work is left behind in its forms. iyulab builds the technology that lets one such form help with the next, settle into tables, and in the end become knowledge an AI can cite when it answers. People go on writing documents as they always have, and the system does the sorting. AI proposes, and people confirm."
 approved: 2026-12-22
 stages:
-  - title: "A form is written"
-    text: "A form is one readable text. While it is filled in, Lowline suggests values for its empty fields, and Gil decides from the settled records how far a suggestion can be trusted. Only values a person confirmed become grounds for the next one."
+  - title: "A form is filled in"
+    text: "Write a form the way you would write a note, and it opens on screen as an input form. While it is filled in, values learned from past records are suggested for the empty fields. Only fields where suggestions have been right often enough get one, and only values a person confirmed count towards the next."
     items:
-      - { id: formdown, name: Formdown, url: "https://github.com/iyulab/formdown" }
-      - { id: lowline, name: Lowline, url: "https://github.com/iyulab/lowline" }
-      - { id: gil, name: Gil, url: "https://github.com/iyulab/gil" }
-  - title: "Records become data"
-    text: "Formbase is the engine for the data layer that Formology describes. It keeps filled forms as they are first, then builds tables in MorphDB in the shape the form declares. When the declaration changes, the table is not patched but built again from the originals."
+      - { id: formdown, label: "Input forms written as text", url: "https://github.com/iyulab/formdown" }
+      - { id: lowline, label: "Forms that learn with use", url: "https://github.com/iyulab/lowline" }
+      - { id: gil, label: "Deciding when to trust a suggestion", url: "https://github.com/iyulab/gil" }
+  - title: "Records become tables"
+    text: "Filled forms are first kept exactly as they are, and tables are then built from the fields the form declares. When the fields change, the table is not patched but built again from the originals. Nobody has to design the perfect table in advance."
     items:
-      - { id: formology, name: Formology, url: "https://github.com/iyulab/Formology" }
-      - { id: formbase, name: Formbase, url: "https://github.com/iyulab/Formbase" }
-      - { id: morphdb, name: MorphDB, url: "https://github.com/iyulab/MorphDB" }
-  - title: "Data supports decisions"
-    text: "A table exported as one CSV file is enough for MLoop to build a predictive model. HoneAI puts models, rules, language models and people in order, records who gave each answer, and hands work over where being right has been shown."
+      - { id: formology, label: "System design that starts from the form", url: "https://github.com/iyulab/Formology" }
+      - { id: formbase, label: "An engine that turns forms into tables", url: "https://github.com/iyulab/Formbase" }
+      - { id: morphdb, label: "A store for tables that change shape", url: "https://github.com/iyulab/MorphDB" }
+  - title: "Tables become predictions"
+    text: "One table of records is enough to build a predictive model. The model does not take every answer. Models, rules, language models and people stand in order, and work is handed over where being right has been shown. Each answer keeps a note of who gave it."
     items:
-      - { id: mloop, name: MLoop, url: "https://github.com/iyulab/MLoop" }
-      - { id: honeai, name: HoneAI, url: "https://github.com/iyulab/HoneAI" }
+      - { id: mloop, label: "From one table to a predictive model", url: "https://github.com/iyulab/MLoop" }
+      - { id: honeai, label: "Predictions that say who answered", url: "https://github.com/iyulab/HoneAI" }
   - title: "Knowledge grounds the AI"
-    text: "Eyu uses a language model to find entities and relations in the records and proposes them with their grounds. On an ontology that people have reviewed, Saem gives AI agents only facts that carry their sources. Saem is an early implementation and has no published package yet."
+    text: "A language model finds what things appear in the records and how they relate, and proposes them for people to review. The resulting map of knowledge is called an ontology. An AI is handed only facts from that map that carry their sources. The part that hands over the facts is still an early implementation."
     items:
-      - { id: eyu, name: Eyu, url: "https://github.com/iyulab/Eyu" }
-      - { id: saem, name: Saem, url: "https://github.com/iyulab/saem" }
+      - { id: eyu, label: "Finding things and relations in records", url: "https://github.com/iyulab/Eyu" }
+      - { id: saem, label: "Handing over only sourced facts", url: "https://github.com/iyulab/saem" }
 ---
 
-```mermaid Figure 1. One filled form works in two directions. To the side it becomes the next form's suggestions; downward it becomes tables and knowledge. The dotted line is a step made with a CSV file, without a dedicated connector.
+```mermaid Figure 1. One filled form is used in several ways. To the side it becomes the next form's suggestions; downward it becomes tables and knowledge. The dotted line is a step made by exporting the table as a file.
 flowchart TD
-  F[Write the form as text<br/>Formdown] --> L[Fill in the form<br/>Lowline]
-  G[Suggest field values<br/>Gil] --> L
+  F[Write the form as text] --> L[Fill in the form]
+  G[Suggest values<br/>for its blanks] --> L
   L -- records people confirmed --> G
-  L --> B[Keep records, build tables<br/>Formbase, MorphDB]
-  B --> E[Propose entities and relations<br/>Eyu]
-  E -- reviewed by people --> S[Facts with their sources<br/>Saem]
-  S --> A([An AI agent's answer])
-  L -. CSV .-> M[Predictive model<br/>MLoop]
-  M --> H([Decisions that say who answered<br/>HoneAI])
+  L --> B[Keep records,<br/>build tables]
+  B --> E[Propose things<br/>and relations]
+  E -- reviewed by people --> S[Hand over facts<br/>with sources]
+  S --> A([AI answers and<br/>cites its grounds])
+  L -. table file .-> M[Build a<br/>predictive model]
+  M --> H([Who answered<br/>is on record])
 ```

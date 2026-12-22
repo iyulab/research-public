@@ -158,7 +158,7 @@ const kindLabel = (k: string) => ({
           const l = techLink(x.data.id, x.data.repos);
           return (
             <div class="card"><h4>{t.relTech}</h4>
-              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title.split(" — ")[0]}</b>{l.external && " ↗"}</a>
+              <a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}><b>{x.data[lang].title}</b>{l.external && " ↗"}</a>
               <div style="margin-top:4px">{x.data[lang].summary}</div>
             </div>
           );
