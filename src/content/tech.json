@@ -218,5 +218,22 @@
       "summary": "It keeps records just as they arrive and makes a table of them once the columns are decided. When the columns change, the table is made again from the originals, and a value it cannot read is left empty with the reason, never made up."
     },
     "approved": "2026-12-23"
+  },
+  {
+    "id": "eyu",
+    "name": "Eyu",
+    "date": "2026-12-22",
+    "area": "knowledge",
+    "repos": [
+      "https://github.com/iyulab/Eyu"
+    ],
+    "ko": {
+      "title": "기록에서 대상과 관계를 찾아, 근거와 함께 제안한다",
+      "summary": "다르게 적힌 기록에서 같은 사람과 같은 물건을 알아보고 서로의 관계를 제안합니다. 제안마다 근거가 된 기록이 붙고, 모델이 근거를 지어내면 답 전체를 돌려보냅니다."
+    },
+    "en": {
+      "title": "Finding things and relations in records, with the grounds attached",
+      "summary": "It recognizes the same person and the same thing in records written differently, and proposes how they are related. Every proposal names the records it rests on, and an answer with invented grounds is sent back whole."
+    }
   }
 ]

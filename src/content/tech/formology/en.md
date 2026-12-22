@@ -10,7 +10,7 @@ docs:
     url: "https://github.com/iyulab/Formology/blob/main/docs/specification.md"
   - label: "Workshop guide (Korean)"
     url: "https://github.com/iyulab/Formology/blob/main/docs/workshop.md"
-related_tech: [formdown]
+related_tech: [formdown, eyu]
 approved: 2026-12-18
 ---
 

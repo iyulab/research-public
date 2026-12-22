@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/MorphDB#readme"
   - label: "표 저장소 설계 철학"
     url: "https://github.com/iyulab/MorphDB/blob/main/docs/PHILOSOPHY.md"
-related_tech: [formdown, formology]
+related_tech: [formdown, eyu, formology]
 ---
 
 업무 시스템을 만들 때는 보통 표부터 그립니다. 어떤 항목이 있고, 무엇이 숫자이고, 무엇이 꼭 있어야 하는지를 정한 다음에야 첫 기록을 받습니다. 그런데 일을 시작하기 전에는 무엇을 물어야 할지 다 알지 못합니다. 몇 달 뒤 항목이 하나 늘면 표를 고치고, 그 전에 쌓인 기록은 새 모양에 맞춰 옮겨야 합니다.

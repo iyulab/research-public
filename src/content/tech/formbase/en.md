@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/MorphDB#readme"
   - label: "Table store design philosophy"
     url: "https://github.com/iyulab/MorphDB/blob/main/docs/PHILOSOPHY.md"
-related_tech: [formdown, formology]
+related_tech: [formdown, eyu, formology]
 ---
 
 Building a business system usually starts with drawing the tables. Which columns there are, which of them are numbers, which must be filled in: all of it is settled before the first record is taken. Yet before the work begins, nobody knows everything that will need asking. A few months later a column is added, the table is altered, and the records gathered until then have to be moved into the new shape.

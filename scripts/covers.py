@@ -458,6 +458,34 @@ def formbase() -> str:
     return svg("".join(out))
 
 
+def eyu() -> str:
+    """Records from three places at the left; those that are the same thing meet in one node, and each
+    relation between nodes keeps a thin line back to the record it rests on."""
+    r = random.Random(23)
+    out = []
+    nodes = [(960, 250, NAVY), (1330, 180, OCHRE), (1200, 480, NAVY), (900, 660, OCHRE), (1400, 700, NAVY)]
+    groups = [[0, 4, 8], [1], [2, 6], [3, 9], [5, 7]]
+    ys = [90 + i * 74 for i in range(10)]
+    for i, y in enumerate(ys):
+        x = 110 + (i % 3) * 34
+        g = next(k for k, m in enumerate(groups) if i in m)
+        nx, ny, col = nodes[g]
+        out.append(f'<path d="M{x + 372},{y + 23} C 660,{y + 23} 700,{ny} {nx},{ny}" fill="none" stroke="{col}" stroke-width="{4 if len(groups[g]) > 1 else 2.4}" opacity=".7"/>')
+        out.append(f'<rect x="{x}" y="{y}" width="372" height="46" fill="#f7f3ea" stroke="{INK}" stroke-width="2.6"/>')
+        out.append(f'<rect x="{x + 14}" y="{y + 14}" width="{r.choice([80, 104, 128])}" height="18" rx="9" fill="{col}"/>')
+        out.append(f'<rect x="{x + 170}" y="{y + 14}" width="{r.choice([60, 90])}" height="18" rx="9" fill="{SOFT}"/>')
+        out.append(f'<rect x="{x + 280}" y="{y + 14}" width="{r.choice([44, 70])}" height="18" rx="9" fill="{SOFT}"/>')
+    for a, b in [(0, 1), (0, 2), (1, 2), (2, 3), (2, 4)]:
+        (x1, y1, _), (x2, y2, _) = nodes[a], nodes[b]
+        out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{INK}" stroke-width="5"/>')
+        out.append(f'<circle cx="{(x1 + x2) / 2:.0f}" cy="{(y1 + y2) / 2:.0f}" r="11" fill="{BG}" stroke="{INK}" stroke-width="4"/>')
+    (x1, y1, _), (x2, y2, _) = nodes[3], nodes[4]
+    out.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{RUST}" stroke-width="5" stroke-dasharray="14 12"/>')
+    for (x, y, col), g in zip(nodes, groups):
+        out.append(f'<circle cx="{x}" cy="{y}" r="{40 + 9 * len(g)}" fill="{col}" stroke="{BG}" stroke-width="8"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -473,6 +501,7 @@ COVERS = {
     "formdown": formdown,
     "lowline": lowline,
     "formbase": formbase,
+    "eyu": eyu,
 }
 
 if __name__ == "__main__":
