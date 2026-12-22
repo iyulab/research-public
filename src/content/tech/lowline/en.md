@@ -2,6 +2,7 @@
 id: lowline
 lang: en
 dek: "Forms filled in again and again learn from the records people confirmed. Lowline suggests values for the empty fields with what they rest on, and suggests nothing until the records show it is right often enough."
+approved: 2026-12-22
 license: [MIT, AGPL-3.0-only]
 docs:
   - label: "Engine README"

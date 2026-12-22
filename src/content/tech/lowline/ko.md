@@ -2,6 +2,7 @@
 id: lowline
 lang: ko
 dek: "되풀이해 채우는 양식이 사람들이 확정한 기록에서 배웁니다. 빈칸에 넣을 값을 근거와 함께 제안하고, 충분히 맞는다는 것이 기록에서 확인되기 전에는 제안하지 않습니다."
+approved: 2026-12-22
 license: [MIT, AGPL-3.0-only]
 docs:
   - label: "엔진 README"

@@ -2,6 +2,7 @@
 id: formdown
 lang: en
 dek: "A few lines written like text become an input form as they are. An open syntax and web components that keep conditional fields, computed fields and validation inside one readable document."
+approved: 2026-12-22
 license: MIT
 docs:
   - label: README

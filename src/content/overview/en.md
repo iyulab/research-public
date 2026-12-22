@@ -2,6 +2,7 @@
 lang: en
 title: "From a single form to the grounds of an AI's answer"
 lead: "Several of the technologies on this list run in one line. People fill in forms as they always have, and those records become the grounds for the next suggestion, then tables, then knowledge of the business that lets an AI answer with its sources. Formology states the principle behind the line: people write documents, the system manages data, and AI proposes the ontology."
+approved: 2026-12-22
 stages:
   - title: "A form is written"
     text: "A form is one readable text. While it is filled in, Lowline suggests values for its empty fields, and Gil decides from the settled records how far a suggestion can be trusted. Only values a person confirmed become grounds for the next one."

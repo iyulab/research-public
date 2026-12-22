@@ -2,6 +2,7 @@
 id: formdown
 lang: ko
 dek: "글을 쓰듯 적은 몇 줄이 그대로 입력 양식이 됩니다. 조건에 따라 나타나는 칸, 스스로 계산되는 칸, 입력 검사까지 한 편의 글 안에 담는 공개 문법과 웹 컴포넌트입니다."
+approved: 2026-12-22
 license: MIT
 docs:
   - label: README

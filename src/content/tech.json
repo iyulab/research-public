@@ -146,7 +146,8 @@
     "en": {
       "title": "Formdown — write it as text, open it as a form",
       "summary": "It adds a syntax for input fields to Markdown, so one file reads as text and opens as a form. Conditional fields, computed fields and validation all live in the text."
-    }
+    },
+    "approved": "2026-12-22"
   },
   {
     "id": "lowline",
@@ -160,6 +161,7 @@
     "en": {
       "title": "Lowline — forms that learn as they are used",
       "summary": "A form engine and desktop app that suggest values for empty fields from the records people confirmed, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
-    }
+    },
+    "approved": "2026-12-22"
   }
 ]
