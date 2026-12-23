@@ -32,7 +32,7 @@ What is taken from a form is not the look of the paper but the purpose, context,
 
 ## What it does well
 
-**The business side and the developers agreed on one list in a single workshop.** In the manufacturing case published with the method, every participant agreed on the spot to the list of forms the workshop produced, and requirements gathering ended with that list. No further requirements session was held during development. Forms were added, but all of them as increments on the existing list, and no change overturned the design. This is one case, with no control group.
+**The business side and the developers agreed on one list in a single workshop.** In the manufacturing case published with the method, every participant agreed on the spot to the list of forms the workshop produced. Over four months of development that list was never overturned: forms were added, but all of them as increments on it. What lay outside the list was another matter. The workshop had missed which devices people would use and how they would enter data, and rebuilding the screens took two weeks. This is one case, with no control group.
 
 **Every result points to the form and the field it came from.** Each claim in the derived structure has to be able to point to the document and the field that produced it, and no claim is made without a source. Whether two documents refer to the same thing is answered with one of three: the same, unknown, or different. "Unknown" goes to a person.
 
