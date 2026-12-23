@@ -54,10 +54,17 @@ function mermaid(src, caption, file) {
   return figure("dg-mermaid", copies(caption || "diagram", draw("light"), draw("dark")), caption);
 }
 
-function declart(src, caption, file) {
+// Text below this size (in the drawing's own units) is too small to read at the page's text width.
+const SMALLEST = 11.5;
+
+function declart(source, caption, file) {
+  // The page's language picks the words the renderer adds itself, such as the description for screen readers.
+  const src = `lang = "${/(^|[\\/])en(\.md$|[\\/])/.test(file) ? "en" : "ko"}"\n${source}`;
   const { svg, warnings } = renderDetailed(src, "default", undefined, { transparent: true });
+  const smallest = Math.min(...[...svg.matchAll(/<text\b[^>]*font-size="([\d.]+)"/g)].map((m) => Number(m[1])));
   for (const w of warnings) {
-    if (w.code === "label_truncated") throw new Error(`declart: label cut short in ${file}: «${w.label}» — ${w.hint}`);
+    if (w.code === "label_shrunk" && smallest >= SMALLEST) continue;
+    if (/^label_(truncated|split|shrunk)$/.test(w.code)) throw new Error(`declart: ${w.code} in ${file}: «${w.label}» — ${w.hint}`);
   }
   const dark = render(src, "dark", undefined, { transparent: true });
   let alt = "";

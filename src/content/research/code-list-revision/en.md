@@ -109,18 +109,15 @@ label = "N (start afresh)"
 
 [[rows]]
 label = "Records before"
-"C (carry memory over)" = "All, codes unchanged"
-"N (start afresh)" = "None"
+cells = ["All, codes unchanged", "None"]
 
 [[rows]]
 label = "Records after"
-"C (carry memory over)" = "Same"
-"N (start afresh)" = "Same"
+cells = ["Same", "Same"]
 
 [[rows]]
 label = "Target precision"
-"C (carry memory over)" = "0.9"
-"N (start afresh)" = "0.9"
+cells = ["0.9", "0.9"]
 ```
 
 Each arm chooses at the revision, after 250, 500, 1,000, 2,000 and 4,000 records, and from then on whenever the settled records have grown by 10%. The records after the revision are split into ranges; for each range the study reports the answered count, the precision of the answers, the promise (the mean of what the answering layer promised) and the difference between promise and precision, with a Wilson 95% interval.
@@ -201,18 +198,15 @@ label = "OSHA"
 
 [[rows]]
 label = "Classifier confidence"
-"Chicago" = "Moved after the revision"
-"OSHA" = "Same as before"
+cells = ["Moved after the revision", "Same as before"]
 
 [[rows]]
 label = "Shift check"
-"Chicago" = "All 480 batches flagged"
-"OSHA" = "None flagged"
+cells = ["All 480 batches flagged", "None flagged"]
 
 [[rows]]
 label = "Frozen precision"
-"Chicago" = "0.004"
-"OSHA" = "0.064"
+cells = ["0.004", "0.064"]
 ```
 
 The shift check stopped the frozen policy where the classifier's confidence moved (Chicago) and not where it did not (OSHA). In OSHA the classifier stayed as confident as before, while the codes it pointed to had been renumbered. A change in confidence alone may not reveal such a revision.
