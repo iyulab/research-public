@@ -20,6 +20,7 @@ docs:
     url: "https://iyulab.github.io/undoc/"
   - label: "Try it in the browser: HWP documents"
     url: "https://iyulab.github.io/unhwp/"
+related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 

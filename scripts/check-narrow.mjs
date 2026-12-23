@@ -1,5 +1,6 @@
 // Open every page of a running copy of the site at a narrow width and fail when a page scrolls
-// sideways or when a registration number or a date wraps in the middle.
+// sideways or when a registration number, a date or a number in a
+// table cell wraps in the middle.
 //   node scripts/check-narrow.mjs                                 # the public site, 360px
 //   node scripts/check-narrow.mjs http://127.0.0.1:8787 320       # a local copy, 320px
 // Uses the Chrome installed on the machine (no browser download).
@@ -17,9 +18,9 @@ if (pages.length === 0) {
 }
 
 const browser = await chromium.launch({ channel: "chrome" });
-const page = await browser.newPage({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
 let failed = 0;
-for (const url of pages) {
+const queue = [...pages];
+const visit = async (page, url) => {
   await page.goto(url, { waitUntil: "networkidle" });
   const found = await page.evaluate(() => {
     const out = [];
@@ -33,9 +34,10 @@ for (const url of pages) {
     }
     // Tokens a reader copies as a whole: patent and application numbers, dates.
     const token = /\b\d{2}-\d{7}\b|\b\d{13}\b|\b\d{4}-\d{2}-\d{2}\b/g;
+    const cell = /\d[\d,.]*\d/g;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      for (const m of node.data.matchAll(token)) {
+      for (const m of [...node.data.matchAll(token), ...(node.parentElement.closest("td") ? node.data.matchAll(cell) : [])]) {
         const range = document.createRange();
         range.setStart(node, m.index);
         range.setEnd(node, m.index + m[0].length);
@@ -47,7 +49,11 @@ for (const url of pages) {
   });
   for (const f of found) console.log(`FAIL ${url} ${f}`);
   if (found.length) failed++;
-}
+};
+await Promise.all(Array.from({ length: 4 }, async () => {
+  const page = await browser.newPage({ viewport: { width, height: 800 }, deviceScaleFactor: 1 });
+  for (let url = queue.shift(); url; url = queue.shift()) await visit(page, url);
+}));
 await browser.close();
 console.log(`pages ${pages.length} · width ${width}px · failing ${failed}`);
 if (failed) process.exit(1);

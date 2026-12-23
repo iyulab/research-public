@@ -17,10 +17,11 @@ stages:
       - { id: mloop, label: "From one table to a predictive model", url: "https://github.com/iyulab/MLoop" }
       - { id: u-nesting, label: "Finding where parts and boxes go", url: "https://github.com/iyulab/u-nesting" }
   - title: "Knowledge of the work as the AI's grounds"
-    text: "What things a line of work involves, and how they relate, is set in order. A language model finds them in the records and proposes them, and people review. An AI is then handed only facts from that knowledge that carry their sources. The part that hands over the facts is still an early implementation."
+    text: "What things a line of work involves, and how they relate, is set in order. A language model finds them in the records and proposes them, and people review. Text in documents is searched by meaning and by words together. An AI is then handed only facts from that knowledge that carry their sources. The part that hands over the facts is still an early implementation."
     items:
       - { id: formology, label: "System design that keeps the context of the work", url: "https://github.com/iyulab/Formology" }
       - { id: eyu, label: "Finding things and relations in records", url: "https://github.com/iyulab/Eyu" }
+      - { id: fluxindex, label: "Finding by meaning and by words", url: "https://github.com/iyulab/FluxIndex" }
       - { id: saem, label: "Handing over only sourced facts", url: "https://github.com/iyulab/saem" }
   - title: "Only as much to AI as it has earned"
     text: "The AI settles small matters alone and asks a person about what matters. How much is handed over rests on the record of being right, not on confidence. Each answer keeps a note of who gave it and why."

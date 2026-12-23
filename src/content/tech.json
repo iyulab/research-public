@@ -236,5 +236,22 @@
       "summary": "It recognizes the same person and the same thing in records written differently, and proposes how they are related. Every proposal names the records it rests on, and an answer with invented grounds is sent back whole."
     },
     "approved": "2026-12-23"
+  },
+  {
+    "id": "fluxindex",
+    "name": "FluxIndex",
+    "date": "2026-12-22",
+    "area": "knowledge",
+    "repos": [
+      "https://github.com/iyulab/FluxIndex"
+    ],
+    "ko": {
+      "title": "뜻으로도 낱말로도 찾아, AI 가 답할 근거를 고른다",
+      "summary": "질문과 뜻이 가까운 글과 낱말이 겹치는 글을 함께 찾아 한 줄로 세웁니다. 모델이 없어도 낱말로 찾고, 한쪽이 멈추면 그 사실을 결과에 적습니다."
+    },
+    "en": {
+      "title": "Finding by meaning and by words, to choose what an AI answers from",
+      "summary": "It looks for passages close in meaning and passages that share words, and ranks them as one list. Without a model it still finds by words, and when one side stops, the result says so."
+    }
   }
 ]

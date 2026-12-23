@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/GPU_PROVIDERS.md"
   - label: "Memory requirements"
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/MEMORY_REQUIREMENTS.md"
+related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 

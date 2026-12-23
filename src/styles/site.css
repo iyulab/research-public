@@ -160,6 +160,9 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:
 .prose table{width:100%;border-collapse:collapse;margin:18px 0 26px;font-size:15px;font-variant-numeric:tabular-nums}
 .prose th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line-2);padding:8px 12px 8px 0}
 .prose td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+/* Words and numbers in a cell are never cut; a table too wide for the screen scrolls by itself. */
+.prose :is(td,th){overflow-wrap:normal}
+@media (max-width:860px){.prose table{display:block;overflow-x:auto}}
 .prose th:nth-child(n+3),.prose td:nth-child(n+3){text-align:right}
 /* a column of words, marked `:---` in the source, stays left */
 .prose :is(th,td):is([align=left],[style*="left"]){text-align:left}

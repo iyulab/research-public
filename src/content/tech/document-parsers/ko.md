@@ -20,6 +20,7 @@ docs:
     url: "https://iyulab.github.io/undoc/"
   - label: "브라우저에서 써 보기 — 한글 문서"
     url: "https://iyulab.github.io/unhwp/"
+related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 

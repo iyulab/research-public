@@ -486,6 +486,43 @@ def eyu() -> str:
     return svg("".join(out))
 
 
+def fluxindex() -> str:
+    """The same passages searched in two ways: by nearness on the left, by shared words on the right;
+    the two lists join in one ranking in the middle, and what both found stands at the top."""
+    r = random.Random(41)
+    out = []
+    qx, qy = 330, 330
+    for _ in range(150):
+        x, y = r.uniform(60, 620), r.uniform(70, 830)
+        near = math.hypot(x - qx, y - qy) < 150
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{12 if near else 8}" fill="{NAVY if near else SOFT}"/>')
+    out.append(f'<circle cx="{qx}" cy="{qy}" r="150" fill="none" stroke="{NAVY}" stroke-width="5" stroke-dasharray="16 12"/>')
+    out.append(f'<circle cx="{qx}" cy="{qy}" r="22" fill="{RUST}" stroke="{BG}" stroke-width="6"/>')
+    for i in range(13):
+        y = 76 + i * 59
+        x = 1080
+        hit = i in (2, 5, 9)
+        for j in range(5):
+            w = r.choice([48, 66, 84, 104])
+            if x + w > 1550:
+                break
+            mark = hit and j in (1, 3)
+            out.append(f'<rect x="{x}" y="{y}" width="{w}" height="26" fill="{OCHRE if mark else SOFT}"/>')
+            x += w + 14
+        if hit:
+            out.append(f'<path d="M1066,{y + 13} C 1010,{y + 13} 1010,{250 + i * 38} 962,{250 + i * 38}" fill="none" stroke="{OCHRE}" stroke-width="5"/>')
+    for k in range(3):
+        y = 250 + k * 100
+        out.append(f'<path d="M{qx + 148},{qy - 20 + k * 26} C 600,{qy - 20 + k * 26} 620,{y} 678,{y}" fill="none" stroke="{NAVY}" stroke-width="5"/>')
+    out.append(f'<rect x="664" y="150" width="312" height="600" fill="{BG}" stroke="{INK}" stroke-width="5"/>')
+    rows = [(0.96, 0.5), (0.86, 0.62), (0.72, 0.0), (0.6, 1.0), (0.5, 0.34), (0.38, 0.0), (0.26, 1.0)]
+    for i, (w, words) in enumerate(rows):
+        y, full = 186 + i * 78, 252 * w
+        out.append(f'<rect x="694" y="{y}" width="{full * (1 - words):.0f}" height="44" fill="{NAVY}"/>')
+        out.append(f'<rect x="{694 + full * (1 - words):.0f}" y="{y}" width="{full * words:.0f}" height="44" fill="{OCHRE}"/>')
+    return svg("".join(out))
+
+
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
@@ -502,6 +539,7 @@ COVERS = {
     "lowline": lowline,
     "formbase": formbase,
     "eyu": eyu,
+    "fluxindex": fluxindex,
 }
 
 if __name__ == "__main__":

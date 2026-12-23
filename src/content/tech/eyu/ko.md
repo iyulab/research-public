@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/Eyu/blob/main/docs/linkage-benchmark.md"
   - label: "설계 철학"
     url: "https://github.com/iyulab/Eyu/blob/main/docs/philosophy.md"
-related_tech: [formology, formbase, legateai]
+related_tech: [formology, formbase, fluxindex, legateai]
 ---
 
 인사 명부에는 «김민지» 가 있고, 메일 목록에는 «Minji Kim» 이 있습니다. 작업 지시서의 검토자 칸에는 «Kim Minji» 라고 적혀 있습니다. 사람은 세 기록을 보고 한 사람이라는 것을 금방 알아봅니다. 컴퓨터에게는 글자가 다른 세 줄일 뿐입니다.

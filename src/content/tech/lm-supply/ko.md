@@ -12,6 +12,7 @@ docs:
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/GPU_PROVIDERS.md"
   - label: "메모리 요건"
     url: "https://github.com/iyulab/lm-supply/blob/main/docs/MEMORY_REQUIREMENTS.md"
+related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 

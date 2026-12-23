@@ -17,10 +17,11 @@ stages:
       - { id: mloop, label: "표 한 장에서 예측 모델까지", url: "https://github.com/iyulab/MLoop" }
       - { id: u-nesting, label: "부품과 짐이 놓일 자리 찾기", url: "https://github.com/iyulab/u-nesting" }
   - title: "업무의 지식을 AI 의 근거로"
-    text: "업무에 어떤 대상이 있고 서로 어떻게 이어지는지를 정리합니다. 언어 모델이 기록에서 찾아 제안하고, 사람이 검토합니다. AI 는 이렇게 정리한 지식에서 출처가 달린 사실만 건네받아 답합니다. 사실을 건네는 부분은 아직 초기 구현입니다."
+    text: "업무에 어떤 대상이 있고 서로 어떻게 이어지는지를 정리합니다. 언어 모델이 기록에서 찾아 제안하고, 사람이 검토합니다. 문서에 적힌 글은 뜻과 낱말로 함께 찾습니다. AI 는 이렇게 정리한 지식에서 출처가 달린 사실만 건네받아 답합니다. 사실을 건네는 부분은 아직 초기 구현입니다."
     items:
       - { id: formology, label: "업무의 맥락을 잃지 않는 시스템 설계", url: "https://github.com/iyulab/Formology" }
       - { id: eyu, label: "기록에서 대상과 관계 찾기", url: "https://github.com/iyulab/Eyu" }
+      - { id: fluxindex, label: "뜻과 낱말로 함께 찾기", url: "https://github.com/iyulab/FluxIndex" }
       - { id: saem, label: "출처가 달린 사실만 건네기", url: "https://github.com/iyulab/saem" }
   - title: "맡길 수 있는 만큼만 AI 에게"
     text: "AI 가 작은 일은 혼자 정하고 중요한 일은 사람에게 묻게 합니다. 자신감이 아니라 실제로 맞혀 온 기록을 보고 맡기는 범위를 정합니다. 답마다 누가 왜 답했는지가 남습니다."

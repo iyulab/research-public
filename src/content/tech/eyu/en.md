@@ -13,7 +13,7 @@ docs:
     url: "https://github.com/iyulab/Eyu/blob/main/docs/linkage-benchmark.md"
   - label: "Design philosophy"
     url: "https://github.com/iyulab/Eyu/blob/main/docs/philosophy.md"
-related_tech: [formology, formbase, legateai]
+related_tech: [formology, formbase, fluxindex, legateai]
 ---
 
 The staff list has "Kim Minji". The mailing list has "Minji Kim". The reviewer field of a work order says "M. Kim". A person looks at the three records and soon sees one person. To a computer they are three lines of different text.
