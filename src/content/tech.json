@@ -252,6 +252,7 @@
     "en": {
       "title": "Finding by meaning and by words, to choose what an AI answers from",
       "summary": "It looks for passages close in meaning and passages that share words, and ranks them as one list. Without a model it still finds by words, and when one side stops, the result says so."
-    }
+    },
+    "approved": "2026-12-23"
   }
 ]

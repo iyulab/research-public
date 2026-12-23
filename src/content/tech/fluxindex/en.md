@@ -2,6 +2,7 @@
 id: fluxindex
 lang: en
 dek: "It looks for passages close in meaning and passages that share words, and ranks them as one list. Without a model it still finds by words, and when one of the two ways stops, it says so."
+approved: 2026-12-23
 license: MIT
 docs:
   - label: README

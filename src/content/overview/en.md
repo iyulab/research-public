@@ -2,7 +2,7 @@
 lang: en
 title: "From scattered records to decisions you can hand over"
 lead: "A company already has a great deal on record: reports left as files, values typed into screens, results kept in tables. iyulab builds technology that gathers these into data machines can use, draws predictions, plans and knowledge from it, and lets people decide how much of the answering to hand over."
-approved: 2026-12-22
+approved: 2026-12-23
 stages:
   - title: "Scattered records into data"
     text: "From PDF and office files that already exist, the content is taken out with its headings and tables intact. New records are taken in as data from the start and kept, and when the fields change, the table is built again from the originals."

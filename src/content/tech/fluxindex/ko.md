@@ -2,6 +2,7 @@
 id: fluxindex
 lang: ko
 dek: "질문과 뜻이 가까운 글과 낱말이 겹치는 글을 함께 찾아 한 줄로 세웁니다. 모델이 없어도 낱말로 찾고, 두 길 가운데 하나가 멈추면 멈췄다고 말합니다."
+approved: 2026-12-23
 license: MIT
 docs:
   - label: README
