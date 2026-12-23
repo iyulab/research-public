@@ -31,7 +31,7 @@ It takes both off the application: calling models, and coordinating agents.
 
 **It returns usage as a breakdown.** Beside the input and output totals it carries the tokens read from cache, written to cache and spent on reasoning, as far as the provider reports them. These are the parts each company prices differently, so an application can work out the cost again itself.
 
-**It fits the .NET standards.** A registered model is offered as the `IChatClient` and `IEmbeddingGenerator` of Microsoft.Extensions.AI, so it plugs into code written against those interfaces. Tracing follows the OpenTelemetry conventions for generative AI.
+**It fits the .NET standards.** A registered model is offered as the `IChatClient` and `IEmbeddingGenerator` of Microsoft.Extensions.AI, so it plugs into code written against those interfaces. Runs that combine several agents can be traced with OpenTelemetry.
 
 **The problems of local servers are solved in advance.** When `localhost` resolves to an IPv6 address first, it still connects at once to a local server that listens on IPv4 only. With a limit set on how long a response may stay silent, a slow answer after a long prompt can be told apart from a dead connection. When a model on an OpenAI-compatible server rejects the requested reasoning effort or response format, the request is adjusted and sent again, and the response carries a warning that says what was changed.
 

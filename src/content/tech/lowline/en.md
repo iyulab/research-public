@@ -38,7 +38,7 @@ Equipment and symptom are written down as seen; the owner is a judgment. Once th
 
 **It checks that it is right before it suggests.** The engine replays the confirmed records in order and picks, for each field, the threshold at which its suggestions were right at least 80% of the time. A field that has not reached it is shown nothing, with the reason, and how close it has come can be read.
 
-**Suggestions cannot praise themselves.** Count only the values people took with a suggestion in view, and suggestions always look right. So about one time in twenty the suggestion is held back and the person writes the value, so accuracy is measured on values written with nothing in view.
+**Accuracy is also measured with the suggestion hidden.** About one time in twenty the suggestion is held back and the person writes the value. Comparing what they wrote, with nothing in view, against the hidden suggestion shows how often suggestions are right.
 
 **It can suggest from the first day.** Records you already have are learned first, on one condition: only records a person actually settled. Values a program filled in by itself are not used for learning.
 

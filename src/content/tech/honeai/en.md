@@ -34,7 +34,7 @@ This technology looks at the record of being right instead of at confidence. And
 
 ## How it works
 
-What to notice in the figure below is the two reasons an answer goes up: the tier has not earned the right yet, or the answer is one that must not be missed. Those always reach the top tier.
+What to notice in the figure below is the two reasons an answer goes up: the tier has not earned the right yet, or the answer is one that must not be missed. A tier that gives such an answer never settles it, however much trust it has earned; it hands the case to the tier above.
 
 ```mermaid Figure 1. A decision starts at the cheap tier and climbs only as far as it has to. Wherever it ends, the answer carries its source.
 flowchart TD

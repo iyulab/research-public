@@ -42,7 +42,7 @@ After the at sign comes the field's name, in parentheses the words people see, a
 
 **The form's rules are written as text too.** When a field shows or hides, when it becomes required, what it is computed from, and the checks on length, range and format are all written next to the field. Nobody has to search code to learn a rule. A computed value reads only numbers, field names and arithmetic, and is never run as code.
 
-**A mistake in the text is never passed over quietly.** When a line cannot be understood, reading neither stops nor drops it without a word. It returns a list saying what is wrong, at which line and column, and the correction when it can tell what was meant: for `@due: date` it suggests `@due: [date]`. A condition that names a field the form does not have is reported as well.
+**Mistakes in the text are pointed out.** When a line cannot be understood, reading does not stop. It returns a list saying what is wrong, at which line and column, and the correction when it can tell what was meant: for `@due: date` it suggests `@due: [date]`. A condition that names a field the form does not have is reported as well.
 
 **A program can edit the form without spoiling the text.** Every field remembers where it was written in the source. One attribute of one field can change while the rest of the text stays exactly as it was. In the other direction, a list of fields held as data can be written out in the same syntax, and reading it back gives the same fields. A form made by a tool or an AI model stays a text that people can read and correct.
 
@@ -77,7 +77,7 @@ Because the form is text and its fields are data, the same file serves the next 
 
 <div class="principles">
 <div><b>The text is the original</b>A form is one readable text. The screen and the schema come from it.</div>
-<div><b>Problems are shown</b>Reading never fails, and whatever could not be read is reported. An empty list of problems is the sign of a clean form.</div>
+<div><b>Problems are shown</b>Reading never fails. A line it does not understand is listed with its place and the reason. Write one field to a line.</div>
 <div><b>Values belong to the program</b>The value of a hidden field is not erased. The program, told whether the field was visible, decides what to store.</div>
 </div>
 
