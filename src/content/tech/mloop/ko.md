@@ -11,7 +11,7 @@ docs:
     url: "https://github.com/iyulab/MLoop/blob/main/docs/CONSTITUTION.md"
   - label: "가이드"
     url: "https://github.com/iyulab/MLoop/blob/main/docs/GUIDE.md"
-related_tech: [honeai]
+related_tech: [honeai, formbase]
 ---
 
 가게 주인이 지난 몇 해의 판매 기록을 표로 갖고 있다고 해 봅시다. 다음 달에 무엇이 얼마나 팔릴지 알고 싶지만 데이터 과학자를 둘 형편은 아닙니다. 그 표를 폴더에 넣고 명령 하나를 치면, 이 도구가 여러 학습 방법을 스스로 시험해 가장 잘 맞는 예측 모델을 골라 줍니다.

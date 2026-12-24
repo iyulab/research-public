@@ -11,7 +11,7 @@ docs:
     url: "https://github.com/iyulab/MLoop/blob/main/docs/CONSTITUTION.md"
   - label: "Guide"
     url: "https://github.com/iyulab/MLoop/blob/main/docs/GUIDE.md"
-related_tech: [honeai]
+related_tech: [honeai, formbase]
 ---
 
 Picture a shop owner who keeps a few years of sales records in a spreadsheet. They want to know what will sell next month, and how much, but cannot hire a data scientist. They put the table in a folder and type one command, and this tool tries several learning methods on its own and picks the predictive model that fits best.

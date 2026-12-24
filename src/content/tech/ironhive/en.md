@@ -13,6 +13,7 @@ docs:
   - label: "Provider settings (Korean)"
     url: "https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md"
 approved: 2026-12-18
+related_tech: [legateai]
 ---
 
 Travel abroad and the wall sockets change from country to country. Nobody buys a new laptop for that. You plug in an adapter and carry on with the same one.

@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
-import { overview, repoName, research, tech, techLinks } from "../lib/data";
+import { overview, repoName, research, tech, techLinks, techPages } from "../lib/data";
 import { cover, shareImage } from "../lib/covers";
 interface Props { lang: Lang; item: CollectionEntry<"tech">; page: CollectionEntry<"techPages">; hasOther: boolean }
 const { lang, item, page, hasOther } = Astro.props;
@@ -13,11 +13,15 @@ const { Content, headings } = await render(page);
 const toc = headings.filter((h) => h.depth === 2);
 const start = toc.find((h) => h.text === t.start);
 const link = await techLinks(lang);
-const related = (await tech()).filter((x) => p.related_tech.includes(x.data.id));
+// A relation is written on one page and shown on both.
+const namedBy = (await techPages(lang)).filter((x) => x.data.related_tech.includes(d.id)).map((x) => x.data.id);
+const related = (await tech()).filter((x) => x.data.id !== d.id && (p.related_tech.includes(x.data.id) || namedBy.includes(x.data.id)));
 // Research that names this technology, so the two pages lead to each other.
 const studies = (await research(lang)).filter((x) => x.data.has_page && x.data.related_tech.includes(d.id));
 const picture = await overview(lang);
 const stage = picture?.data.stages.find((s) => s.items.some((i) => i.id === d.id));
+// The other technologies of the same stage, except those shown as related below.
+const siblings = (stage?.items ?? []).filter((i) => i.id !== d.id && !related.some((x) => x.data.id === i.id));
 const pageUrl = new URL(url(lang, `/technology/${d.id}/`), Astro.site).href;
 const share = await shareImage(d.id);
 const licenses = p.license.join(" · ");
@@ -86,6 +90,12 @@ const ld = {
           <div class="card"><h4>{t.inPicture}</h4>
             <a href={url(lang, "/technology/#picture")}><b>{stage.title}</b></a>
             <div style="margin-top:4px">{stage.text}</div>
+            {siblings.length > 0 && (
+              <ul class="outputs">{siblings.map((i) => {
+                const l = link(i.id, [i.url]);
+                return <li><a href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener" : undefined}>{i.label}{l.external && " ↗"}</a></li>;
+              })}</ul>
+            )}
           </div>
         )}
         {studies.map((x) => (

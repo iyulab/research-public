@@ -13,6 +13,7 @@ docs:
   - label: "프로바이더 설정"
     url: "https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md"
 approved: 2026-12-18
+related_tech: [legateai]
 ---
 
 해외여행을 가면 나라마다 콘센트 모양이 다릅니다. 노트북을 바꾸는 사람은 없습니다. 어댑터 하나를 끼우고 같은 노트북을 씁니다.
