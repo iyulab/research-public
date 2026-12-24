@@ -7,25 +7,25 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
 approved: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-25
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: technical-report
     title: "Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk"
-    date: 2026-12-16
-    doi: "10.5281/zenodo.25249949"
+    date: 2026-12-25
+    doi: "10.5281/zenodo.24994296"
   - kind: kit
     date: 2026-12-16
     title: "재현 키트 (Python · MIT)"
-    doi: "10.5281/zenodo.25249949"
+    doi: "10.5281/zenodo.24994296"
   - kind: preregistration
     date: 2026-12-05
     title: "사전 등록 v0.3 (2026-12-05 고정)"
-    doi: "10.5281/zenodo.25249949"
+    doi: "10.5281/zenodo.24994296"
 related_tech: [legateai]
-cite_doi: "10.5281/zenodo.25249949"
+cite_doi: "10.5281/zenodo.24994296"
 bibtex: |
   @techreport{jung2026promotion,
     title       = {Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk},
@@ -33,7 +33,7 @@ bibtex: |
     institution = {iyulab},
     year        = {2026},
     type        = {Technical report},
-    doi         = {10.5281/zenodo.25249949}
+    doi         = {10.5281/zenodo.24994296}
   }
 ---
 
@@ -175,6 +175,6 @@ xychart-beta
 
 원문에는 열 가지 규칙의 정확한 정의와 조절값, 모든 조건의 표와 그림, 사전 등록과의 대조, 그리고 이 결과가 다루는 범위가 있습니다.
 
-- 기술보고서: Jung, Kim, Lee, Yoon (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.25249949](https://doi.org/10.5281/zenodo.25249949)
+- 기술보고서: Jung, Kim, Lee, Yoon (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.24994296](https://doi.org/10.5281/zenodo.24994296)
 - 재현 키트(Python, MIT)와 사전 등록은 같은 기록에 함께 있습니다.
 - 평가 대상 명세: [`LegateAI`](https://github.com/iyulab/LegateAI) 0.1.0

@@ -79,6 +79,55 @@ def code_list_revision() -> str:
     return svg("".join(out))
 
 
+def code_list_replacement() -> str:
+    """Two sets of codes overlap: one thins out while the other fills in, and the errors sit in the new one."""
+    r = random.Random(23)
+    out = []
+    start, end = 560, 1080
+    for k in range(24):
+        y = 96 + k * 30.5
+        x = 80.0
+        while x < W - 90:
+            w = r.choice([18, 26, 34, 48, 62])
+            t = min(1.0, max(0.0, (x - start) / (end - start)))
+            new = r.random() < t
+            if new:
+                bad = r.random() < 0.75 * (1 - t) + 0.12
+                col = RUST if bad else OCHRE
+            else:
+                col = NAVY if r.random() < 0.82 else SOFT
+            out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w}" height="12" rx="6" fill="{col}"/>')
+            x += w + r.choice([8, 10, 14])
+    for v in (start, end):
+        out.append(f'<line x1="{v}" y1="52" x2="{v}" y2="{H - 52}" stroke="{INK}" stroke-width="2.5" stroke-dasharray="4 12"/>')
+    return svg("".join(out))
+
+
+def automl_search_audit() -> str:
+    """Thirty-eight attempts leave one line of work: most stop short, some wait, a few carry on."""
+    r = random.Random(38)
+    fates = ["rejected"] * 21 + ["adopted"] * 9 + ["held"] * 8
+    r.shuffle(fates)
+    out = []
+    base = 660
+    out.append(f'<line x1="80" y1="{base}" x2="{W - 80}" y2="{base}" stroke="{INK}" stroke-width="4"/>')
+    for i, fate in enumerate(fates):
+        x = 100 + i * 37.8
+        if fate == "adopted":
+            top = 120 + r.random() * 70
+            out.append(f'<line x1="{x:.1f}" y1="{base}" x2="{x:.1f}" y2="{top:.1f}" stroke="{NAVY}" stroke-width="7"/>')
+            out.append(f'<circle cx="{x:.1f}" cy="{top:.1f}" r="15" fill="{NAVY}"/>')
+        elif fate == "held":
+            top = 330 + r.random() * 90
+            out.append(f'<line x1="{x:.1f}" y1="{base}" x2="{x:.1f}" y2="{top:.1f}" stroke="{OCHRE}" stroke-width="5" stroke-dasharray="12 9"/>')
+            out.append(f'<circle cx="{x:.1f}" cy="{top:.1f}" r="12" fill="{BG}" stroke="{OCHRE}" stroke-width="5"/>')
+        else:
+            low = base + 40 + r.random() * 110
+            out.append(f'<line x1="{x:.1f}" y1="{base}" x2="{x:.1f}" y2="{low:.1f}" stroke="{SOFT}" stroke-width="6"/>')
+            out.append(f'<path d="M{x - 8:.1f},{low - 8:.1f} l16,16 m0,-16 l-16,16" stroke="{RUST}" stroke-width="4.5"/>')
+    return svg("".join(out))
+
+
 def legateai() -> str:
     """Rings of autonomy: small decisions close to the centre are taken alone;
     larger ones further out branch into options brought back to a person."""
@@ -526,6 +575,8 @@ def fluxindex() -> str:
 COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
+    "code-list-replacement": code_list_replacement,
+    "automl-search-audit": automl_search_audit,
     "legateai": legateai,
     "mloop": mloop,
     "formology": formology,
