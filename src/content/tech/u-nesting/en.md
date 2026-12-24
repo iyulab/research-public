@@ -33,7 +33,7 @@ It is a computation engine that joins the two. In the plane it places polygons, 
 
 **More time never costs you.** A search leans on randomness, so a long run can end worse than a simple method. Its search strategies for the plane do not return a layout that places fewer parts, or uses more length, than the layout filled from the bottom left on the same input. What the quick method gives is always the floor.
 
-**It checks the layouts it makes.** A checker that judges a layout against its problem ships with the engine. The measurement in the README solves the twelve ESICUP irregular strip-packing instances, a public standard set of the field, with the seven strategies, and judges every layout with this checker before measuring it. No run had a violation. The measurement is published as it is, including the gap to the best results known in the literature, and one command runs it again.
+**It checks layouts, and measures itself beside the front-runner.** A checker that judges a layout against its problem ships with the engine, and it judges a layout made elsewhere by the same rules. The README reports the twelve ESICUP irregular strip-packing instances, a public standard set of the field, solved on the same machine with the same time as [Sparrow](https://github.com/JeroenGar/sparrow), an open-source solver made for this one problem. A separate program judged every layout and found no violation. For the shortest strip Sparrow is ahead; this engine is for the cases around it, with holes, margins, several sheets and boxes in space handled by one engine.
 
 **One engine for the plane and for space.** Placing polygons with holes inside a polygonal boundary, and loading boxes under a mass limit, gravity and stability, are solved with the same settings and a result of the same shape.
 
@@ -87,7 +87,7 @@ The result holds the position and orientation of every placed piece, the number 
 
 It fits the layout computation for cutting parts from sheet material, cutting cloth or leather, and loading cargo into containers. Once a flat layout exists, an optional feature works out the order in which to cut the parts. There is also a function that checks a layout against its problem, including one built elsewhere or edited by hand, so producing a layout and confirming that it keeps the conditions can be separate steps.
 
-There are limits to know. Curves are not accepted as they are; flatten them to polylines with a tolerance before submitting. In space the shape handled is the box. Which strategy does best depends on the shapes, the quantities and the constraints, and the README advises measuring on your own data. The searches use randomness, so fix the seed to get the same result again.
+There are limits to know. Curves are not accepted as they are; flatten them to polylines with a tolerance before submitting. In space the shape handled is the box. How dense a layout comes out depends on the pieces, the sheet and the time given, so it is worth measuring on your own data. The searches use randomness, so fix the seed to get the same result again.
 
 The search frameworks and the geometry are handled separately by sibling libraries, [u-metaheur](https://github.com/iyulab/u-metaheur) and [u-geometry](https://github.com/iyulab/u-geometry).
 
