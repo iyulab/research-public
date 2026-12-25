@@ -13,39 +13,15 @@ docs:
 approved: 2026-12-18
 ---
 
-Picture a manager who leaves the office in an employee's hands while travelling. If the employee phones to ask about tidying a desk, nothing has really been handed over; if they send off a contract without a word, there is trouble. A good employee handles the small things and reports afterwards, and brings the big ones back with the options laid out.
+You give an AI agent that edits code a bug to fix. As it works, things to decide keep coming up. What to call a variable. Whether to delete a function nobody uses. Whether to move an old library to a new version. Whether to deploy the fix right away. If it asks about each one, there was little point in delegating. If it does not ask, one morning the deployment has already happened.
 
-An AI agent needs the same sense. This technology is a specification and a library that sort each decision an agent meets into one it may settle alone and one it must ask about. As the record shows the agent's judgment matching the person's, it widens what is handed over, one kind of decision at a time.
+More detailed instructions do not solve this. In any real work, decisions turn up that nobody wrote down. What is needed is a way for the agent, faced with a decision it has never seen, to tell whether it may make it.
 
-## What it solves
+[LegateAI](https://github.com/iyulab/LegateAI), which we have published, is a specification of such a way and a .NET library. For each decision it returns one of three answers: decide alone and report afterwards; go ahead with your own choice, to be checked by a person later; or set out the options, ask, and wait.
 
-Hand work to an agent and it will meet decisions nobody listed in advance. Ask about all of them and people wear out; hand over all of them and the person loses their say on what matters. This technology answers three questions the same way every time: what may be settled alone, what must be brought back, and how that line moves.
+## What it looks at before the track record
 
-## Three weights
-
-Every decision carries one of three weights.
-
-| Weight | The agent | The person |
-|---|---|:---|
-| Alone | Decides, acts and reports afterwards | Glances over it |
-| Provisional | Writes down the options and acts on its own recommendation | Confirms or corrects it later |
-| Ask | Gives grounds and trade-offs for each option and recommends one; does not act | Chooses |
-
-## What it does well
-
-**An approval is not counted as evidence of trust.** When a person approves a question, they have already seen the agent's recommendation. That is a choice, not an independent second judgment, so it is never counted as agreement. The only evidence that widens the range is a recheck made without seeing the agent's answer.
-
-**The agent cannot know what will be looked at again.** The key that draws the decisions to recheck is held by the adopter, never by the agent. The probability and the method are recorded before anyone judges, and anyone holding the key can repeat the draw.
-
-**The same records give the same judgment.** The calculation that sets the weight reads only the records and the settings. It uses no clock, no key and no hidden state, so the same inputs give the same weight and the same reasons. The result carries its reasons and the evidence it read, and a decision without its grounds cannot be written in the record format at all.
-
-**When the agent changes, trust is earned again.** What widens the range is measured agreement, not elapsed time or confidence. An agent whose model, prompt or tools have changed is a new revision, and each kind of decision starts its record of agreement anew.
-
-**No dependencies, and any language.** The reference implementation, a .NET library and the `legate` command, depends on no other package. The records an implementation must accept and the ones it must refuse are published as conformance data, so an implementation in another language can be checked against the same set.
-
-## How it works
-
-What to notice in the figure below is the order. The agent's record is looked at last.
+The judgment is made in a fixed order. First come three questions. Can a way of undoing it be named concretely? Is it within the work that was assigned? Will it stay invisible from outside? If any answer is no, the agent asks. The variable name passes all three. The deployment is visible from outside, so it is stopped, however well the agent has done until now.
 
 ```mermaid Figure 1. The order in which a decision gets its weight. Below the floor the agent asks, however good its record.
 flowchart TD
@@ -58,33 +34,37 @@ flowchart TD
   E -- not yet --> P([Provisional])
 ```
 
-A decision covered by a criterion starts out provisional. The right to settle it alone is earned by **blind re-judgment**: some of the decisions settled alone or provisionally are drawn, and a person judges them again without seeing the agent's answer. With the starting settings, a kind of decision may be settled alone once a conservative estimate of agreement over the latest 30 (the Wilson lower bound) is at least 0.85 and at least 20 have been judged since the last disagreement. One disagreement, or one correction of a decision the agent settled alone, narrows it at once and the count starts again.
+Next it checks whether there is a written criterion for this decision. If "move to new versions as they appear" collides with "leave dependencies alone this week", the agent does not choose between them. It asks. And the question is not whether to upgrade this library but which of the two comes first. An answer about this one case brings the same question back next week. An answer about the criterion settles the decisions that follow as well.
 
-These numbers are starting points, not answers, and whoever adopts them sets their own. How often rules like this let through an agent that falls short of the bar was measured in the [promotion gate study](/en/research/promotion-gate/), which compared the rule of version 0.1.0 of this library with nine others.
+The track record comes last. How often has the agent agreed with a person on decisions of this kind? With enough agreement behind it, it decides alone. If not yet, it goes ahead and a person checks later.
 
-## Three principles
+## Why approval does not count
 
-<div class="principles">
-<div><b>The floor never moves</b>A decision with no named way back, one outside the commission, or one visible outside it is always asked. Trust widens the range above the floor; it does not lower the floor.</div>
-<div><b>Ask about the criterion, not the case</b>When the agent cannot recommend, a criterion is missing or two are in conflict. So it asks "which matters more?" rather than "what should I do this time?", and one answer becomes a rule for the decisions that follow.</div>
-<div><b>Counsel, not mere obedience</b>When an instruction conflicts with the person's own criteria, the agent says so, with grounds and a recommendation. The person decides, and the agent asks whether that revises the criterion or is a one-off exception, and records the answer.</div>
-</div>
+The agent says "I will do A", and the person says "yes". Have they agreed? Count that as agreement, and trust builds up very quickly. An agent that has asked a hundred times and been approved a hundred times looks faultless.
 
-## Where to use it
+But the person answered after seeing the recommendation. Someone busy may press the button without looking closely, and a plausible recommendation makes it hard to think of anything else. Approval does not tell you what the person would have chosen alone. LegateAI does not count it. Some of the decisions already made are drawn, and a person decides them again without seeing the agent's answer. Only a match here counts as agreement.
 
-It is built into products by people who make agents that decide on their own. Its records — decisions, criteria, questions — are JSON and tied to no programming language: .NET code uses the library, and any other language gets the same judgment from the `legate` command, one line of JSON at a time.
+How they are drawn matters too. If the agent knew which decisions would be drawn, it could be careful with just those. So the key used for the draw is held by whoever deployed the agent, and not by the agent. The probability of being drawn is recorded before anyone judges, and whoever holds the key can repeat the draw later to confirm that it really came out that way.
 
-It owns only the form of the judgment. What a criterion says is up to the adopter. Collecting the re-judgments that measure agreement, and the screens that show a question, belong to the product; the library reads that record and sets the weight. It is at an early stage; the records specification is draft 0.2.
+When the model or its instructions change, it is treated as a different agent and the count starts over. What proved reliable last month was last month's model.
 
-## Getting started
+## The number 0.85
 
-In a .NET project, add the package.
+With the initial settings, an agent decides alone when a cautious estimate of its agreement over the last thirty re-judgments is at least 0.85 and at least twenty have accumulated since the last disagreement. One disagreement sends it back to the start. These numbers were chosen as a place to begin. There is no proof that they are right.
+
+So we measured how much the rule leaks. We made an imaginary agent whose true agreement was 0.80, below the bar, and had it handle 10,000 decisions. The probability that it was allowed to decide alone at least once was 0.3866. Since it steps down at the first disagreement, the decisions it made alone came to 1.25% of the total over the long run. Set against nine other rules, ours was also on the slow side in letting good agents through. The details are in [a separate study](/en/research/promotion-gate/), which used the rule of version 0.1.0.
+
+What worried us more in that study is what happens when similar decisions come in runs. If all twenty decisions in one stretch of work were right, they count as twenty pieces of evidence, but they may be the result of having understood the situation well once. How to count them is an open problem. It is also a reason for asking, before looking at the track record, whether something can be undone and whether it shows from outside. Even if the way of measuring trust is wrong, what cannot be undone still comes to a person.
+
+LegateAI's part ends with the judgment. Which criteria to have is up to the user, and the screens for re-judging and for showing questions have to be built by the product.
+
+## Trying it
 
 ```
 dotnet add package LegateAI
 ```
 
-To try the command first, clone the repository and run it (.NET 11 SDK). Ask whether a decision that is visible outside clears the floor, and the answer comes back as no, with the reason.
+The records are JSON, so other languages can get the same judgment from the `legate` command, one line in and one line out. This example asks whether a decision that is visible from outside may be made alone (.NET 11 SDK).
 
 ```
 git clone https://github.com/iyulab/LegateAI
@@ -94,4 +74,4 @@ echo '{"op":"floor","floor":{"way_back_named":true,"inside_commission":true,"vis
 {"permits_alone":false,"reasons":["visible_outside"]}
 ```
 
-The record formats and the other commands are in the repository's specification.
+The answer is that it may not, with the reason. The project is at an early stage, and the record specification is a draft, 0.2.

@@ -16,44 +16,28 @@ related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 
-The easiest way to put an AI feature into a program is to call a service outside. Then documents and conversations leave the company, a bill grows with use, and the feature stops when the connection does. Running the model on your own computer removes all three. It brings other work instead: which model to fetch, whether this machine's graphics card can run it, where to keep a file of several gigabytes.
+You want a desktop program to find documents similar to the one that is open. Call an AI service on the internet and you can have it in a day. But then the user's documents leave the machine, every use costs money, and it stops wherever there is no connection. Run the model on the user's computer and all three problems are gone.
 
-This technology is a .NET library that takes that work over. The program only says "give me an embedding model"; fetching, storing, choosing and running are the library's job.
+Then you try it, and there is a good deal to do. A model file is hundreds of megabytes if it is small and tens of gigabytes if it is large, too much for an installer. The user's computer may have a good graphics card or none. And the code that turns text into the numbers a model reads, and the numbers that come out into something usable, is different for each model.
 
-## What it solves
-
-Running a model yourself takes more preparation than inference code. A tokenizer has to be loaded, an inference session created, the input turned into numbers and the output shaped back. Before that comes distribution. Shipping a model inside the program makes the installer several gigabytes, and every user's machine is different: some have a graphics card and some do not.
-
-The library reduces that preparation to one line.
+We have built a .NET library that takes care of these preparations, published as [LMSupply](https://github.com/iyulab/lm-supply). What is left for you is two lines.
 
 ```
 await using var model = await LocalEmbedder.LoadAsync("auto");
 float[] embedding = await model.EmbedAsync("Hello, world!");
 ```
 
-More than ten kinds of task are handled in the same shape. Each has its own package, so a program takes only what it uses.
+This one is an embedding, which is what a search for similar text uses. More than ten other jobs are called in the same way, among them generating text, translation, reading text in images, detecting objects, turning speech into text and making pictures. Each has its own package, so you add only what you use.
 
-| Group | Tasks |
-|:---|:---|
-| Text | Embeddings, reranking of search results, generation and chat, translation, decisions among given choices |
-| Images | Captioning, text recognition (OCR), object detection, segmentation, image generation from text |
-| Audio | Speech to text, text to speech |
+## Fetched on first use
 
-## What it does well
+The packages contain no models. The first call downloads one and stores it, and later calls use the stored copy. The place follows the conventions of Hugging Face, the site where models are shared, so a model another program has already fetched is not fetched again.
 
-**The program ships no models.** The packages you distribute contain no model at all. Models, tokenizers and runtime components are downloaded only when first requested, kept, and reused from then on. The store is shared with other programs on the same machine, so a model is downloaded once.
+Downloading several gigabytes behind the user's back would not do, so you can ask beforehand how much it will be. The program can show the size, get the user's consent and then download. With downloading switched off, it makes no network requests at all and runs only on stored models. That is how it is used where the internet is blocked.
 
-**It picks the model that fits the machine.** Say `"auto"` and it looks at the machine's graphics memory and main memory and picks the largest model that fits. A capable machine runs a large model; a tight one runs a smaller model or a more heavily compressed file. When the graphics card cannot give a usable result, it moves to the CPU and chooses the path that works.
+## What auto does
 
-**It does not hide what is running.** The outcome of an automatic choice can be asked for: the name requested, the file actually opened, and whether a smaller file stood in, so a screen can show what runs and why. If the graphics card was pinned and cannot be used, it does not switch quietly; it fails and names the cause.
-
-**The user can be asked first.** Before a download, the program can ask how much would be fetched and what is already there, so it can show the whole size on a consent screen and download only after. With downloads switched off, only stored models are used and no network request is made at all, so it runs in an environment cut off from the internet.
-
-**It tells you each model's licence.** The built-in embedding, reranking, captioning and OCR models carry the licence of their weights on their registry entries, traced back to the original model where a converted model's own card leaves it out. Whether a model may go into a product can be checked in code.
-
-## How it works
-
-The part to look at in the figure below is the branch at "already stored?". Only the first run takes the left path; after that the stored model runs at once.
+Write `"auto"`, and it picks a model to suit the computer. It looks at how much graphics memory and main memory there is and takes the largest model that fits, since larger ones are generally better.
 
 ```mermaid Figure 1. A request for a model looks at the machine, picks a model that fits, and downloads only when the store does not have it. Where downloads are switched off, a missing model is not fetched; an error reports it.
 flowchart TD
@@ -67,33 +51,33 @@ flowchart TD
   L --> I([Inference on your own computer])
 ```
 
-A model is named in three ways. The easiest is an alias such as `"default"` or `"auto"`; the name of a model repository can be given as it is, or a path on your own disk. There are two ways of running. A model in ONNX format runs inside the program; a model in GGUF format runs through a small inference server that the library manages. For graphics acceleration it picks CUDA on NVIDIA, Metal on Apple, Vulkan on AMD and Intel, and runs on the CPU when none fits.
+The size of a model is set by how many weights it has and how many bits are used for each. A model with 7 billion weights takes 14 gigabytes at 16 bits and 3.5 at 4 bits. With fewer bits it fits smaller computers, and its answers get a little rougher. On top of that, a long conversation needs memory of its own to hold what has been said. Choose by file size alone, and there may be no room left the moment someone pastes in a long text.
 
-The store follows the Hugging Face convention as it is, so a model another tool has already fetched is not fetched again.
+When the graphics card is too small it is possible to put only part of the model on it, but the traffic between the card and main memory can make that slower than using the processor alone. If the result would not be usable, it moves to the CPU.
 
-## Three principles
+## The price of having it chosen for you
 
-<div class="principles">
-<div><b>Start small</b>The base package is small and holds no models. Add only the packages of the features you use, and a model arrives at the moment it is needed.</div>
-<div><b>Prepare when needed</b>There is no script to download ahead and no procedure for managing models. The first call downloads, and later calls use what is stored.</div>
-<div><b>No preparation code</b>The tokenizer, the inference session and the conversion of input and output belong to the library. Two lines stay in the program: load, and use.</div>
-</div>
+Automatic choice has an uncomfortable side. A large model runs on the developer's computer and a small one on the user's laptop. When the user reports strange answers, the developer cannot see the same problem. Without knowing what was running, it is hard to know where to begin.
 
-## Where it fits
+So you can ask what was chosen. It tells you the name requested, the file actually opened and whether a smaller one was substituted, and that can be shown on screen or attached to an error report. If you insisted on the graphics card and it cannot be used, it does not quietly switch to the CPU. It fails and says why. That is better than discovering later that everything is ten times slower.
 
-It fits a program whose documents and conversations cannot leave, a program that runs on a site with no internet, and a desktop program installed on the user's computer. For search, attach embeddings and reranking; for documents, text recognition and captioning; for meetings, speech to text, all in the same way. A loaded model can also be used through .NET's standard AI interfaces, so it is passed as it is to another library that takes them.
+With embeddings in particular, automatic choice can be risky. An embedding turns text into a set of numbers, and different models mean different things by those numbers. An index made on one computer can be used on another only if both use the same model. In that case, write the name of the model and not `"auto"`.
 
-There are limits to know. It needs .NET 10 or later. A large model, as for text generation, needs ample graphics memory to be useful, while a small embedding model does fine on a CPU. The decision feature is for questions that choose among options; work that needs arithmetic or several steps of reasoning belongs to generation. Most voice models carry a non-commercial licence, so check before putting one into a product.
+## Can this model go into a product?
 
-## Getting started
+What trips people up later than the technology is the licence. Not every public model may be used commercially. Besides, the file you download is often a converted or compressed version of the original, and the description by whoever converted it sometimes omits the original's licence. A condition does not disappear because nobody mentioned it.
 
-Add the package of the feature you want to the project. For embeddings:
+For the embedding, reranking, image description and text recognition models registered in LMSupply, the licence has been traced back to the original model, written down, and made readable from code. This has not been done for every category. Most voice models are for non-commercial use, so check before putting one in a product. The same goes for a model you fetch by giving its repository name directly.
+
+## Trying it
+
+On .NET 10 or later, add the package for the feature you want.
 
 ```
 dotnet add package LMSupply.Embedder
 ```
 
-This example measures how similar two texts are. The first run downloads the model; later runs start at once.
+This example measures how similar two texts are. The model is downloaded only on the first run.
 
 ```
 using LMSupply.Embedder;
@@ -109,4 +93,4 @@ float[][] embeddings = await model.EmbedAsync(new[]
 float similarity = LocalEmbedder.CosineSimilarity(embeddings[0], embeddings[1]);
 ```
 
-To know the size before downloading, ask `LocalEmbedder.GetDownloadSizeBytesAsync("default")`. Other features are used in the same shape, as `LocalGenerator`, `LocalReranker` and `LocalTranscriber`. Guides for each feature are in the repository's documentation.
+A small embedding model runs well enough on a CPU, while generating text needs plenty of graphics memory to be useful. Loaded models are also available through the standard AI interfaces of .NET and can be handed to other parts, such as [the search library](/en/technology/fluxindex/).

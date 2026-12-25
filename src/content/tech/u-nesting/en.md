@@ -17,31 +17,25 @@ docs:
 approved: 2026-12-20
 ---
 
-Anyone who has cut cookies out of rolled dough knows the problem. Press the cutter down anywhere and half the dough is left over; turn it and pack the cuts tightly and the same dough gives a few more. With one shape the knack comes quickly. With nine shapes and fifty pieces to cut, it does not.
+Fifty parts of different shapes have to be cut from steel sheets 3 metres by 1.5. Laid out as they come, they take two sheets. Turn some of them, tuck small ones into the hollows of large ones, and they may fit on one and a half. Someone with long experience finds the places by eye. Even then, nobody can say whether it is the best layout there is.
 
-This technology does the job by computation. In the plane it places polygon parts on a sheet; in space it stacks boxes in a container. It returns where each piece goes and which way it faces.
+Cutting patterns from cloth and stacking boxes in a container are the same problem: place many shapes in a given space without overlap, using as little of it as possible. We have built a library that finds the places by calculation and published it as [U-Nesting](https://github.com/iyulab/u-nesting). On a flat surface it handles polygons with holes, and in three dimensions, boxes. Whether it is steel or cloth, it does not ask.
 
-## What it solves
+## First, knowing whether two parts overlap
 
-A plant cutting parts out of sheet metal, a plant cutting patterns out of cloth and a warehouse loading a container are solving the same question: how to place the given shapes in a fixed space, without overlap, using as little of the space as possible. In the plane the task is called nesting; in space it is called bin packing.
+A person sees at once whether two parts overlap. A computer has to compare every edge with every other, and does so countless times while looking for a layout.
 
-The difficulty is the number of cases. As parts are added, the combinations of order and orientation grow too fast to try one by one. So two things are needed: geometry that decides exactly whether two shapes overlap, and a search that moves toward a better layout within the time allowed.
+An old trick cuts this down. Hold one part still, press the other against it and slide it all the way round. Trace where one point of the moving part goes, and you get a shape. From now on, if that point is inside the shape the parts overlap, if it is outside they do not, and if it is on the line they are just touching. A complicated comparison of two polygons has become a question about the position of one point. The shape is called the no-fit polygon.
 
-It is a computation engine that joins the two. In the plane it places polygons, with holes, inside a rectangular or polygonal boundary. In space it places boxes in a container under a mass limit, gravity and stability.
+Work it out beforehand, and the places where parts touch without overlapping can be read off directly. In a good layout the parts are up against each other, so it is enough to look for places along that line.
 
-## What it does well
+## The order decides the layout
 
-**More time never costs you.** A search leans on randomness, so a long run can end worse than a simple method. Its search strategies for the plane do not return a layout that places fewer parts, or uses more length, than the layout filled from the bottom left on the same input. What the quick method gives is always the floor.
+Say you place the parts one at a time, each in the lowest place furthest to the left where it fits. With the rule fixed, the layout depends on the order and the direction in which they are placed. The trouble is the number of orders. Ten different parts can be placed in more than 3.6 million orders. For twenty, checking a billion a second would take 77 years.
 
-**It checks layouts, and measures itself beside the front-runner.** A checker that judges a layout against its problem ships with the engine, and it judges a layout made elsewhere by the same rules. The README reports the twelve ESICUP irregular strip-packing instances, a public standard set of the field, solved on the same machine with the same time as [Sparrow](https://github.com/JeroenGar/sparrow), an open-source solver made for this one problem. A separate program judged every layout and found no violation. For the shortest strip Sparrow is ahead; this engine is for the cases around it, with holes, margins, several sheets and boxes in space handled by one engine.
+So the program does not look at all of them but works its way towards good ones. It may combine two good orders into a new one, or take part of a layout out and place it again. U-Nesting has five methods of this kind, and two quick ones that place everything once and stop. Which method suits which shapes is hard to know in advance, so you can choose.
 
-**One engine for the plane and for space.** Placing polygons with holes inside a polygonal boundary, and loading boxes under a mass limit, gravity and stability, are solved with the same settings and a result of the same shape.
-
-**The same engine from the browser to the server.** It is used from Rust, C, .NET, Python and JavaScript, and the demo page solves in the browser itself through WebAssembly.
-
-## How it works
-
-The figure below shows the flow when a search strategy is chosen. The part to look at is the "baseline layout" in the middle. What a search finds is compared with a quickly built layout, and a layout worse than that one is not returned.
+A search like this rolls dice, and with bad luck it can run for a long time and end up worse than the quick method. That is hard to accept for someone who has waited ten minutes. On flat surfaces, therefore, the quick result is worked out first, and if the search places fewer parts or uses more length than that, its result is not returned.
 
 ```mermaid Figure 1. A request is checked first. A search strategy changes the order and orientation of the parts to find layouts and returns the best one found within the time limit. That layout is no worse than the baseline filled from the bottom left.
 flowchart TD
@@ -55,54 +49,28 @@ flowchart TD
   C --> R([Layout result])
 ```
 
-A request carries three things: the shapes to place (a polygon, a quantity and the rotation angles allowed), the boundary that holds them, and the settings. Two distances are at the centre of the settings. Spacing is the minimum distance between any two placed parts; margin is the minimum distance from a part to the edges of the boundary.
+## Who knows whether it is the best?
 
-Overlap is decided with the no-fit polygon. It is the outline traced by a reference point of one part as that part slides once around another while touching it. When the reference point is outside that outline, the two parts do not overlap. With it, a position that touches without overlapping can be computed directly.
+How good is the layout that comes back? This is hard to answer, because nobody knows what the best one is. What can be done is to compare it with the results of other methods on the same problem.
 
-There are seven heuristic and search strategies for the plane (strategies that solve exactly are a separate, optional feature). The first two place in one pass; the other five are searches that improve a layout by repetition.
+Researchers in this field share a set of standard problems. In those collected by ESICUP, irregular shapes are placed on a long strip of fixed width, and the shortest strip wins. We solved twelve of them on the same computer and in the same time as [Sparrow](https://github.com/JeroenGar/sparrow), a public program made for this one problem. At using the shortest strip, Sparrow is ahead. The [results](https://github.com/iyulab/u-nesting#readme) are public, problem by problem. If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
 
-| Strategy | What it does |
-|:---|:---|
-| BLF | Fills positions in turn, starting from the bottom left |
-| NFP | Finds positions free of overlap with the no-fit polygon |
-| GA | Changes the placing order by crossover and mutation |
-| BRKGA | Writes the order as random keys and passes on the keys of good solutions |
-| SA | Looks at neighbouring layouts while lowering a temperature |
-| GDRR | Removes part of the layout and places it again |
-| ALNS | Chooses, among several ways to remove and repair, the ones that work |
+In a comparison you also have to check separately that the layouts obey the rules. A layout in which two parts overlap by a hundredth of a millimetre looks shorter and cannot be cut. That the program which made it says it is fine proves nothing, since it may repeat the same rounding error. We judged the layouts with a program written separately, and there were no violations. The library also includes a function that checks a layout against its problem, so layouts changed by hand or made by other programs can be held to the same standard.
 
-In space, one method follows the corner points where a box can go and another builds up layers, each in one pass; GA, BRKGA and SA search over order and orientation. Gravity and stability are switched on as properties of the container, and an orientation constraint, such as cargo that must stay upright, is set on each box.
+On the shop floor the shortest layout is not always the good one, either. It may save sheet but add to the length of the cut, leave scraps in shapes that are hard to use again, or concentrate heat so that the metal warps. The order of cutting can be calculated as an option, but how to weigh all of this at once differs from factory to factory. The engine finds the places. What makes a layout good is decided by the program that uses it.
 
-The result holds the position and orientation of every placed piece, the number of boundaries used, and the names of the shapes that could not be placed.
+## Trying it
 
-## Three principles
+On the [demo page](https://iyulab.github.io/u-nesting/) you can change parts and methods without installing anything. The calculation runs in your browser.
 
-<div class="principles">
-<div><b>It does not ask which industry</b>The engine holds geometry and optimization only. Whether the job is sheet metal, textile or logistics is decided by the application that uses it, so the same engine serves different shop floors unchanged.</div>
-<div><b>What it keeps is written down</b>For the seven strategies of the plane, what distance spacing and margin are, that no part is placed over a hole of the boundary, that the time limit covers the whole solve: these are stated as guarantees in the documentation. A search strategy does not return a layout that places fewer parts, or uses more length, than bottom-left fill on the same input.</div>
-<div><b>An unknown request is not let through</b>Rust, C, .NET, Python and WebAssembly use the same engine, and outside Rust a request carries the same content in each. A key the engine does not read is not ignored; the request is refused, with a reason code that stays stable.</div>
-</div>
-
-## Where it fits
-
-It fits the layout computation for cutting parts from sheet material, cutting cloth or leather, and loading cargo into containers. Once a flat layout exists, an optional feature works out the order in which to cut the parts. There is also a function that checks a layout against its problem, including one built elsewhere or edited by hand, so producing a layout and confirming that it keeps the conditions can be separate steps.
-
-There are limits to know. Curves are not accepted as they are; flatten them to polylines with a tolerance before submitting. In space the shape handled is the box. How dense a layout comes out depends on the pieces, the sheet and the time given, so it is worth measuring on your own data. The searches use randomness, so fix the seed to get the same result again.
-
-The search frameworks and the geometry are handled separately by sibling libraries, [u-metaheur](https://github.com/iyulab/u-metaheur) and [u-geometry](https://github.com/iyulab/u-geometry).
-
-## Getting started
-
-To try it without installing anything, open "Try it in the browser" in the documentation links. Pick a set of sample parts and switch strategies to see the layouts.
-
-In a Rust project, add one line to `Cargo.toml`.
+In Rust, add one line.
 
 ```
 [dependencies]
 u-nesting = "0.30"
 ```
 
-This example places five rectangles, 100 wide and 50 high, on a 1000 × 500 sheet, with a spacing of 3, a margin of 10 and rotation in steps of 90 degrees.
+This example places five 100×50 rectangles on a 1000×500 sheet, 3 apart and 10 from the edge.
 
 ```
 use u_nesting::d2::{Boundary2D, Geometry2D, Nester2D};
@@ -126,6 +94,4 @@ let result = Nester2D::new(config).solve(&geometries, &boundary).unwrap();
 assert_eq!(result.placements.len(), 5);
 ```
 
-`result.placements` holds the position and orientation of each piece, and a shape that could not be placed is named in `result.unplaced`. Change the value given to `with_strategy` to switch strategies, and set the time a search may take with `with_time_limit`.
-
-From other languages, use the `u-nesting` package for Python, `UNesting` for .NET and `@iyulab/u-nesting` for JavaScript. All three take a request with the same content (shapes, boundary, settings), and every key a request takes is listed in the repository's JSON schemas.
+The package is `u-nesting` in Python, `UNesting` in .NET and `@iyulab/u-nesting` in JavaScript. Curves are not accepted and have to be turned into short straight lines first. To get the same result again, set the random seed. It has not reached 1.0.

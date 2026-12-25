@@ -1,8 +1,8 @@
 ---
 slug: promotion-gate
 lang: en
-title: "When may an AI agent decide alone? Comparing promotion gates driven by blind human re-judgment"
-summary: "We compared ten rules that let an AI agent decide without asking once a person's blind re-judgment of a random sample agrees often enough, on synthetic data and at matched risk. An agent below the bar could still be promoted, and when similar decisions travel together the risk of a wrong promotion rose more than tenfold."
+title: "When can an AI agent be left to decide on its own?"
+summary: "One way to decide is to have a person judge a sample of the agent's decisions again without seeing its answers, and to hand over the work once they agree often enough. We compared ten such rules at the same level of risk. Agents below the bar often got through, and the risk jumped when similar decisions came in runs."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09
@@ -37,144 +37,58 @@ bibtex: |
   }
 ---
 
-No company hands a new employee every sign-off on day one. At first they check everything with a manager, and once they have proven themselves they start handling small things alone. But when, and on what evidence, do we decide someone has proven themselves?
+Suppose an AI agent reads customer messages and decides whether to give a refund. At first it only makes suggestions and a person checks each one. A few weeks later, when the suggestions seem mostly right, someone asks whether it could handle these by itself now.
 
-The same question comes up when work is handed to an AI agent. The method examined here works like this: pick a few of the agent's decisions at random and have a person decide them again without seeing the agent's answer — much like a second teacher re-marking an exam without seeing the first mark. If the two agree often enough, the agent is left to work alone; if they disagree, it goes back to asking.
+One way to settle that "now" is to draw some of the agent's decisions at random and have a person judge them again. The person does not see the agent's answer, because it is easy to go along with an answer one has already seen. If the two agree often enough, the agent is left to make that kind of decision alone. The sampling goes on afterwards, and when a disagreement turns up, the agent goes back to asking.
 
-The hard part is "often enough". Too lenient, and an agent that is not yet good enough works unsupervised; too strict, and people end up checking forever. This study put ten rules for drawing that line side by side under the same conditions.
+[LegateAI](https://github.com/iyulab/LegateAI), a specification we have published, contains a rule of this sort. Statistics and quality control have several others that do a similar job. To find out which is better, we put ten of them, ours included, under the same conditions.
 
-## In one sentence
+## Imaginary agents whose accuracy we know
 
-We put ten rules for deciding when an AI agent may stop asking a person **on the same footing of risk** and compared them head to head. Three conclusions stand out: an agent below the bar can still be promoted; which rule needs the least checking depends on how you measure it; and when similar decisions travel together, the risk of a wrong promotion jumps more than tenfold, and in places more than a hundredfold.
+This is hard to test on real agents. Nobody knows how often a real agent is truly right, so nobody can tell whether a rule stopped the right ones. We made imaginary agents whose accuracy we set ourselves and ran each condition 20,000 times. The questions, the way of comparing and the criteria were written down and fixed before the runs.
 
-## What a promotion gate is
+The bar was an agreement rate of 0.85: an agent that reaches the same judgment as a person at least eighty-five times in a hundred is good enough. The agent to watch is the one at 0.80. It is a little below the bar, and a rule ought to stop it.
 
-The report calls such a rule a **promotion gate**. A random sample of the agent's decisions is re-judged by a person who does **not see the agent's answer** (blind re-judgment). Once agreement has built up enough, the agent settles that kind of decision alone; after a disagreement, it goes back to asking.
+## Agents below the bar get through
 
-<figure class="concept">
-<picture><source media="(max-width: 640px)" srcset="/figures/promotion-gate/concept-tall-en.svg"><img src="/figures/promotion-gate/concept-en.svg" alt="Figure 1. A promotion gate. A random share of the agent's decisions is re-judged by a person who does not see the agent's answer; once agreement builds up the agent decides alone, and after a disagreement it goes back to asking." width="640" height="300"></picture>
-<figcaption>Figure 1. A promotion gate. A random share of the agent's decisions is re-judged by a person who does not see the agent's answer; once agreement builds up the agent decides alone, and after a disagreement it goes back to asking.</figcaption>
-</figure>
+Version 0.1.0 of our rule opens the gate when a cautious estimate of the agreement rate is above 0.85 and there have been at least twenty re-judgments since the last disagreement. That sounds strict. Yet over 10,000 decisions, an agent at 0.80 got through at least once with a probability of 0.3866. If 20% of decisions are re-judged at a constant rate instead, that rises to 0.8247. Every re-judgment is one more chance to pass.
 
-Promotion is not a status granted once and for all. An agent that settles decisions alone goes back to asking after a single disagreement on a re-judgment, or when a person corrects one of its decisions.
-
-```declart Figure 2. The two states a promotion gate moves between. Promotion can be withdrawn.
-kind = "state"
-
-[[states]]
-id = "ask"
-label = "Ask a person"
-role = "initial"
-
-[[states]]
-id = "alone"
-label = "Decide alone"
-
-[[transitions]]
-from = "ask"
-to = "alone"
-trigger = "agreement clears the bar"
-
-[[transitions]]
-from = "alone"
-to = "ask"
-trigger = "disagreement or correction"
-type = "exception"
-```
-
-## The rules on trial
-
-**B0 — the rule of iyulab's public specification `LegateAI` 0.1.0.** A kind of decision is settled alone once at least 20 judged re-judgments have been counted since the latest *narrowing* (a disagreement, or a person's correction of a decision settled alone) and the Wilson lower bound of agreement over the latest 30 is at least 0.85. The rule also decides which decisions go to re-judgment: the probability starts at 0.2, falls as agreements run on (floor 0.02) and rises again when the latest five judged re-judgments contain a disagreement (ceiling 1).
-
-**Nine rules to compare it with.** B1–B8 come from statistics and quality control; B9 is a correction-rate rule taken from a recent study.
-
-| Rule | Method |
-|---|---|
-| B1 | Single exact test after 100 judged re-judgments |
-| B2 | Wilson bound checked repeatedly, without reset |
-| B3 | Wald's sequential probability ratio test (SPRT) |
-| B4 | Betting e-process (the primary alternative) |
-| B5 | Mixture likelihood-ratio e-value |
-| B6 | Group-sequential design |
-| B7 | Continuous sampling plan CSP-1 — checks every decision until promotion |
-| B8 | Closed windows of 100 with repeated-test spending |
-| B9 | Another study's correction-rate rule — 20% of decisions reviewed, not blind |
-
-## How they were compared
-
-**Three questions.** Q1: how often is an agent below the bar (agreement 0.85) promoted within a horizon, and how much does it then settle alone? Q2: at matched risk, how many re-judgments does each rule need? Q3: do conditions specific to this setting — an unsteady reviewer, sparse decision kinds, agent revisions, dependence between decisions — change those answers?
-
-**Matching the risk.** Each rule has different defaults, so a raw comparison would not be fair. Each rule's tuning parameter was set so that an agent just at the bar (agreement 0.85) is placed alone within 1,000 re-judgments with probability at most 0.05, and the re-judgment burden was compared at that point. The matched values serve the comparison; they are not settings to use.
-
-**A world where every condition can be turned.** A synthetic world in which the agent's accuracy, the reviewer's errors and the dependence between decisions can be set at will; 20,000 simulated runs per condition. Where a rule allows an exact computation (Markov chains, recursion), the simulations were checked against it.
-
-**Decided first, run second.** The questions, the comparison and the pass lines were fixed in a pre-registration **before** any simulation ran (2026-12-05), and analyses added after seeing results are marked as such. The reproduction kit rebuilds every table and figure in the report.
-
-## Result 1 — an agent below the bar can still end up deciding alone
-
-B0 at its defaults: the probability of being placed alone at least once, by agreement, and the long-run share of decisions settled alone. The two constant re-judgment probabilities (0.2 and 0.02) are over 10,000 decisions.
-
-| True agreement | Within 1,000 re-judgments | Re-judgment prob. 0.2 | Re-judgment prob. 0.02 | Long-run share settled alone |
-|---|---|---|---|---|
-| 0.70 | 0.0369 | 0.0726 | 0.0072 | 0.06% |
-| **0.80** | **0.5813** | **0.8247** | 0.1507 | **1.25%** |
-| 0.85 | 0.9660 | 0.9988 | 0.4666 | 4.66% |
-| 0.90 | 1.0000 | 1.0000 | 0.8843 | 15.17% |
-
-An agreement of 0.80 is below the bar of 0.85. Even so, with re-judgments drawn by the specification's rule, this agent is placed alone at least once within 10,000 decisions with probability 0.3866 (computed exactly), and with a constant re-judgment probability of 0.2 the figure is 0.8247. Because promotion is withdrawn, the long-run share it settles alone is only 1.25% — 24.97 wrong decisions settled alone per 10,000, in alone spells of 250 decisions on average.
+Getting through once does not mean staying through. At the first disagreement the agent goes back to asking. Over the long run it handles 1.25% of its decisions alone, and about 25 in every 10,000 decisions are wrong ones made that way. The gate leaks, but it closes again soon. Whether that is acceptable depends on the work being handed over.
 
 <figure>
-<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0." width="830" height="716" loading="lazy">
-<figcaption>Figure 3. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.</figcaption>
+<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 1. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0." width="830" height="716" loading="lazy">
+<figcaption>Figure 1. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.</figcaption>
 </figure>
 
-## Result 2 — "the most efficient rule" depends on how you measure
+## Two answers to which rule is fastest
 
-Judged re-judgments to first promotion at matched risk: median, the share that never promotes within 1,000, and the mean cut off at 1,000.
+Each rule comes with its own defaults, and compared as they are, the lenient ones look fast. So we first adjusted all of them so that an agent exactly at the bar would get through within 1,000 re-judgments with a probability of at most 0.05. Then we counted how many re-judgments each needed to let through a good agent, one at 0.95. Four of them are shown here.
 
-| Rule | Agreement 0.90: median / not promoted / mean | Agreement 0.95: median / not promoted / mean |
-|---|---|---|
-| B0 | beyond horizon / 0.573 / 776.7 | 170 / 0.006 / 227.5 |
-| B1 | beyond horizon / 0.673 / 706.0 | 100 / 0.064 / 157.8 |
-| B2 | 249 / 0.005 / 291.5 | 71 / 0.000 / 78.9 |
-| B3 | beyond horizon / 0.682 / 701.3 | **48** / 0.136 / 177.5 |
-| B4 | 249 / 0.069 / 348.9 | 52 / 0.000 / **65.2** |
-| B5 | 255 / 0.019 / 312.9 | 54 / 0.000 / 66.7 |
-| B6 | 200 / 0.261 / 393.0 | 100 / 0.000 / 112.4 |
-| B7 | beyond horizon / 0.573 / 776.7 | 170 / 0.006 / 227.5 |
-| B8 | 400 / 0.400 / 545.3 | 100 / 0.000 / 108.5 |
+| Rule | Median | Mean | Not through within 1,000 |
+|---|---|---|---|
+| Sequential probability ratio test | 48 | 177.5 | 0.136 |
+| Betting | 52 | 65.2 | 0.000 |
+| Group sequential design, 100 at a time | 100 | 112.4 | 0.000 |
+| Our rule, adjusted | 170 | 227.5 | 0.006 |
 
-```mermaid Figure 4. Median re-judgments to promotion for an agent at agreement 0.95. Lower bars promote with fewer checks.
-xychart-beta
-  x-axis [B0, B1, B2, B3, B4, B5, B6, B7, B8]
-  y-axis "Re-judgments (median)" 0 --> 180
-  bar [170, 100, 71, 48, 52, 54, 100, 170, 100]
-```
+Going by the median, the sequential probability ratio test is fastest. It is the classic of the field, devised in the 1940s for inspecting war supplies. But about one time in seven it had reached no conclusion after 1,000 re-judgments. Once those cases are counted in the mean, the betting method needs far fewer. It keeps placing small bets that the agent is above the bar, and opens the gate when the stake has grown too large to be luck. Our own rule, adjusted to the same risk, was on the slow side by either measure.
 
-By median the sequential probability ratio test (B3) is the cheapest at 48. But B3 fails to promote within 1,000 in 13.6% of runs, so its mean, 177.5, is higher than the betting e-process's (B4) 65.2. At agreement 0.90 the group-sequential design (B6) likewise has a lower median than B4 (200 against 249) and a higher mean (393.0 against 348.9). **An order by median is not an order by mean.**
+## Where the unanswered cases go
 
-At its matched value B0's minimum count becomes 49, and counted in re-judgments B0 is then the same rule as B7, so their rows are equal. The correction-rate rule (B9) could not be matched at all — even at its strictest setting its risk is 0.2052 — and is left out of this comparison.
+We put the person into the test as well. People make mistakes, and when they are busy they skip cases. Skipping does little harm if it happens evenly. But awkward cases are the ones that tend to be put off, and they are also the ones an agent tends to get wrong.
 
-## Result 3 — the reviewer and the mix of decisions are part of the gate
+We set up a situation where answers went missing three times as often on decisions the agent had got wrong. An agent at 0.80 then looked like 0.889. Even the betting method, adjusted for a risk of 0.05, let it through with a probability of 0.6953. Without that pattern the figure was 0.0014. However carefully the statistical rule is chosen, it is no use if nobody keeps track of the cases left unanswered.
 
-**An unsteady reviewer moves the agreement the gate sees.** Reviewer inconsistency, inattention and non-response all shift the agreement a gate reads, and the shift can be large. When wrong decisions went unanswered three times as often as right ones (0.6 against 0.2), an agent with true agreement 0.80 looked like 0.889 to the gate, and its chance of promotion within 1,000 re-judgments jumped to 0.9998 for B0 and 0.6953 for B4 (against 0.5813 and 0.0014 without such non-response). An agent that always says "yes" was promoted by B0 with probability 0.5856 when the base rate was 0.80.
+## When twenty right answers are really one
 
-**Sparse kinds and agent revisions.** With 20 decision kinds, only the most frequent below the bar (0.80), the chance that at least one unqualified kind is settled alone within 10,000 decisions was 0.1033 for B0. With a new agent revision every 5,000 decisions and agreement falling from 0.95 to 0.80 at the first one, the chance of being placed alone was 0.9971 in the first revision and 0.1987 in the last. The experiment let the re-judgment record carry over between revisions, as `LegateAI` 0.1.0 does; its maintainers said this was not intended, and release 0.2.0 changed the draw rule.
+All of this assumes that each decision is right or wrong independently of the others. Real agents are not like that. If an agent misreads the situation in a conversation with one customer, its decisions in that conversation go wrong one after another, and if it reads it well, they all go right. Twenty agreements in a row, all from one conversation, are closer to a single agreement.
 
-**Decisions that resemble each other inflate the risk sharply.** When decisions in the same work session tend to be right or wrong together (sessions of mean length 50, within-session correlation 0.2, re-judgment probability fixed at 0.2), the false-promotion risk of an agent at 0.80 rose sharply for every risk-matched rule. For the eight rules that re-judge a fixed 20% of decisions (B0–B6 and B8) it went from at most 0.0060 to between 0.0657 (B1) and 0.5381 (B0). For B7, which re-judges every decision until promotion, it went from 0.0037 to 0.8450.
+We made decisions within a stretch of work, 50 on average, resemble each other weakly, with a correlation of 0.2. For the eight risk-adjusted rules that re-judge 20% of decisions, an agent at 0.80 had been getting through with a probability of no more than 0.006. With the resemblance added, it was between 0.0657 and 0.5381. The method that re-judges every decision until the gate opens did worse still: 0.0037 became 0.8450. Looking at more decisions seems safer, but looking at them one after another means seeing many similar ones from the same stretch.
 
-Under the specification's draws the risk stayed at or below 0.0184, but not for free. Those draws pick more decisions when disagreements appear, so the gate reads a lower agreement than the agent really has (0.645 on average for an agent at 0.80). Most of the matched rules then also promoted an agent at 0.90, which clears the bar, less often.
+With the sampling our specification uses, the risk of the adjusted rules stayed at or below 0.0184. It samples more often after a disagreement and less often while agreements continue. It would be wrong to call this a solution, though. Sampling heavily after disagreements fills the sample with wrong decisions, and an agent whose real rate is 0.80 looks like 0.645 on average. Part of why the gate leaks less is that it takes the agent to be worse than it is. Under most of the rules, agents at 0.90, which deserved to pass, passed less often too.
 
-## What it means
+A sample that leans one way can be corrected if the probability of each draw is recorded. Decisions that resemble each other can be handled by, for instance, counting a stretch of work as one. Which rule does both without asking too much of the people involved is not something this comparison covers. And because the agents were imaginary, how alike decisions are in real work has yet to be measured.
 
-- **Don't pick a promotion rule by its median alone.** A rule that usually finishes quickly can occasionally drag on for a very long time. Look at the median, the mean and the share that never promotes together.
-- **Dependence between decisions needs its own treatment.** Treating decisions from one session as independent badly understates the risk of a wrong promotion. How re-judgments are drawn also changes the agreement a gate reads, so look at the risk of a wrong promotion together with how often agents that clear the bar are promoted.
-- **The reviewer is part of the gate.** A gate's verdict is only as accurate as the reviewer's answers, down to which answers go missing.
+---
 
-## Going deeper
-
-The report gives the exact definitions and tuning of all ten rules, the tables and figures for every condition, the comparison with the pre-registration, and what these results do and do not cover.
-
-- Technical report: Jung, Kim, Lee, Yoon (2026). *Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk.* Technical report, iyulab. DOI [10.5281/zenodo.24994296](https://doi.org/10.5281/zenodo.24994296)
-- The reproduction kit (Python, MIT) and the pre-registration are in the same record.
-- Specification under test: [`LegateAI`](https://github.com/iyulab/LegateAI) 0.1.0
+The original is the technical report [*Promotion gates driven by blind human re-judgment: a synthetic comparison at matched risk*](https://doi.org/10.5281/zenodo.24994296) (Jung, Kim, Lee, Yoon, 2026). The definitions of the ten rules, the tables for every condition, the preregistration and the Python code that rebuilds the tables and figures are in the same record. The rule we tested is that of LegateAI 0.1.0; its sampling was partly revised in 0.2.0. One of the criteria fixed beforehand, on how closely the simulations had to match computed values, was not met as registered in the runs with changed conditions; the report explains what happened.

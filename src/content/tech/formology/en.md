@@ -14,90 +14,62 @@ related_tech: [formdown, eyu]
 approved: 2026-12-18
 ---
 
-Before computers, a health club kept a membership card for each person. A name and phone number, a start date and a length, a tick beside "premium", the name of the trainer in charge: it all fits on one card. Anyone who reads it can tell how this person stands with the club.
+Before computers, a gym kept a registration card for each member. On it were the name and telephone number, the starting date and the term, a mark for premium members, and the name of the trainer in charge. Anyone who saw the card knew how this person stood with the club.
 
-Move that work into a system and the first screen is often "User registration". It asks for an ID and a password, the member becomes a user, and the trainer disappears. This method reverses the order. It puts the card on the table first and carries what is already written there into the structure of the system.
+When this work is moved into a system, the first screen is often "User registration". It asks for an ID and a password. The member has become a user, and the trainer is nowhere to be found. That something is missing comes out only when somebody calls to ask who this member's trainer was.
 
-## What it solves
+It does not happen because developers are lazy. Someone listens to a description of the work and translates it into their own language, and the people who know the work cannot read the translation. Few employees could look at a diagram of a data structure and say that the trainer is missing. Show them the card they use every day, and they see at once what is not there.
 
-When a system is designed, a developer usually listens to the work and translates it into a developer's language. Lately there is a further demand, made on behalf of AI: design the ontology first. An ontology writes down the concepts in a line of work and how they relate, in a form machines can handle. Either way, the people who do the work find the result hard to read, and mistranslations surface only once the screens exist.
+[Formology](https://github.com/iyulab/Formology) is a design method that relies on this. It starts from the forms people already use, and not from a newly drawn diagram. It is not a program but a public document that sets out the rules so that anyone can follow them.
 
-A form is different. The people who do the work made it and use it every day. What gets written, who fills it in and what gets attached are already settled. This method takes forms as the input to design, so the design begins where those people can check it in their own words.
+## What a form already says
 
-### Isn't getting rid of documents the point of going digital?
+Put a form on the table, and a good deal of the system's shape is already visible.
 
-Copy paper work onto a screen as it is, and slow work only becomes slow on a computer. This method sets out to do the opposite. It does not collect forms; it questions them. Who reads this? What happens if nobody fills it in? A form that has no answer does not enter the system. If "we have always done it" is the only reason, the form is marked as a candidate for removal.
-
-What is taken from a form is not the look of the paper but the purpose, context, relationships and flow of the work held in it. The paper can go, but these have to remain in the system.
-
-## What it does well
-
-**The business side and the developers agreed on one list in a single workshop.** In the manufacturing case published with the method, every participant agreed on the spot to the list of forms the workshop produced. Over four months of development that list was never overturned: forms were added, but all of them as increments on it. What lay outside the list was another matter. The workshop had missed which devices people would use and how they would enter data, and rebuilding the screens took two weeks. This is one case, with no control group.
-
-**Every result points to the form and the field it came from.** Each claim in the derived structure has to be able to point to the document and the field that produced it, and no claim is made without a source. Whether two documents refer to the same thing is answered with one of three: the same, unknown, or different. "Unknown" goes to a person.
-
-**The rules can be judged.** Each rule ends with the observation that counts as breaking it, so whether it was followed is settled by observation, not by interpretation. The rules do not have to be met all at once either. They are grouped into profiles, so they can be adopted in parts, starting from the basic one.
-
-## How it works
-
-What to notice in the figure below is the two routes to the ontology. What a form states is computed by rule. What it leaves unstated is proposed by AI and then confirmed by a person.
-
-```mermaid Figure 1. What a form states yields structure by rule. A proposal from AI takes effect only when a person confirms it.
-flowchart TD
-  F[Form] -- stated:<br/>computed by rule --> D[Data structure,<br/>relations, flow]
-  F -- filled in --> W[Documents]
-  W -- unstated:<br/>AI proposes --> H[A person<br/>confirms]
-  D --> O([Ontology])
-  H --> O
-```
-
-The rules follow what you can see on the form.
-
-| What you see on a form | What it becomes in the system |
+| Seen on the form | Becomes in the system |
 |---|---|
-| One form | One main kind of data |
-| A field | An attribute of that data |
-| Rows that repeat | A list that belongs to it |
-| A field picked from another form | A relation to that form |
-| An attachment | The value as it was then, with its source |
-| A document that must come first | Which forms can be written now |
+| One form | One central kind of data |
+| A field | An attribute of it |
+| Repeating rows | A list that belongs to it |
+| A field chosen from another form | A relationship to that form |
+| A document that has to exist first | The order of the work |
 
-Of these, **the difference between a field and an attachment** matters most. The contact person on a purchase order should point to whoever holds the job now. The copy of a business registration attached to a contract should stay as it was, even if the company moves. From a database alone it is hard to tell which values are copies frozen on purpose. So the method asks this question field by field and keeps the answer in the result. Where the business has not decided, the field is marked "undecided".
+Up to here it is a matter of applying rules. For what the form does not say, for instance that two customers are really the same company, an AI can look through accumulated documents and make suggestions. Even then the people doing the work are asked in their own terms. Nobody can answer "Are these two classes equivalent?", but they can answer "Are these two the same customer?"
 
-When AI makes a proposal, people are asked in the language of their work: not "are these two classes equivalent?" but "are these two the same customer?"
+This is not a proposal to copy paper onto a screen. That only makes slow work slow on a screen. For each form the first questions are who reads it and what would happen if it were not filled in. If nobody can answer, the form does not go into the system. If the only answer is that it has always been done, it is a candidate for removal.
 
-## Three principles
+At one manufacturing site, everyone at a workshop agreed on the list of forms on the spot, and over four months of development that list was never overturned. More forms were added, but all of them built on the list. What the workshop had missed was how and on what device data would be entered, and redoing the screens took two weeks. This is a single case with nothing to compare it to.
 
-<div class="principles">
-<div><b>Forms first, ontology as the outcome</b>This method does not reject ontologies. It only declines to demand one from everybody up front. People write forms, and the structure follows.</div>
-<div><b>What is undecided stays undecided</b>Gaps are not filled with defaults. Whatever could not be carried over is counted and reported.</div>
-<div><b>State in advance what would prove it wrong</b>The specification names three observations that would make us back down. One of them has been measured on two public standards with an indirect indicator. One result pointed toward falsification, the other was inconclusive, and both are published as they are.</div>
-</div>
+## The same name in two kinds of field
 
-## Where to use it
+What the method is most particular about is whether the value in a field is the value now or the value then.
 
-Use it to bring one line of work that runs on forms, such as quality inspection or purchase requests, into a system. A workshop procedure is published with it: five to ten people, from the business and from development, spend half a day listing the forms, connecting the flow and sketching the important ones. The point is not to copy every existing form. Asking who reads a form, and what would happen without it, also shows which ones to drop.
+A purchase order has the name of a contact person. If that person's telephone number changes, the number shown with the order had better change too, because it is needed for calling them now. The copy of the supplier's business registration attached to the same order is different. Even if the supplier has moved, the address at the time of the contract must stay as it was. The first is a pointer to another record. The second is a picture of how things were, kept fixed.
 
-Work in which no value is ever settled, such as real-time control or sensor signal processing, is out of scope. The method begins at the moment a signal is settled and becomes a document, like the equipment log written at the end of a shift.
+On paper the difference could be seen. One was written in a field, the other was stapled to the back. In a database both are easily reduced to the same supplier number, and at first nothing goes wrong. Then the supplier moves, and the addresses on hundreds of old contracts change to the new one all at once. They cannot be put back, because the old address no longer exists anywhere.
 
-## Getting started
+Keep everything as copies instead, and the contact person's old number stays all over the system. Nor can one tell from a finished database which value is a copy fixed on purpose and which is an old one that somebody forgot to update. The intention of whoever built it is not in the data. So for every such field the question is asked: if it changes over there, should it change here, or stay as it was? The answer is written into the design. If the business has not decided, nobody guesses, and it is left marked as undecided.
 
-What is published is a written specification, and there is no tool to install. Whether a person derives the structure by hand or a program does it, the same rules apply. To begin, put one form you use today on the table and ask the people who use it.
+## Can the method be wrong?
+
+Design methods have a weakness: they are hard to refute. If things go well, it was the method, and if they go badly, it was not followed properly. We have done two things to avoid this.
+
+One is that each rule comes with what would count as breaking it. Every item in a design, for example, must be able to point to the field of the form it came from. If a single item cannot, the rule has been broken. That leaves little to argue about.
+
+The other is that the specification names three conditions under which we would admit that the method itself is wrong. We tested one of them indirectly on two public standards. On one the result went against us, and on the other it was inconclusive. The specification reports both as they are. The evidence for the method at present amounts to one case and this. To say more would take data from several sites, set against sites that did not use it.
+
+Some work is outside its scope. Real-time control and sensor signals, where there is no moment at which a value is settled, are not covered. It begins where the signal is written into the machine log at the end of a shift.
+
+## Trying it
+
+There is nothing to install. Take one form that is in use now and ask the person who uses it.
 
 | Ask | What it tells you |
 |---|---|
-| What do you call this? | The name to keep in the system |
-| Does someone fill it in, or does it fill itself in? | If it is a summary that fills itself in, it needs no input screen |
-| Where do you pick this value from? | A relation to another form, or a fixed set of choices |
-| If the other side changes later, should this change too, or stay as it was? | The value now, or the value then |
-| What must exist before you can write this? | The order of the work |
+| What do you call this? | The name to use in the system as well |
+| Who fills it in, or does it fill itself in? | Whether an input screen is needed |
+| Where do you choose this field from? | A relationship to another form, or a fixed set of options |
+| If it changes over there, should it change here, or stay? | The value now, or the value then |
+| What document has to exist before you can use this? | The order of the work |
 
-The membership card comes out like this, if the trainer is picked from a staff list and the value shown should follow when an entry in that list changes.
-
-| On the card | In the system |
-|---|---|
-| Name, phone, start date, length | Values written on the card |
-| Type | Regular or premium |
-| Trainer | A relation to the staff list, value now |
-
-The full set of numbered rules is in the specification. The current version is 0.1.0, a draft, and chapter 7 records how far each claim has been confirmed. The documents are in Korean.
+A [guide to the workshop](https://github.com/iyulab/Formology/blob/main/docs/workshop.md), in which five to ten people from the business and development lay out their forms for half a day, is public too. All the rules are in the [specification](https://github.com/iyulab/Formology/blob/main/docs/specification.md), currently a draft, version 0.1.0.

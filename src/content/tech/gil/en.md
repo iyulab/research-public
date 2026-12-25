@@ -14,33 +14,15 @@ related_tech: [lowline]
 approved: 2026-12-19
 ---
 
-A clerk who has sat at a service desk for years fills in the "responsible team" box almost without looking. They have handled hundreds of cases like it. When a case of a kind they have never seen arrives, the same clerk leaves the box empty and asks someone senior. What makes a clerk good is less how much they know than how well they tell what they know from what they do not.
+A fault report usually has a field for the team that should handle it. If the summary mentions the VPN, that is nearly always the network team, and whoever takes the report fills the field in without thinking. Thousands of past reports give the same answer, so it seems a computer could do it.
 
-This technology brings that sense to software. It suggests a value for an empty field from the records people have settled so far, and it stays silent where the evidence is thin. Then it counts, on the records that follow, whether its promise of "this will be right about this often" was kept.
+Two things get in the way. Teams come and go and there are hundreds of fault codes, so the possible answers cannot all be listed beforehand. More seriously, you have to start using it without knowing how often it will be right. Nine times in ten is useful. Six in ten is worse than nothing.
 
-## What it solves
+We have built a library for this and published it as [Gil](https://github.com/iyulab/gil). It needs no trained model and finds its answers in the records people have already settled. When it is unsure it does not answer, and when it does answer it says how often it expects to be right.
 
-Some forms are filled in again and again: support tickets, service requests, maintenance reports. Some fields a person types, and others are mostly decided by what was typed. If the summary mentions a VPN, the team is usually the network team.
+## Sitting a mock exam on past records
 
-Filling such a field automatically is hard for two reasons. The choices cannot all be written down in advance: teams come and go, and a fault code has several hundred values. And you need to know how often an automatic value will be right before you rely on it.
-
-This technology handles both from the saved settled records alone, with no separately trained model. Values come from the records, so no list has to be fixed beforehand. How often they will be right is measured by replaying those records.
-
-## What it does well
-
-**It answered more at the same target.** The repository holds a [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) on public biological sample records (human samples of NCBI BioSample) that compares it, on the same information, with the association-rule value recommender of the CEDAR metadata workbench, re-implemented from its published source. Over 11,347 test lookups at a precision target of 0.9, the recommender answered 160 with 82.5% right, and the arm of this technology that narrows the fields keying each value answered 1,065 with 95.6% right. At a target of 0.8 the recommender answered 489 with 80.8% right, holding the target, and this technology's arm answered 1,344 with 93.2% right. The figures were measured with `iyulab-gil` 0.8.0 on one download of the data, dated 2026-09-27, and another of its arms fell short of the 0.9 target. The commands to run it again and its limits are published with it.
-
-**It promises low.** How often a trusted answer will be right is not promised at the precision measured on recent records. It is lowered to the bottom of a statistical interval, to be read as a floor, not a forecast. The documentation also says first that none of its numbers is a guarantee about the records to come.
-
-**It does not learn from values it filled itself.** A value filled without a person settling it stays in the record, but memory does not learn it. Otherwise an answer would come back as evidence for itself. For an application that fills values on its own there is a check: decisions are drawn at random with a probability fixed beforehand, a person settles them again without seeing the filled value, and the probability enters the count so the promise does not tilt.
-
-**When it cannot answer the value, it can still answer the class.** Where the leading characters of a value name its class, as with the chapter of a fault code or the class of a classification symbol, a value that cannot be answered can still be given its class. Which fields decide a value is not guessed by a person either. It is chosen by replaying the records.
-
-**No model, no server, one package.** The decision core is written in Rust, and .NET and Python use the same core. The .NET package carries the native library for eight runtimes and needs no other package. The text normalization rules are documented, so another implementation can be checked to give the same result, byte for byte, on the same input.
-
-## How it works
-
-In the figure below, watch where an answer splits into "trusted answer" and "a person decides". Each layer of evidence has a threshold, and only an answer above it is trusted.
+To fill a field, it first looks for answers that were settled together with the same value in another field. If reports about the VPN kept going to the network team, that is evidence. If there is no such pair, it finds the old reports whose text is most like this one and follows the majority.
 
 ```mermaid Figure 1. An empty field passes through the layers of evidence in turn. If no layer clears its threshold, a person decides, and that decision becomes the next memory.
 flowchart TD
@@ -53,44 +35,33 @@ flowchart TD
   R --> M
 ```
 
-There are two layers of evidence.
+Either way the evidence has to clear a threshold before it counts as an answer. Nobody sets that threshold by feel. You state the accuracy you want, say 0.9, and the program works through the stored records again from the beginning, in the order they were settled. For the thousandth record it sees only the 999 before it. By the end it knows where the threshold would have had to be for nine answers in ten to be right. No separate test data is needed, and as records accumulate the exam is taken again.
 
-| Layer | What it looks at |
-|---|---|
-| Values settled together | A value that was settled alongside the same value of another field, weighted toward the more recent |
-| Similar settled records | A vote among the settled records most like the one being filled, compared by their characters with no model |
+The promise is set a little below the exam result. With only a few questions one can do well by luck, so the library uses the lower end of a statistical interval.
 
-Where neither layer has evidence, an outside judge can be asked. An embedding model, a classifier or a rule engine plugs into that place (this part is still experimental).
+We compared it with another method on public records of biological samples. We reimplemented an existing recommender for filling in sample descriptions, the association rules of CEDAR, from its public source, and gave both the same information for 11,347 questions. With a target of 0.9, the existing method answered 160 and got 82.5% right. Ours answered 1,065 and got 95.6% right. That is one data set, measured with version 0.8.0, and another of our own configurations did not reach 0.9. The [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) explains how to run it again.
 
-Nobody sets the thresholds by feel. You state the precision you want, and the program **replays the saved records in the order they were settled**. For each record it asks whether this threshold would have answered then, and whether the answer would have been right, and it chooses for each layer the threshold that holds the target. A chosen threshold carries a promise: a figure for how often a trusted answer will be right.
+## It must not learn from its own answers
 
-As records accumulate, the right thresholds move. The program says when the settled records have grown or shrunk enough that a choice no longer stands, and the application has it choose again. The value shown and its promise are kept on the record, so the promised precision and the share that turned out right can be read side by side.
+Use such a program for long and the records will contain values it filled in itself. If those are taken as evidence, something odd happens. One wrong value supports the next answer, the same answer multiplies, and the program grows more and more sure of something false. It has not been proved right. It has only heard itself repeat it.
 
-## Three principles
+So values nobody confirmed are stored but never used as evidence. That part is easy. The next part is not. If the program fills in what it is sure of and passes only the doubtful cases to people, the records people settle are all difficult ones. Judged on those, the program looks worse than it is, and nobody knows whether it is really right on the easy ones it filled in by itself.
 
-<div class="principles">
-<div><b>Not answering is an answer</b>A field left empty is not a failure. It records that what has been settled does not yet decide that field, so a person keeps deciding it. A value that falls short of the threshold can still be offered as an untrusted guess.</div>
-<div><b>A promise is counted</b>A promise is a figure from the records that were replayed, not a guarantee about the records to come. So each answer keeps the promise it was made under, and the share that was right on the records that follow is counted beside it.</div>
-<div><b>It learns only what people settled</b>A value a person accepted or corrected becomes the next memory. A value the application filled in with no person is kept on the record, but memory learns nothing from it.</div>
-</div>
+To deal with this, a share of the values it filled in is drawn at random and decided again by a person, who is not shown the value already there. The chance of being drawn is fixed and recorded beforehand. If one in twenty is drawn, each one drawn counts for twenty, which gives a fair estimate of the rest that nobody looked at. Opinion polls do the same when they give more weight to groups that were sampled lightly.
 
-## Where to use it
+One thing it cannot prevent. The promise comes from past records, so it breaks when the world changes. The worst case is when classification codes are renumbered. In our measurements on public data, a promised accuracy of 0.94 [fell to 0.44 just after the change](/en/research/code-list-revision/). For that reason the promise made at the time is stored with every answer, to be counted against how often the answers turned out right. That does not stop a promise from breaking, but it leaves the break on record as a number.
 
-It suits a form that is filled in repeatedly and that keeps the value a person finally settled. A category decided by one piece of text, such as the team a message goes to or the intent of an utterance, has the same shape.
+It is no use for fields that past records cannot settle, such as names or free text. Whether it suits your own records can be found out by running the mock exam first.
 
-Where it does not fit is just as clear. It cannot fill a field whose value nothing recorded decides (a new name, a free-text note). On a form nobody settles, memory stays empty. Choosing between models is a router's job.
+## Trying it
 
-Where a precision promise can break has been measured on public data. The measurement of what happens when a classification's codes are renumbered is in [When a code list is revised, a stated precision stops holding](/en/research/code-list-revision/). Measure on your own saved records before relying on it.
-
-## Getting started
-
-Add the package to a .NET console project. The core is written in Rust and ships inside the package, and no other package is needed. From Python, `iyulab-gil` gives the same core.
+Add the package `Gil` to a .NET project, or `iyulab-gil` in Python. The core is written in Rust and is inside the package.
 
 ```
 dotnet add package Gil
 ```
 
-The smallest example: filling a "team" field from three settled records.
+This example fills in the team from three settled records. It answers "network" for the VPN and gives no answer for a printer, which it has never seen.
 
 ```
 using Gil;
@@ -121,4 +92,4 @@ foreach (var component in new[] { "vpn", "printer" })
 }
 ```
 
-Run it and `vpn` is answered with `network`, while `printer`, which it has never seen, gets no answer. The threshold here was written by hand. Choosing thresholds by replay once records have accumulated is covered in the repository's guide. The library is at an early stage, so a new version may require code changes; the changelog lists each change and what to do about it.
+The threshold is written by hand here. The repository explains how to have it chosen from records. The library is at an early stage, and a new version may require changes to your code.

@@ -16,15 +16,9 @@ docs:
 related_tech: [formdown, gil]
 ---
 
-Checklists, intake slips, defect reports. Fill in the same form a few hundred times and the answer to some fields is plain before you write it. This machine with this symptom always goes to that team. Yet the form never learns that, and a newcomer has to ask from the beginning.
+A report of an equipment fault has three fields: which machine, what is wrong, and which team should take it. The first two are written down as seen. The third is a judgment. Someone who has worked there for years looks at the machine and the symptom and writes the team. Someone new has to ask. The answer is in the old reports, and the form does not tell them.
 
-This technology makes a form learn as it is used. It suggests values for empty fields from the records people confirmed, and learns again from whether they took a suggestion or changed it. Nothing is saved until a person confirms it.
-
-## What it solves
-
-Forms that fill themselves in are common. The trouble is wrong suggestions. When they are often wrong, nobody looks at them; when they are plausibly wrong, they are saved as they are. A form that suggests has to know **when to stay silent** as well as what to say.
-
-Here a form is written as text, and that text also says which fields take suggestions.
+[Lowline](https://github.com/iyulab/lowline) is our technology for letting a form learn from past records. The form is written as text.
 
 ```
 @equipment: [text]
@@ -32,23 +26,15 @@ Here a form is written as text, and that text also says which fields take sugges
 @owner: [radio options="equipment,accounts,payroll,facilities" suggest:role=judged]
 ```
 
-Equipment and symptom are written down as seen; the owner is a judgment. Once the first two are filled in, a suggestion appears for the owner. It shows what it rests on, and becomes a value only when a person takes it.
+`suggest:role=judged` on the last line says that this field is a judgment and should get a suggestion. Fill in the machine and the symptom, and one appears for the team, along with the records it is based on. It becomes a value only when a person accepts or corrects it, and the outcome is evidence for the next suggestion.
 
-## What it does well
+There is an app for Windows, ready to use, and an engine to put into your own program. The app keeps documents as ordinary files in a folder on your computer and works without an account or a connection. Documents written on the same form can be seen together as one table.
 
-**It checks that it is right before it suggests.** The engine replays the confirmed records in order and picks, for each field, the threshold at which its suggestions were right at least 80% of the time. A field that has not reached it is shown nothing, with the reason, and how close it has come can be read.
+## Suggestions that are not made
 
-**Accuracy is also measured with the suggestion hidden.** About one time in twenty the suggestion is held back and the person writes the value. Comparing what they wrote, with nothing in view, against the hidden suggestion shows how often suggestions are right.
+Automatic completion is everywhere, and much of it ends up being switched off. If it is often wrong, people stop reading it, and then the right suggestions are no use either. It is worse when it is plausibly wrong. A busy person accepts it, and the wrong value becomes a confirmed record.
 
-**It can suggest from the first day.** Records you already have are learned first, on one condition: only records a person actually settled. Values a program filled in by itself are not used for learning.
-
-**It works on your own computer, without a model.** Suggestions that come from the records need no language model. The desktop app keeps documents as plain files in a folder you choose, and every feature works offline without an account. Connecting a language model adds suggestions read from a photo or a piece of writing, and those too go in only when a person takes them.
-
-**A form is already a table.** In the app, documents written with one form gather into one table, a row per document and a column per field, to filter and export as CSV.
-
-## How it works
-
-The part to look at in the figure is the line that goes back up. What a person confirmed becomes the grounds for the next form.
+So whether to suggest anything is decided separately for each field. It goes through the accumulated records again in order, looks for a line above which its suggestions would have been right at least 80% of the time, and shows only suggestions above that line. In a field where no such line is found, it shows nothing, and says whether there are too few records or whether what was written does not determine the answer. The calculation is done by [the library that finds answers in records](/en/technology/gil/) and needs no language model. With a model attached, it can also read values from a photo or a piece of text and suggest those.
 
 ```mermaid Figure 1. A judgment field is given a suggestion in the light of the confirmed records. Below the threshold, the form says why and leaves the field to the person. Either way a person confirms, and the result becomes a record again.
 flowchart TD
@@ -61,27 +47,23 @@ flowchart TD
   R -- grounds for the next one --> Q
 ```
 
-Two technologies are inside. One is [a syntax for writing forms as text](/en/technology/formdown/): the fields' names and types, and which of them take suggestions, are all in that text. The other is [the technology that suggests values from past records and decides how far to trust them](/en/technology/gil/). On top of these, the engine looks after what happens while a form is filled in. It records what was shown and whether the person took it, changed it or turned it down, and turns that into something to learn from.
+At the beginning there is nothing to learn from, so there are hardly any suggestions. If you have records already, you can put them in, but only ones that a person really confirmed.
 
-There are two things to use. The **engine**, to put into your own program, comes as .NET and Rust packages and a `<lowline-form>` element for web pages. The **desktop app**, ready to use, is built on the same engine.
+## Measuring whether suggestions help
 
-## Three principles
+Once it is in use, you can see what share of suggestions was accepted. If it is 90%, were 90% of them right? No. People lean towards an answer that is in front of them. When it is unclear whether a fault belongs to the equipment team or the facilities team and "equipment" is on the screen, they choose equipment, including those who would have chosen facilities if nothing had been shown.
 
-<div class="principles">
-<div><b>A person confirms</b>A suggestion is not a value. It becomes one when a person takes it and saves, and only what was confirmed is learned from.</div>
-<div><b>It says when it does not know</b>A field without a suggestion says why: too few records yet, or nothing in this one that settles it.</div>
-<div><b>Records belong to those who keep them</b>The engine opens no connection of its own. Where the records live is decided by whoever runs it.</div>
-</div>
+A value accepted like that is stored and supports the next suggestion. The suggestion moves the person, and the person's answer backs up the suggestion. Judged by acceptance, things seem to be improving, when what is really happening may be that an initial slant is setting hard.
 
-## Where it fits
+To find out, you need answers from people who have not seen a suggestion. About one time in twenty, Lowline hides it. The suggestion is made but not shown, and is compared with what the person writes unaided. No answers that were pulled along get into this comparison, so it shows properly how often suggestions are right. Trials of medicines hide who got the real drug for the same reason.
 
-It fits work where the same form is filled in again and again and a few of its fields are judgments: equipment checks, fault intake, defect reports, sorting requests. Where a business program already exists, the engine adds suggestions to the forms on its screens; where there is none, start with the app.
+It has a price. One time in twenty, help that could have been given is withheld. Hide less often and the nuisance shrinks, but it takes longer to learn the accuracy. A place that handles twenty reports a day collects one comparison a day, and a hundred take more than three months. If the accuracy changes in the meantime, you find out late.
 
-There are limits to know. Until confirmed records gather, there are few suggestions. The 80% behind each threshold is measured on replayed records and is not a guarantee for records to come. It is at an early stage and some things change between versions. The app is released for Windows; the engine is under the MIT licence and the app under AGPL-3.0.
+Nor does this show whether the answer was really right. That the suggestion matches what a person wrote unaided means that the two agree. It does not mean the team fixed the fault. If work has always been sent to the wrong team, it will learn precisely how to send it to the wrong team. Every method that takes records as evidence rests on this limit, and that is why the confirming is always done by a person.
 
-## Getting started
+## Trying it
 
-To try it at once, [download the app](https://github.com/iyulab/lowline-releases/releases/latest) and choose an empty folder. It starts with one sample form.
+[Download the app](https://github.com/iyulab/lowline-releases/releases/latest) and choose an empty folder. A sample form is included. The syntax of forms is described in [input forms written as text](/en/technology/formdown/).
 
 For your own web service, add the engine to the server and the element to the page.
 
@@ -99,4 +81,4 @@ npm install @iyulab/lowline-form
 </script>
 ```
 
-The routes between the element and the server, and a sample server that implements them, are in the repository. Calling `form.save()` sends the values together with what was shown and what the person did with it, and the engine learns from that.
+Call `form.save()` when saving, and what was shown and what the person did with it are passed on together with the values. The repository has an example server with the routes the element uses. The engine is under the MIT licence and the app under AGPL-3.0, and both are at an early stage.

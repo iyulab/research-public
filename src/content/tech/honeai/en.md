@@ -12,29 +12,17 @@ related_tech: [mloop]
 approved: 2026-12-18
 ---
 
-Picture a new inspector starting at a factory. Nobody hands over the approval stamp on the first day. The newcomer writes down a judgment, and a veteran does the stamping. Once the two are seen to agree, the newcomer takes over the easy parts first. Anything that looks defective still goes to the veteran, and now and then a part the newcomer passed is picked out and looked at again.
+Tens of thousands of parts pass an inspection station every day. Most are fine, and now and then one has a crack. A small model on a camera can sort them quickly and cheaply, but there is no telling when it will be wrong. A large language model or an experienced inspector is more reliable, and cannot be given tens of thousands of parts.
 
-This technology brings that arrangement to AI. The newcomer's place is taken by a fast, cheap model or a rule; the veteran's by a language model or a person. Because a cheap tier takes over only as much as it has earned, expensive judgment goes where it is needed.
+A common compromise is to trust the small model when it is confident and pass on the rest. But models are confident when they are wrong, too. Shown a kind of crack it has never seen, one will say with assurance that the part is fine.
 
-## What it solves
+[HoneAI](https://github.com/iyulab/HoneAI), which we have published, goes by how often the model has actually been right, and not by how sure it says it is. It is a .NET library that lines up a cheap model or rule first, a language model behind it and a person at the end, and hands work to the front only as far as the front has been shown to be reliable.
 
-A small model is cheap and fast, but you cannot tell when it will be wrong. Language models and people are more dependable, but too slow and costly to look at everything. The usual compromise is to trust the model whenever it says it is confident, and models are confident when they are wrong, too.
+## Handing over a little at a time
 
-This technology looks at the record of being right instead of at confidence. And it attaches to each answer who gave it, and on what standing.
+At first the model in front is given nothing to decide. It produces answers, but they are only written down, and the tier behind it decides. How often the two agree, once enough has accumulated, is the evidence for handing work over.
 
-## What it does well
-
-**It attaches lightly.** The core package takes no third-party package. It reaches a model server over HTTP, never as an SDK reference, so swapping the server leaves your dependencies as they are. This is before 1.0 and the API may change, but the base contracts that carry an answer and its provenance are additive-only within 0.x, and a test enforces it.
-
-**Waiting for a person is not tied to a process.** A review is stored state, not a wait in memory. One process opens it and a person decides it from another, hours or days later. Each step of retraining, review and replacement is saved as well, so whichever process resumes the run finishes it, after a restart too. Automated tests run the whole loop against a real model server.
-
-**Thin evidence is not promoted, and a decline is rolled back without approval.** When promotion is decided on evidence without a person, the new model and the one in production are scored on the same labels and paired row by row. If the evidence is thin, the gate refuses and production stays. If a promoted model then loses its standing on the record, putting back the model it replaced needs no approval.
-
-**The provenance of every answer is kept as a ledger.** An audit trail is included that appends who answered and why to a line-based file, and never rewrites it. Records written by older versions still read in the current format, and a line cut short mid-write is skipped.
-
-## How it works
-
-What to notice in the figure below is the two reasons an answer goes up: the tier has not earned the right yet, or the answer is one that must not be missed. A tier that gives such an answer never settles it, however much trust it has earned; it hands the case to the tier above.
+Work is handed over by kind. The same model may be in charge of parts from line A while line B is still being watched. Within line A it may be allowed to settle "good" by itself while every "faulty" still goes to the back. Which answers must never be missed is for the user of the library to say.
 
 ```mermaid Figure 1. A decision starts at the cheap tier and climbs only as far as it has to. Wherever it ends, the answer carries its source.
 flowchart TD
@@ -46,41 +34,39 @@ flowchart TD
   H --> R
 ```
 
-The right to answer is earned **for each kind of work**, not for the model as a whole. The same model may be answering for line A while it is still being watched on line B. There are three states.
+If its record gets worse, the work is taken back at once, and no permission is needed for that. Giving it back again happens after a set period on the strength of evidence, and by default waits for a person's approval. Every answer says who gave it and in what standing. Leave that out, and the program does not compile.
 
-| State | What the cheap tier does |
-|---|---|
-| Shadow | Writes its answer down; a tier above decides |
-| Active | Answers for that kind of work and is rechecked often |
-| Stable | Goes on answering and is rechecked as much as the promised quality requires |
+A person's review may take hours or days. The waiting is therefore stored and not kept in memory. If the program is restarted or another computer takes over, the review is still there.
 
-The first evidence comes from the shadow state, where the answers written down are compared with what the tier above decided. After that, **blind rechecks** keep watch. Some of the decisions a cheap tier settled are drawn, and a tier above judges them again without knowing the first answer. The probability of being drawn is recorded before the upper tier answers, so a sample is enough to work out, without bias, how often the whole is right. That probability never reaches zero, so even the first mistake in a quiet corner can come to light.
+## Who points out mistakes after the work is handed over?
 
-Answers confirmed from above become the cheap tier's next training material. For a model built with [the tool that turns one table into a predictive model](/en/technology/mloop/), this continues through retraining, review and replacement.
+Before the handover it is easy to keep score, because the back looks at everything again. Afterwards nobody looks again at a part the front has passed as good. If it was wrong, there is no way to know. The point of handing over was to save effort, so checking everything makes it pointless, and checking nothing lets things get worse unseen.
 
-## Three principles
+So a share of what the front has settled is drawn at random, and the back judges it again without being told the earlier answer. Someone who has been told tends to go along with it.
 
-<div class="principles">
-<div><b>No answer without a source</b>Every answer carries which tier gave it, in what state and under which policy. Leave that out and the program does not compile.</div>
-<div><b>Narrowing is automatic, widening takes evidence</b>When quality is seen to slip, the work is taken back at once. Handing it over again happens at the end of a set period, on the evidence, and by default waits for a person's approval.</div>
-<div><b>Nobody is the truth itself</b>The people and language models at the top are measured too, with questions whose answers are known mixed in. A person's record is kept under an anonymous key and is meant only for calibrating the system.</div>
-</div>
+The share need not be the same everywhere. It makes sense to look often at a kind of work that has just been handed over and seldom at one that has long gone well. The trouble is that the accuracy in such a sample is not the accuracy overall, because the kinds drawn more often fill more of it. To correct for this you have to know how likely each case was to be drawn. A case from a kind where one in ten is drawn stands for ten, and one from a kind where every second is drawn stands for two. Add them up with those weights, and you have a fair estimate of the whole.
 
-## Where to use it
+Two conditions have to be met. The probability has to be written down before the result is seen, since otherwise a wrong case could be passed off as one that was going to be checked anyway. And it must never be zero. If some kind of work is never looked at, no arithmetic will tell you its accuracy. HoneAI is built to keep to both.
 
-It is aimed at work that repeats similar judgments many times with a few cases that must not be missed: quality inspection, log triage, predictive maintenance. Which answers must not be missed, and how often a tier has to be right before it is trusted, are set by whoever adopts it.
+Fair does not mean precise. The more rarely you draw, the more each case weighs, and a single mistake that happens to be drawn can swing the estimate a long way. Where one in a thousand is drawn, one mistake goes into the sum as a thousand. What was saved on checking comes back as uncertainty. How far to cut it depends on how sure you need to be when you say that the promised quality is being kept.
 
-It does not train models or supply language models. It lines up the models, rules, language models and people you already have.
+## The person at the end is wrong sometimes, too
 
-## Getting started
+All of this takes the answers from the back as correct. In reality an experienced inspector misses things when tired, and language models make mistakes. Teach the front with a wrong answer from the back, and it learns something wrong.
 
-Add the package to a console project on .NET 10 or later.
+There is no complete solution. HoneAI mixes in questions whose answers are already known and measures the people and models at the end as well. Knowing how much the yardstick wavers tells you how far to believe the scores it gives. Records about people are kept anonymous and are meant only for adjusting the system. If they came to be used for judging inspectors, people would start avoiding answers so as not to be wrong, and there would be nothing left worth measuring.
+
+Answers confirmed at the back become the next training data for the front. If the model was made with [the tool that builds prediction models from tables](/en/technology/mloop/), this continues through retraining, comparison and replacement. If the new model loses its standing, the previous one returns without waiting for approval.
+
+## Trying it
+
+It needs .NET 10 or later. The core package depends on no other packages.
 
 ```
 dotnet add package HoneAI.Core
 ```
 
-This is the smallest ladder: one rule and one person.
+The smallest example has one rule and one person.
 
 ```
 using HoneAI;
@@ -112,4 +98,4 @@ foreach (var step in decision.Steps)
 Console.WriteLine($"{decision.Prediction.Value} by {decision.Prediction.Provenance.TierId}");
 ```
 
-When you run it, the rule has already answered "normal" and you are asked all the same, because nothing has been trusted yet (`snapshot: () => null`). The rule's answer is recorded as a shadow and becomes evidence for trusting it later. How trust is granted and withdrawn is described in the repository. The library is still before 1.0, so a new version may require changes to your code.
+Run it, and it asks the person even though the rule has already answered "normal". No standing has been given yet. The rule's answer is recorded and will count as evidence later. The library has not reached 1.0, and a new version may require changes to your code.

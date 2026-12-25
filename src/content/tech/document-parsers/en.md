@@ -24,89 +24,51 @@ related_tech: [fluxindex]
 approved: 2026-12-20
 ---
 
-A company's knowledge sits in documents. Contracts pile up as PDF, reports as Word and PowerPoint, official notices in Korea as HWP files. A person opens them and reads. For a search engine or a language model they have to be turned into text first, and if headings and tables collapse at that point, every later step works in the dark.
+Anyone who has copied a table out of a PDF knows how it can arrive: all the numbers are there, and there is no telling which belongs to what. A person can go back and look at the original. If the text went to a search engine or a language model, it will build an answer on it without noticing that anything is wrong.
 
-iyulab developed three libraries for that first step. There is one per family of formats, and all three do the same job: they keep track of which line is a heading, which is a list item, and which cell belongs to which column, and write the result as Markdown, plain text or JSON.
+Before AI can read a company's documents they have to be turned into text, and in the process headings have to stay headings and the cells of a table have to stay in their columns. We have published three libraries that do this: [unpdf](https://github.com/iyulab/unpdf) for PDF, [undoc](https://github.com/iyulab/undoc) for Word, Excel and PowerPoint, and [unhwp](https://github.com/iyulab/unhwp) for HWP, the word-processor format widely used in Korea. All three write Markdown, plain text and JSON.
 
-## What it solves
+## A PDF has no headings
 
-Turning a document into text is hard in a different place for each format.
+Of the three, PDF is the hardest. The format was made to carry the look of a printed page, and all it holds are instructions to put this letter at this position in this size. Nothing says which line is a heading, whether the text continues in the next column, or that these numbers form a table. What a person sees at a glance has to be recovered from coordinates.
 
-A PDF records only how the page looks. It says at which coordinates each character is drawn, but nothing marks "this is a heading". Reading order, columns and table cells have to be worked out again from the page. Word, Excel and PowerPoint declare their structure in the file, but some of it, merged cells for one, breaks easily on the way out. HWP is the document format in wide use in Korea, and it circulates in both a binary form (HWP) and an XML form (HWPX).
+How well that works can be measured with [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public test of 200 PDFs with correct answers attached. Our library came second of 16 engines, and compared document by document its distance from the first cannot be told apart statistically. These are the top five.
 
-| Library | Formats it reads |
-|:---|:---|
-| [unpdf](https://github.com/iyulab/unpdf) | PDF 1.0 to 2.0, including encrypted PDFs and recovery of damaged files |
-| [undoc](https://github.com/iyulab/undoc) | DOCX, XLSX, PPTX and the 97-2003 binary formats (DOC, XLS, PPT) |
-| [unhwp](https://github.com/iyulab/unhwp) | HWP 5.0, HWPX, and HWP 3.x as an optional feature |
+| Engine | Overall | Reading order | Tables | Headings |
+|:---|---:|---:|---:|---:|
+| opendataloader-hybrid 2.2.1 | 0.907 | 0.934 | 0.928 | 0.821 |
+| unpdf 0.56.0 | 0.905 | 0.930 | 0.878 | 0.844 |
+| docling 2.135.0 | 0.891 | 0.905 | 0.925 | 0.830 |
+| nutrient 1.0.1 | 0.885 | 0.925 | 0.708 | 0.819 |
+| liteparse 2.15.1 | 0.883 | 0.912 | 0.818 | 0.821 |
 
-## What it does well
+It has the highest score for finding headings, and is some way behind the leaders on tables. Several of the engines near the top run vision models on a graphics card. Ours took 20.5 milliseconds a page on a CPU, measured on one laptop processor. This is a public test we have also been running while developing the library, so scores on documents it has never met may differ.
 
-**PDF extraction ranks second of 16 engines on a public benchmark.** On [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public benchmark of 200 PDFs with ground truth in Markdown, the library for PDF (unpdf 0.56.0) scores 0.905 overall, out of 1. Its heading-structure score is the highest of the engines compared. Measured document by document, the difference from the first-ranked engine is not statistically distinguishable.
+Word and PowerPoint files are easier. Their headings and tables are declared in the file, and the job is to carry them over without losing them. When the same 200 reference documents were made into Word files, undoc 0.16.0 scored 0.993 overall. Working out a structure and carrying one over are different tests, so this cannot be set beside the PDF score.
 
-| Rank | Engine | Overall | Text in reading order | Table structure | Heading structure |
-|---:|:---|---:|---:|---:|---:|
-| 1 | opendataloader-hybrid 2.2.1 | 0.907 | 0.934 | 0.928 | 0.821 |
-| 2 | **unpdf 0.56.0** | 0.905 | 0.930 | 0.878 | 0.844 |
-| 3 | docling 2.135.0 | 0.891 | 0.905 | 0.925 | 0.830 |
-| 4 | nutrient 1.0.1 | 0.885 | 0.925 | 0.708 | 0.819 |
-| 5 | liteparse 2.15.1 | 0.883 | 0.912 | 0.818 | 0.821 |
+HWP is a format that tools from outside Korea seldom handle well. An old binary form and a newer XML form are both in use, and paragraphs are numbered at several levels, as in "1.", "가)" and "①". The numbers are not in the text. The file holds only the rules for numbering, and one has to count by those rules to get the number seen on screen.
 
-**It reaches that quality without a GPU.** Several of the engines compared run vision models on a GPU. This library reads the text layer of the PDF on a CPU, and took 20.5 milliseconds per page on the same test (measured on one 8-thread laptop CPU). There is no PDF engine to install either: it is pure Rust.
+## Three ways to carry over a merged cell
 
-**In office documents, the declared structure comes through almost intact.** When the 200 ground-truth documents of the same benchmark were typeset as Word documents and scored with its evaluator, the library for office documents (undoc 0.16.0) scored 0.993 overall (table structure 0.970, heading structure 0.996). That test measures whether the structure a document declares survives extraction, so it cannot be set beside the PDF scores above, where structure has to be worked out from the page.
+Suppose a cell reading "2024" is merged across four rows of a table. A Markdown table has no merged cells. Write the year in the first row and leave the others empty, and it looks tidy to a person. But if the table is later cut into rows for a search index, the third row holds figures from an unknown year. Write it in all four rows, and each row makes sense by itself while the fact that it was one cell is lost. Keep the merge as HTML, and it is exact, but the text grows longer and whoever reads it has to understand HTML.
 
-**HWP documents are read the same way.** The library for HWP carries HWP and HWPX into the same outputs as the other two libraries. It writes paragraph numbers ("1.", "가)", "(1)", "①") counted by the document's own numbering definition, takes out a table nested in a cell as a table of its own, and carries equations. A distribution document, whose body is encrypted, yields only a notice; the library flags that, so the notice is not indexed as if it were the content.
+No single one of these is right, so all three are available. The answer depends on whether a person will read the result or an index will take it row by row.
 
-**What was lost is not hidden.** If part of a document cannot be read and the result is quietly shorter, whoever receives it has no way to know. Each of the three libraries prevents that in the way its format calls for. PDF, where partial damage is common, is read as far as it can be, and every kind of loss is counted and reported. An HWP document fails as a whole if even one section cannot be read. For office documents there is no mode that skips at all.
+## How to say that something could not be read
 
-The steps to reproduce the benchmarks, and the full ranking, are in the benchmark documents in the links. These scores are results on public test sets that have also been run while the libraries were developed.
+The worst thing a program like this can do is fail to read a part and hand over a shorter text without a word. The receiver has no way of knowing that something is missing, and later someone is told that no such clause exists.
 
-## How it works
+What the right behaviour is, though, depends on the format. Slightly damaged PDFs are common. Throwing away 300 pages because one is broken would make the library useless, so it reads what it can and lists each thing it lost. HWP is different. The body is divided into a few sections, and to lose one is to lose a large piece of the document. If any section cannot be read, the whole document counts as failed. For Office documents, too, there is no option to skip.
 
-The part to look at in the figure below is the "document structure" in the middle. The three libraries read different formats, but they put what they read into a structure of the same shape and produce the same three outputs.
+A program that uses all three therefore has to be careful. When the PDF library reports success, the list of losses still has to be checked. With HWP there is no such list, but failure has to be handled. One common behaviour would be more convenient, and it would be the wrong choice for at least one of the formats.
 
-```mermaid Figure 1. A different library reads each format, and what is read goes into a document structure of the same shape. The three outputs come from that structure. A part that could not be read shows up as an error or a report.
-flowchart TD
-  A([PDF]) --> P1[Works the structure out from the page]
-  B([Word, Excel, PowerPoint]) --> P2[Reads the declared structure]
-  C([HWP, HWPX]) --> P3[Reads the declared structure]
-  P1 --> S[(Document structure: sections, paragraphs, tables, images)]
-  P2 --> S
-  P3 --> S
-  P1 -. what was lost .-> Q([Report or error])
-  P2 -.-> Q
-  P3 -.-> Q
-  S --> M([Markdown])
-  S --> T([Plain text])
-  S --> J([JSON])
-```
+Some documents cannot be read at all. A PDF scanned from paper contains no letters, only pictures. The library says so, and a vision model has to be attached to read it. HWP files saved for distribution have an encrypted body. This is not decrypted, and the notice shown in its place is marked so that nobody mistakes it for the content.
 
-Reading PDF is the most work of the three. The library splits a page set in several columns into its columns, leaves the page numbers of headers and footers out of the text, joins the line breaks of Korean, Chinese and Japanese text without a space in the middle of a word, and puts right-to-left scripts such as Arabic and Hebrew in order. It reports a scanned document that has no text layer, and as an optional feature a vision model can be asked to describe images and scanned pages.
+## Trying it
 
-A table with merged cells is carried in the same three ways from office and HWP documents: the default, which puts a merged cell's text in its first cell and leaves the cells it covers empty; one that keeps the merge itself as HTML `rowspan` and `colspan`; and one that writes the text in every covered cell, so a single row reads on its own.
+Drop a file on the demo page for [PDF](https://iyulab.github.io/unpdf/), [Office documents](https://iyulab.github.io/undoc/) or [HWP](https://iyulab.github.io/unhwp/) to see the result without installing anything. The file is read inside your browser and goes nowhere else.
 
-The output is chosen by use. Markdown holds headings, lists, tables and inline formatting; plain text holds the words only; JSON holds the whole document structure with its metadata. Images and embedded resources are taken out as files.
-
-## Three principles
-
-<div class="principles">
-<div><b>Structure travels with the text</b>A heading stays a heading, a list stays a list, and a table cell stays in its column. Splitting a document into units of meaning, and knowing which item a number belongs to, both need that structure.</div>
-<div><b>What success means is set per format</b>The defaults of the three libraries differ on purpose. PDF, where partial damage is common, saves what can be saved and counts what was lost. HWP and office documents, whose sections carry the body, do not succeed with a part missing. Neither way produces a document that quietly got shorter.</div>
-<div><b>The same core wherever it is used</b>All three come as a command-line tool, a Rust library, .NET and Python packages, and a WebAssembly package for the browser. The commands and the layout of the output folder are alike too, so the way one is used carries over to the others.</div>
-</div>
-
-## Where it fits
-
-It fits the first stage of turning documents into a search index or the input of a language model. For that use there are cleanup presets in several strengths, and a large document can be handed over one page or section at a time, which bounds memory use. It is also used to take only the tables out as CSV, or only the images as files.
-
-There are limits to know. For PDF the text layer is read, so the text of a scanned document with no text layer needs a vision model attached. The encrypted body of an HWP distribution document is not decrypted. The three libraries have different error-handling defaults, so a program that drives all three should not assume a shared one.
-
-## Getting started
-
-To try it without installing anything, drop a file on a library's playground page. The file is read inside the browser. The three "Try it in the browser" entries in the documentation links are those pages.
-
-The command-line tools come as executables for Windows, Linux and macOS in each repository's releases, or install with one line if Rust is present.
+The command-line tools can be downloaded from the releases of each repository or installed with Rust.
 
 ```
 cargo install unpdf-cli
@@ -114,7 +76,7 @@ cargo install undoc-cli
 cargo install unhwp-cli
 ```
 
-The command that turns one document into Markdown has the same shape for all three. A result folder appears next to the document, holding the Markdown file and a folder of images.
+Give one the name of a document, and a folder with the result appears next to it.
 
 ```
 unpdf contract.pdf
@@ -122,10 +84,10 @@ undoc report.docx
 unhwp notice.hwp
 ```
 
-Inside a program, use the packages below.
+These are the package names for use in programs.
 
 | | Rust | .NET | Python | JavaScript |
 |:---|:---|:---|:---|:---|
 | PDF | `unpdf` | `Unpdf` | `unpdf-markdown` | `@iyulab/unpdf` |
 | Office documents | `undoc` | `Undoc` | `undoc` | `@iyulab/undoc` |
-| HWP documents | `unhwp` | `Unhwp` | `unhwp` | `@iyulab/unhwp` |
+| HWP | `unhwp` | `Unhwp` | `unhwp` | `@iyulab/unhwp` |

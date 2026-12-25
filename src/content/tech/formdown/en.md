@@ -16,13 +16,7 @@ docs:
 related_tech: [lowline, formbase, formology]
 ---
 
-A quote request, a checklist, an application. On paper, a form was a document anyone could change. Moved to a screen, it becomes code. Adding a field or changing a phrase takes a developer, and finding out what the form asks means reading the code.
-
-This technology turns the form back into a document. It adds a syntax for fields to Markdown, a way of writing in which headings and lists are marked with plain characters, so one file reads as text and opens as a form.
-
-## What it solves
-
-This is the whole of a quote request form.
+Say you need a form for requesting a quotation. The company name and e-mail address are required, the serial number should be asked only when the request is about hardware, and the amount should come out of quantity times price. In the syntax we have made, it is written like this.
 
 ```
 # Quote request
@@ -36,23 +30,25 @@ This is the whole of a quote request form.
 @amount: [number compute="quantity * price"]
 ```
 
-After the at sign comes the field's name, in parentheses the words people see, and the asterisk marks a required field. With these seven lines, company and email must be filled in, the serial number appears only when "Equipment" is chosen, and the amount fills itself in from the quantity and the unit price. Headings, explanations and tables go between the fields as ordinary Markdown, and a field can also sit in the middle of a sentence.
+This text is the form on the screen. The word after the at sign is the name of the field, the words in brackets are what people see, and the asterisk means required. Even without knowing the syntax you can read what the form asks.
 
-## What it does well
+A paper form could be changed by anyone. Once moved to a screen a form becomes code, and changing one phrase means waiting for a developer. What it asks and when it hides something can be found out only by reading that code. [formdown](https://github.com/iyulab/formdown) is a syntax and a set of web components meant to turn forms back into text that people can read and change. Headings and explanations are written in Markdown, and only the fields use this syntax.
 
-**The form's rules are written as text too.** When a field shows or hides, when it becomes required, what it is computed from, and the checks on length, range and format are all written next to the field. Nobody has to search code to learn a rule. A computed value reads only numbers, field names and arithmetic, and is never run as code.
+## The rules sit next to the field
 
-**Mistakes in the text are pointed out.** When a line cannot be understood, reading does not stop. It returns a list saying what is wrong, at which line and column, and the correction when it can tell what was meant: for `@due: date` it suggests `@due: [date]`. A condition that names a field the form does not have is reported as well.
+The serial number field carries `visible-if="kind=hw"`, and the amount carries `compute="quantity * price"`. When a field appears, when it is required, how it is calculated and how long or large it may be are all on that field's line. To find out why a form behaves as it does, look at the line.
 
-**A program can edit the form without spoiling the text.** Every field remembers where it was written in the source. One attribute of one field can change while the rest of the text stays exactly as it was. In the other direction, a list of fields held as data can be written out in the same syntax, and reading it back gives the same fields. A form made by a tool or an AI model stays a text that people can read and correct.
+Formulas may contain only numbers, field names and the four operations. They are not run as JavaScript, so that no code can slip in with a form somebody else wrote.
 
-**It fits any screen.** The part that shows the form is a standard web component. It goes in as one tag in React, Vue or Angular, or in a plain HTML page that uses none of them.
+Reading does not stop at a badly written line. Write `@due: date`, and it tells you which character of which line is the problem and suggests `@due: [date]`. It also points out conditions that refer to a field that does not exist. This helps when a language model is asked to write a form, since its mistakes show up at once and the result is a short text that a person can look over.
 
-**Forms are usable by everyone from the start.** An error sentence is tied to its field, so a screen reader reads them together, and the areas people press to choose an option meet the minimum size in the web accessibility guidelines. A long list of choices becomes one that narrows as you type, and a form already answered can be shown again as read-only.
+The part that shows the form is a standard web component, so one tag puts it into React, Vue or plain HTML. Error messages are tied to their fields, and a screen reader reads them together.
 
-## How it works
+## Letting programs edit without spoiling the text
 
-The part to look at in the figure is the list of fields in the middle. That one list, read once from the text, decides the screen, the checks and the shape of the data.
+Keeping a form as text creates a difficulty. People want to edit text, and programs want to edit data. When someone clicks a button to make a field required, the common approach is to read the text into data, change the data, and write the whole text out again. The line breaks, notes and ordering a person had put there are then tidied away to suit the program. Anyone to whom this has happened once will not edit the text by hand again.
+
+To avoid that, reading the text also records from which character to which character each field came. Changing one required mark changes the characters in that place, and not a single other character. In version control you see only the line that was changed. In the other direction, when a program writes out a list of fields it holds as data, reading the text back gives the same fields.
 
 ```mermaid Figure 1. Reading the text gives a list of fields and a list of problems. The screen and the schema come from the fields, and the values entered are checked by the same rules. Fields remember their place in the source, so a program's edit goes back into the text.
 flowchart TD
@@ -67,35 +63,27 @@ flowchart TD
   F -- change one field --> S
 ```
 
-There are three packages. `@formdown/core` is the engine that reads the text and produces HTML and a schema, `@formdown/ui` is the web component that shows the form, and `@formdown/editor` puts the text and the form side by side. With the engine alone, a server without a screen can get a form's schema and check values.
+The one list of fields read from the text determines the screen, the checks on input and the shape of the data. A server without a screen can check values with the same text, which leaves less room for the rules on the screen and the server to drift apart.
 
-### Where a form written as text leads
+## Who owns the value of a hidden field?
 
-Because the form is text and its fields are data, the same file serves the next step as it is. [Input screens that learn as they are used](/en/technology/lowline/), which suggest values from past records, read this text, and which fields take suggestions is written in it too, as `suggest:role=judged`. An [engine](https://github.com/iyulab/Formbase) that keeps filled forms as typed data and builds tables from them reads it as well. It also connects with a [design method](/en/technology/formology/) that carries the words and relationships of the work through into the system.
+Fields that hide under a condition raise a question without a single answer. Someone chooses "hardware", types a serial number, then changes their mind and chooses "software". The serial number field is gone, but its value is still there. Should it be deleted?
 
-## Three principles
+Deleting looks tidy, but a person who clicked the wrong option by accident and went back has lost what they typed. Keeping it means that a value nobody can see is quietly stored, and there will be a software request with a hardware serial number on it. Which is right depends on the business, and a form cannot decide it. formdown does not delete the value. It passes on whether the field was visible, and the program receiving it decides what to store.
 
-<div class="principles">
-<div><b>The text is the original</b>A form is one readable text. The screen and the schema come from it.</div>
-<div><b>Problems are shown</b>Reading never fails. A line it does not understand is listed with its place and the reason. Write one field to a line.</div>
-<div><b>Values belong to the program</b>The value of a hidden field is not erased. The program, told whether the field was visible, decides what to store.</div>
-</div>
+For a similar reason it neither stores nor sends anything. A file field only hands the chosen file to the program. In exchange, one form can be used in several places. [The form that suggests answers from past records](/en/technology/lowline/) and [the engine that keeps records and makes tables](/en/technology/formbase/) both read the same text.
 
-## Where it fits
+When showing a form written by somebody else, switch on `body-html="escape"`, which shows any HTML in the text as plain characters. It is not the default, and it is easy to forget.
 
-It fits where forms change often: site checklists and intake forms whose owners edit the wording and the fields themselves, forms kept under version control with the text around them, and surveys or applications placed inside a document. When an AI model drafts a form, the result is a short text that a person can skim and correct.
+## Trying it
 
-There are limits to know. This technology draws and checks the form; storing or sending the values is the program's job, and a file field only hands the chosen files over. When showing a form someone else wrote, turn on the setting that shows HTML in the body as plain characters (`body-html="escape"`). It is still before 1.0 and some things change between versions, so read the changelog before upgrading.
-
-## Getting started
-
-You can write a form in the [demo](https://formdown.dev/demo) without installing anything. For a project, add the web component.
+The [demo](https://formdown.dev/demo) lets you write a form without installing anything. For a project, add the web component.
 
 ```
 npm install @formdown/ui
 ```
 
-Put the text in `content` and the form appears. `validate()` checks the values by the rules written on each field and shows a sentence under the ones with a problem; `data` holds the values entered, by name.
+Give it the text and the form appears. `validate()` checks the values against the rules written next to each field.
 
 ```
 import '@formdown/ui';
@@ -111,4 +99,4 @@ function save() {
 }
 ```
 
-Validation sentences are in English by default. Pass your own through `form.messages`; Korean ones come with `@formdown/core/messages/ko`.
+Messages are in English by default, and Korean ones are in `@formdown/core/messages/ko`. It has not reached 1.0, so it is worth reading the change log before moving to a new version.

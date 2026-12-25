@@ -16,71 +16,37 @@ approved: 2026-12-18
 related_tech: [legateai]
 ---
 
-Travel abroad and the wall sockets change from country to country. Nobody buys a new laptop for that. You plug in an adapter and carry on with the same one.
+Suppose you add document summaries to an internal system and choose one company's language model for it. Half a year later another company has a better and cheaper one. One customer is not allowed to send documents outside and wants a model on its own server. The way of calling them, the settings they accept and the form their errors take are all different, so the summary feature gets rewritten twice.
 
-Language models have different sockets too. Each company has its own way of being called, its own list of settings it accepts and its own way of reporting errors. This technology is the adapter in between. The application keeps the same code and picks the model by name, whether that model is in the cloud or on a computer in the office.
+[IronHive](https://github.com/iyulab/ironhive) is a .NET framework we have published to go in between. The application speaks in one way, and a name decides which model it reaches. Models from OpenAI, Anthropic and Google can be called, and for Ollama, LM Studio or vLLM running on your own computer or server, an address is enough.
 
-## What it solves
+It also handles dividing work among several models. One can write a draft and another check it, several can be asked the same question and their answers collected, or one that receives requests can pass them to the right specialist. A person's approval can be required on the way, and work that runs in sequence can pick up from where it stopped.
 
-An application built around one model has to be rebuilt to change it. A better model, a lower bill, data that may not leave the building: each runs into the same wall. And when a job grows until several agents share it, the order of work and the handling of failures have to be written by hand.
+## Keeping only what they share is not much use
 
-It takes both off the application: calling models, and coordinating agents.
+The simplest way to call many companies' models in one way is to keep only what all of them can do: text in, text out. That makes them easy to swap, and leaves what each is good at unused. Expose everything instead, and the application is tied to one model again.
 
-## What it does well
+Between the two, settings gave the most trouble. The value that controls how freely a model answers is a good example. Many models accept it, but some of those that reason at length reject the whole request if it is present. Whoever wrote the application changed only the model's name, and suddenly there are no answers.
 
-**Failures come back sorted by kind.** An input over the model's limit, a rate limit that clears if you wait, and a billing problem that does not clear by waiting arrive as different exceptions. Code can tell "shorten and retry" from "wait and retry" without parsing error text. An answer that had started streaming and then broke off is reported as an exception too, not passed off as a normal end.
+IronHive leaves out values the model does not accept, and records in the response, as a warning, that it did so. Doing it silently would be easier. But someone trying to find out why the answers are different from before would have no way of knowing that their setting never arrived.
 
-**It returns usage as a breakdown.** Beside the input and output totals it carries the tokens read from cache, written to cache and spent on reasoning, as far as the provider reports them. These are the parts each company prices differently, so an application can work out the cost again itself.
+## The same failure, different remedies
 
-**It fits the .NET standards.** A registered model is offered as the `IChatClient` and `IEmbeddingGenerator` of Microsoft.Extensions.AI, so it plugs into code written against those interfaces. Runs that combine several agents can be traced with OpenTelemetry.
+Calls to a model fail often, and what to do depends on why. If the text was too long, it has to be shortened and sent again. If there were too many calls in a short time, wait and send the same thing. If the budget is used up, waiting is no help and a person has to step in.
 
-**The problems of local servers are solved in advance.** When `localhost` resolves to an IPv6 address first, it still connects at once to a local server that listens on IPv4 only. With a limit set on how long a response may stay silent, a slow answer after a long prompt can be told apart from a dead connection. When a model on an OpenAI-compatible server rejects the requested reasoning effort or response format, the request is adjusted and sent again, and the response carries a warning that says what was changed.
+The trouble is that each company says this in its own way. The same error number can mean "wait" in one place and "payment required" in another. Every application ends up with code that picks apart error messages, and breaks when the wording changes. IronHive sorts these failures into kinds, so that an application can tell "shorten and retry" from "wait and retry" from "call someone".
 
-## How it works
+The hardest failure to notice is an answer that breaks off. Long answers arrive a little at a time. If the connection drops halfway, what has arrived so far is still there, and if it happens to end at a full stop, it looks complete. A contract summary is then missing its last two clauses. So an answer that never received its end signal is not passed off as finished but reported as an exception.
 
-What to notice in the figure below is that the application never touches a model directly.
+Models on your own computer call for one more distinction. With a long document it can take minutes for the first word to appear. From outside there is no telling whether the model is reading or dead. What can be done at present is to set a limit on how long it may stay silent, and how long that should be depends on the machine and the length of the document.
 
-```mermaid Figure 1. The application talks to an agent, and the name written in the agent decides which model is called.
-flowchart LR
-  A([App]) --> B[Agent<br/>name, model]
-  B --> D[OpenAI]
-  B --> E[Anthropic]
-  B --> F[Google]
-  B --> G[Local or<br/>compatible server]
-```
+## What "interchangeable" does not cover
 
-Each source of models is registered under a name. An agent bundles that name with a model, instructions and the tools it may use. Change the name and the model, and the same agent works with another one. A server that speaks the same protocol as OpenAI, such as Ollama, LM Studio or vLLM, needs only its address.
+That a model can be changed without touching the code does not mean the results will be the same. Instructions polished for one model may be read quite differently by another, and models differ in when they decide to use a tool. What IronHive evens out is the form of the exchange. After changing models you still have to check the answers against questions from your own work, and a framework cannot do that for you. To help with the checking, it reports usage in detail and lets runs be traced with OpenTelemetry.
 
-Tools are written as .NET methods or brought in from MCP servers and OpenAPI specifications. When the model asks for a tool, the framework runs it, returns the result and carries on until there is an answer.
+There is a similar limit when several agents are combined. Let agents pass work to each other and they may hand it back and forth forever. In the style where branching work is drawn as a graph, a graph with a loop in it is refused when it is built, so that it is known to finish without having to be run. Work that needs repetition is put together in other ways, which set a number of rounds or a condition for stopping. Finishing, though, is not the same as arriving at a good answer. We do not yet know of a structure that guarantees the second.
 
-## Six ways to coordinate agents
-
-| Pattern | How the work flows |
-|---|---|
-| Sequential | Each agent picks up the result of the one before |
-| Parallel | Several agents do the same job at once and the results are collected |
-| Handoff | The agent in charge passes the job to a better-suited one |
-| Group chat | Agents speak in turn until a chosen condition is met |
-| Hub and spoke | A central agent hands out the work and combines the results |
-| Graph | The work branches on conditions and joins again |
-
-A person's approval can be required before a given agent acts. In a sequential run that saves its progress, work stopped by a refusal can be approved later and continues without repeating the finished steps.
-
-## Three principles
-
-<div class="principles">
-<div><b>It runs without the cloud</b>The design is local-first. With the model on your own computer or an in-house server, the same code works where there is no internet connection and where data may not leave.</div>
-<div><b>The framework deals with fussy models</b>Some models refuse a whole request over one common setting. The framework leaves out sampling values that a model does not accept and says so in a warning on the response. It also turns each company's "input too long" error into a single exception type.</div>
-<div><b>A graph always ends</b>A graph with a loop in it is refused when it is built. Work that has to repeat belongs to hub-and-spoke or group chat, where a number of rounds or a stopping condition is set.</div>
-</div>
-
-## Where to use it
-
-It suits business systems written in .NET that are gaining AI features, above all where nobody wants to be tied to one model company or where everything must stay in-house. Retries, time limits and stand-in models are added as parts wrapped around an agent. A local model can answer, for example, when the cloud model does not respond.
-
-Reading and searching documents is deliberately left out of this package. [FileFlux](https://github.com/iyulab/FileFlux) and [FluxIndex](https://github.com/iyulab/FluxIndex), from the same family, do that.
-
-## Getting started
+## Trying it
 
 Add two packages to a console project on .NET 10 or later.
 
@@ -89,7 +55,7 @@ dotnet add package IronHive.Core
 dotnet add package IronHive.Providers.OpenAI.Compatible
 ```
 
-This code talks to an OpenAI-compatible server on your own computer. Replace the address and the model name with yours.
+This code talks to a server on your own computer. Replace the address and the model name with yours.
 
 ```
 using IronHive.Abstractions;
@@ -115,4 +81,4 @@ foreach (var text in reply.Message?.Content.OfType<TextMessageContent>() ?? [])
     Console.WriteLine(text.Value);
 ```
 
-To move to a cloud model, add and register that company's package and change `cfg.Provider` and `cfg.Model`. The framework is still before 1.0, so a new version may require changes to your code; the repository's changelog lists them.
+To move to a cloud model, add and register that company's package and change `cfg.Provider` and `cfg.Model`. Models are also available as `IChatClient`, the standard AI interface of .NET, for code that expects it. It has not reached 1.0.

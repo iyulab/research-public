@@ -16,15 +16,7 @@ docs:
 related_tech: [formdown, eyu, formology]
 ---
 
-Building a business system usually starts with drawing the tables. Which columns there are, which of them are numbers, which must be filled in: all of it is settled before the first record is taken. Yet before the work begins, nobody knows everything that will need asking. A few months later a column is added, the table is altered, and the records gathered until then have to be moved into the new shape.
-
-This technology turns the order around. Whatever arrives, whether typed on a screen or sent by another system, is stored as it came, and a table is made from the originals when one is needed. If the table is not right, decide again and make it again.
-
-## What it solves
-
-When the table comes first, a record that does not fit it has nowhere to go. It is refused, or it goes in with a plausible default in place of what it said. The second is worse, because **nobody ever discovers a wrong value, while an empty one can still be filled in**.
-
-Say three orders arrive like this.
+Three orders have come in.
 
 ```
 { "customer": "Hanbit", "total": 42 }
@@ -32,23 +24,15 @@ Say three orders arrive like this.
 { "customer": "Hanbit", "total": 18, "due": "2026-12-30" }
 ```
 
-All three are stored as they are. Say that `customer` is text and `total` is an integer, and there is a table. "To be agreed" is not an integer, so that one cell is empty, and which field of which record could not be read, and why, is kept beside it. Add `due` as a date later, and when the table is made again the due date of the third record, already received, appears in it. Nothing was thrown away, so it can be brought back.
+The amount of the second is not a number. A system whose amount column holds numbers will refuse to store this order, or, following a rule somebody once wrote, turn the amount into 0 and store that. The third order has a due date, which the first two lacked. If nobody made a column for it, it is thrown away.
 
-## What it does well
+Business systems usually begin with the table. Only after deciding which columns there are and which hold numbers do they accept a first record. But before the work starts, nobody knows everything that will need asking. [Formbase](https://github.com/iyulab/Formbase), which we have published, turns the order around: it keeps whatever comes in just as it came, and makes the table when one is needed.
 
-**It takes records before anything is decided.** A kind of record it has never seen needs no registration. When it answers that a record is stored, the record is kept, whether or not there is a table.
+## A table is something you can make again
 
-**A changed column needs no migration.** The table is a result that can be made again from the originals at any time. Add a column or change its type, and the records are read again in the new shape from the first one on. When only new records have arrived, only those are read.
+All three orders are stored as they arrived. Tell it later that `customer` is text and `total` is an integer, and at that point a table appears. The second amount cannot be read as an integer, so that cell stays empty, and a separate note says which field of which record could not be read and why.
 
-**Corrections leave a history.** Correcting or withdrawing a record adds a new record; it overwrites nothing. The table shows the latest content, and the originals keep every version.
-
-**A number can be traced to its records.** It answers questions that group, count, sum and filter, and returns the records behind a count along with it. Parts that repeat, like the items of one order, become rows of their own table and can be counted separately.
-
-**When it cannot answer, it does not hand over an empty table.** No table yet, a table that has fallen behind new records, and a store that cannot be reached are three different answers. If some records could not be put in the table, it says how many.
-
-## How it works
-
-The part to look at in the figure is the arrow between the originals and the table. It runs one way. There is no path that changes the originals by editing the table; the table always comes from the originals.
+When the due date becomes important a few months on, you add `due` as a date and make the table again, and the due date of the third order shows up. It was not thrown away on arrival, so it can be recovered. There is no separate job of moving old data into a new shape. Reading the originals again from the start gives the new table. If only new records have been added, only those are read.
 
 ```mermaid Figure 1. Records are first stored as originals. Once the columns are decided, the table is made from them, and what could not be read is kept aside with the reason. Decide the columns again, and the table is made again from the same originals.
 flowchart TD
@@ -61,33 +45,33 @@ flowchart TD
   S -. decide again .-> D
 ```
 
-People decide the columns. With a language model connected, names and types for columns nobody has decided can be proposed from the stored records. The model cannot change a column a person decided, and without a model everything else works the same.
+The way from originals to table runs in one direction. Changing the table does not change the originals. A correction, too, is added as a new record, and the table shows the latest one, so everything that was there before the correction is still there. An accountant does the same: a wrong line in the ledger is not erased, and a line that corrects it is added.
 
-A table whose shape keeps changing needs a store that can take the change. So we also built a store where tables and columns can be created and altered while it runs, and published it under the name MorphDB. It runs on PostgreSQL and keeps the names people use apart from the names inside the database, so renaming moves no data. Rules such as required values and links between tables are enforced by the database itself. The store can also be used on its own.
+## When the shape of the table keeps changing
 
-## Three principles
+To add columns often and rename them, the database holding the table has to put up with it. In an ordinary database, changing the shape of a table is a delicate operation. So we built a separate store on top of PostgreSQL that can create and change tables and columns while it is running, and published it as [MorphDB](https://github.com/iyulab/MorphDB). It keeps the names people use apart from the names inside the database, so a renaming moves no data. Rules such as required values and links between tables are enforced by PostgreSQL itself.
 
-<div class="principles">
-<div><b>The originals are the reference</b>The table is a result that can be made again. Records received are added to, not edited or erased.</div>
-<div><b>What is unknown stays empty</b>A value that could not be read is not filled with a default. It is left empty, and the reason is kept.</div>
-<div><b>Undecided is a normal state</b>A record whose columns are not all decided is not an error. It is simply not decided yet.</div>
-</div>
+To start small you can do without it and keep everything in one SQLite file.
 
-## Where to use it
+## The several meanings of empty
 
-It suits inspections and intake whose questions change often, material that arrives from several places in slightly different shapes, and records that have to be gathered before anyone knows what will be analysed. It can be built into a .NET program or run as a service called over HTTP. Start small with everything in one file (SQLite), and build on PostgreSQL and the store above when it grows. Forms made as [input screens written as text](/en/technology/formdown/) can be taken in as well, and any setting that could not be carried over is named.
+What took the most care in this design is the empty cell. When an amount is empty in the table, there may be several reasons. Perhaps nobody entered it. Perhaps somebody did, and it could not be read as a number. Perhaps a new record has come in and the table has not been made again yet. To someone adding up the orders these are three different stories. Leave out the second order without a word and show a total of 60, and the person who receives that number does not know an order is missing.
 
-There are limits to know. It does not draw input screens. Nor does it find out how records of different kinds relate to each other. Run as a service, its first settings keep everything in memory, lost on restart, and set no access key; settle both before real use. It is still before 1.0, and some things change between versions. Both technologies are under the Apache-2.0 licence.
+So the answers come with their state. If some records could not be put into the table, it says how many. If the table is behind the originals, it says that. If no table has been made, it says there is no table and does not return an empty result. Ask for a total, and it also returns which records made up the sum, so that a strange number can be followed back to the originals.
 
-## Getting started
+Keeping all the originals lets you put off a decision. It does not make the decision go away. Whether an order still under negotiation should be left out of the total or treated as a state of its own has to be settled by someone who knows the business. A language model can suggest names and types for fields nobody has defined, but it cannot change what people have defined. What is different is when the decision is made. It no longer has to be made before the first record arrives. It can wait until such an order has really turned up, and if it was the wrong decision, you can start again from the originals.
 
-Start the service so that only your own computer can reach it.
+Because the originals keep piling up, this takes more storage. Formbase does not draw input screens. For those you can use [forms written as text](/en/technology/formdown/) or anything else.
+
+## Trying it
+
+Start the service so that it is open only to your own computer.
 
 ```
 docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.42.1
 ```
 
-From another terminal, send a record, decide the columns, make the table and read it.
+From another terminal, send a record, define the fields, make the table and read it.
 
 ```
 H='Content-Type: application/json'; B=http://127.0.0.1:8080
@@ -104,4 +88,4 @@ curl -X POST $B/formtypes/orders/projection
 curl "$B/formtypes/orders/records?filter=customer:ada&orderBy=-total"
 ```
 
-The first call sends a record before any column is decided. Make the last call before the table exists and, in place of an empty result, the answer says there is no table yet and names the request that makes one. To build it into a .NET program, start with the `Formbase.Core` and `Formbase.DependencyInjection` packages.
+The first request is sent before any field is defined. With the initial settings the data are held in memory and vanish on restart, and there is no access key, so both need to be set before real use. For a .NET program, start with the packages `Formbase.Core` and `Formbase.DependencyInjection`. It has not reached 1.0.

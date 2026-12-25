@@ -16,31 +16,23 @@ docs:
 related_tech: [formology, formbase, fluxindex, legateai]
 ---
 
-The staff list has "Kim Minji". The mailing list has "Minji Kim". The reviewer field of a work order says "M. Kim". A person looks at the three records and soon sees one person. To a computer they are three lines of different text.
+The staff directory has "김민지". The mailing list has "Minji Kim". The reviewer field of a work order says "Kim Minji". A person who sees the three takes them for one and the same. To a computer they are three different strings.
 
-Before anyone can ask an AI about the company's work, those three lines have to be joined. Answering "which jobs did Minji Kim review?" takes knowing who is who and what is connected to what. This technology gives that sorting to a language model, and makes the model attach its grounds to everything it says.
+Before you can ask an AI to find every job Kim Minji reviewed, the three have to be connected. Sorting out who is who and what is linked to what is something language models do rather well. But when they are wrong they are plausibly wrong. They invent a relationship, or merge two people who share a name, in the same confident tone as ever. Once a false link is in, every answer built on it is false.
 
-## What it solves
+[Eyu](https://github.com/iyulab/Eyu) is a .NET library we have published to help with this work. The name is the Korean word for "reason". Whatever the model says, it has to name the records it is relying on, and a statement that cannot name any is not accepted.
 
-Language models are good at drawing things and relations out of records. The trouble is that they are wrong in a plausible way. A relation that does not exist, or two people of the same name merged into one, looks just as confident as a right answer. Once such a relation is in, every answer built on it is wrong too.
+## Counting before asking the model
 
-So the model's answer is taken **as a proposal, not as a conclusion**. A proposal says which records it was drawn from, and a person can open those records and check. A claim without grounds has no place in the form of the answer.
+Most of the work of recognizing the same person can be done without a model, by comparing the fields of two records and counting what matches. What matches makes a difference. That both say "Seoul" is poor evidence, because many people live in Seoul. The same telephone number is another matter, since two different people hardly ever share one by chance.
 
-## What it does well
+Put as arithmetic, the weight of the evidence is the probability that a field matches when the two are the same person, divided by the probability that it matches by accident when they are not. Work this out for every field, combine the results, and a single number says how likely it is that two records belong to one person. The method has been used to link census and medical records since the 1960s.
 
-**If the model invents its grounds, the whole answer is sent back.** An answer that cites even one record it was never given is refused entirely, because if one was invented the others cannot be trusted either. Measured with a real model on records from two fields and on Korean company profiles, every record cited was one that had been handed over. This check sees that the grounds exist. Whether they say what the claim says is for a person to judge.
+On Febrl, a public data set of invented people, grouping records of the same person this way reached an accuracy (B-cubed F1) between 0.99 and 1.00. Without identity numbers and dates of birth it was still above 0.99. Counting is not enough where everyone describes the same thing differently, as with product names or long descriptions. Only pairs like those are passed on to a model or a person.
 
-**It tells you what it left out.** A proposal with a missing name, or one that contradicts a rule already set, is left out, and what was left out and why comes back as a list. Nothing disappears silently.
+## The gate for the model's answers
 
-**It can recognize the same person without a model.** It counts how rarely fields such as name, phone number and city agree by chance, and works out whether two records are the same. On Febrl, public data made of synthetic person records, the accuracy of grouping records of the same person (B-cubed F1) was 0.99–1.00. It stayed above 0.99 with ID numbers and birth dates left out. Only the pairs that counting cannot settle go to a model or a person.
-
-**It reads which kinds belong under which.** It finds relations such as "a hydraulic press is a kind of press" in text and proposes them. On the 1,799 samples of the LLMs4OL 2026 test set, a public task, precision was 0.92 and recall 0.79. That was measured with an openly available model you can host yourself (qwen3.8-27b), with no examples or instructions tuned to the task.
-
-**What people have decided always wins.** The model cannot change kinds and relations that are already declared. It fills only the places nobody has decided.
-
-## How it works
-
-The part to look at in the figure is the check in the middle. The model's answer has to pass it to become a proposal, and proposals are then sorted by how confident they are.
+The model is given the records with numbers attached. Every time it says that these two are the same person, or that this person reviewed that job, it has to write down the numbers of the records it relied on. If the answer contains even one number that was never handed over, the whole answer is sent back. If one source was made up, the rest cannot be trusted either.
 
 ```mermaid Figure 1. Records are first compared by counting, and what that cannot settle is put to the model. The model's answer becomes a proposal only after its grounds are checked.
 flowchart TD
@@ -54,35 +46,25 @@ flowchart TD
   S --> A([Apply · human review · draft])
 ```
 
-It is called Eyu, from the Korean word for "reason": it writes down why the data is shaped the way it is. It is a library for .NET programs, and its code is public.
+An answer that gets through is still a proposal and not a conclusion. How certain it must be to be applied directly, and when a person should look, is up to the program using it. There is no default threshold for the confidence a model assigns to itself, because whether a model's 90% really is 90% cannot be known until it has been checked against your own data. What people have already decided, the model cannot change, and proposals that were dropped come back in a list with the reasons.
 
-The caller hands the records over. The library does not reach into other systems to fetch them, does not store the results, and never applies a proposal itself. How much confidence is enough to apply one, and how much calls for a person, is set by whoever uses it. The confidence a model gives itself is not to be trusted as it stands, so there is no default; you set it against your own records.
+It can also read off which kinds of things fall under which, such as "a hydraulic press is a kind of press". On the 1,799 test items of LLMs4OL 2026, a public task, its precision was 0.92 and its recall 0.79. That was with an open model you can host yourself (qwen3.8-27b) and no examples tailored to the task.
 
-Things found earlier can be handed back on the next call, and new records are then checked against them first. Results can be exported as OWL, the web standard for writing down knowledge, with grounds and confidence included.
+## Having a source and having the right source
 
-## Three principles
+What the gate checks is that the records named as evidence exist. It does not check that they support the claim. The model may point to work order 17 and say that Kim Minji approved it, and when you open number 17 it says "reviewed". A machine can catch an invented number. A mismatch like this shows only to someone who reads for meaning. A second model could be asked to check, but it can make the same kind of mistake. For now, what we have done is make it easy for a person to open the record.
 
-<div class="principles">
-<div><b>Nothing without grounds</b>Every claim points to records that were handed over. If it cannot, it does not become a claim.</div>
-<div><b>What is decided comes first</b>Kinds and relations that people declared stay as they are. Only the empty places are proposed.</div>
-<div><b>It proposes and does not apply</b>Whether to accept is up to the program using it, and to people.</div>
-</div>
+Extracting set relationships from sentences is still uneven. On a public task it scored above the baseline for films (0.35 against 0.28) and far below it for sports (0.22 against 0.50). There is no figure yet for accuracy on real business records marked by people. Ask twice about the same records and the answer may differ. So it is meant for making a first draft of what is known, on the understanding that people turn the draft into knowledge.
 
-## Where to use it
+We are also building the other side, which hands this knowledge to an AI. It passes on only facts that carry a source, and when it finds no answer it says where it got stuck. The code is public under the name [saem](https://github.com/iyulab/saem). It is an early implementation and has only been run on made-up data.
 
-It suits joining customer, employee or equipment records scattered over several systems, and drawing the things and relations of a business out of documents and tables as a first draft of the knowledge an AI will consult. Asking whether a newcomer is already registered works without a model. A connection for reading [records that were stored first](/en/technology/formbase/) is provided too. How people can work out beforehand what things a business deals with is the subject of [system design that keeps the context of the work](/en/technology/formology/).
-
-We are also building the layer that hands an AI only facts with their sources, out of knowledge arranged this way. It is designed to say where it stopped when it cannot find an answer, and its [code is public](https://github.com/iyulab/saem) under the name saem. It is an early implementation: it has run only on made-up data, and there is no release to install.
-
-Some limits are worth knowing. The same records asked about twice can get different answers, so proposals are meant to be reviewed. Data worded in many ways, such as product names or long text, is hard to settle by counting, and most of it goes to the model. On a public task of drawing declared relations out of sentences, it scored above the baseline for movies (0.35 against 0.28) and below it for sport (0.22 against 0.50). There is no accuracy figure yet, scored by people, on real business records. It is still before 1.0, under the MIT licence.
-
-## Getting started
+## Trying it
 
 ```
 dotnet add package Eyu.Core --version 0.25.2
 ```
 
-This asks, without a model, whether one new record belongs to someone already known.
+This example asks, without a model, whether a new record belongs to someone already known.
 
 ```
 using Eyu.Core.Linkage;
@@ -107,4 +89,4 @@ foreach (var c in analysis.KnownCandidates.OrderByDescending(c => c.LogLikelihoo
     Console.WriteLine($"{c.RecordId} ~ {c.KnownEntityKey}: {c.Classification}");
 ```
 
-`c-1`, with the same name, phone number and city, comes out as the same person (`Match`). `c-3`, which shares only the city, and `c-4`, which shares only the name, remain as pairs for a person to look at (`GrayZone`), and `c-2`, which shares nothing, is left out. An example with a model that also proposes relations is in the README.
+`c-1`, with the same name, telephone number and city, comes out as the same person. `c-4`, which shares only the name, and `c-3`, which shares only the city, are left as pairs for a person to look at. `c-2` has nothing in common and drops out. The README has an example with a model attached. The library has not reached 1.0.
