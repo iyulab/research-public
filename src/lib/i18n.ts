@@ -12,7 +12,7 @@ export type AreaId = (typeof AREAS)[number]["id"];
 
 export const T = {
   ko: {
-    site: "iyulab Research",
+    site: "iyulab Research", homeTitle: "이유랩 연구 — iyulab Research",
     nav: ["연구", "영역", "특허", "기술"],
     heroEyebrow: "iyulab Research",
     hero: "제품에 담기 전에, 깊이 검증합니다",
@@ -28,13 +28,13 @@ export const T = {
     retractH: "이 글은 철회되었습니다", retractKeep: "아래 본문은 기록으로 남겨 둡니다.",
     ptH: "특허", ptP: "이유랩이 등록한 특허입니다. 명칭을 누르면 특허 공보 원문(KIPRIS)이 열립니다.", ptCols: ["발명의 명칭", "등록번호", "등록일", "영역"], ptEmpty: "아직 공개한 특허가 없습니다", ptJoint: "공동 출원:",
     techH: "공개 기술", techP: "이유랩이 개발해 공개한 기술입니다.", named: "이유랩이 개발해 공개한 기술입니다. 이름은", namedEnd: " 입니다.", repo: "리포지토리", date: "날짜", start: "시작하기", publicRepo: "공개 리포지토리",
-    areaH: "연구 영역", inArea: "이 영역의 연구",
+    areaH: "연구 영역", areaP: "이유랩이 연구하는 영역입니다. 영역마다 연구 해설과 공개 기술, 특허를 모았습니다.", count: (n: number, p: number) => [n && `글 ${n}`, p && `특허 ${p}`].filter(Boolean).join(" · "), inArea: "이 영역의 연구",
     footL: "© 2026 iyulab · 본문 CC BY 4.0 · 코드 MIT", footR: "iyulab.com", footGh: "GitHub",
     preview: "미리보기 — 공개 승인 전",
     langName: "한국어",
   },
   en: {
-    site: "iyulab Research",
+    site: "iyulab Research", homeTitle: "iyulab Research",
     nav: ["Research", "Areas", "Patents", "Technology"],
     heroEyebrow: "iyulab Research",
     hero: "Verified in depth before it goes into a product",
@@ -50,7 +50,7 @@ export const T = {
     retractH: "This article has been retracted", retractKeep: "The text below is kept for the record.",
     ptH: "Patents", ptP: "Patents registered by iyulab. Each title opens the patent record with an English translation (Google Patents).", ptCols: ["Title", "Registration", "Date", "Area"], ptEmpty: "No patents published yet", ptJoint: "Joint applicant:",
     techH: "Technology", techP: "Technology developed and released by iyulab.", named: "Developed and released by iyulab under the name", namedEnd: ".", repo: "Repository", date: "Date", start: "Getting started", publicRepo: "Public repository",
-    areaH: "Research areas", inArea: "Research in this area",
+    areaH: "Research areas", areaP: "The areas iyulab works in. Each gathers its research, released technology and patents.", count: (n: number, p: number) => [n && `${n} ${n === 1 ? "article" : "articles"}`, p && `${p} ${p === 1 ? "patent" : "patents"}`].filter(Boolean).join(" · "), inArea: "Research in this area",
     footL: "© 2026 iyulab · Text CC BY 4.0 · Code MIT", footR: "iyulab.com", footGh: "GitHub",
     preview: "Preview — not yet approved for publication",
     langName: "English",

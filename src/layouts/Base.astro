@@ -2,6 +2,7 @@
 import "../styles/site.css";
 import { T, url, type Lang } from "../lib/i18n";
 import { PREVIEW } from "../lib/data";
+import { shareImage } from "../lib/covers";
 
 interface Props {
   lang: Lang;
@@ -11,13 +12,27 @@ interface Props {
   nav?: number; // index of the active main-nav item
   alternate?: boolean; // whether the other language has this page
   fallback?: string; // language-neutral path the language switch opens when the other language lacks this page
-  image?: { src: string; width: number; height: number }; // raster image for link previews
+  image?: { src: string; width: number; height: number }; // raster image for link previews; the site's own picture when absent
+  list?: { name: string; path: string }[]; // set on a page that lists others: the pages it lists
 }
-const { lang, title, description, path, nav = -1, alternate = true, fallback = "/", image } = Astro.props;
+const { lang, title, description, path, nav = -1, alternate = true, fallback = "/", list } = Astro.props;
+const image = Astro.props.image ?? (await shareImage("site"));
 const t = T[lang];
 const other: Lang = lang === "ko" ? "en" : "ko";
-const fullTitle = title ? `${title} — ${t.site}` : t.site;
+const fullTitle = title ? `${title} — ${t.site}` : t.homeTitle;
 const canonical = new URL(url(lang, path), Astro.site).href;
+const abs = (p: string) => new URL(url(lang, p), Astro.site).href;
+const org = { "@type": "Organization", "@id": "https://iyulab.com/#organization", name: "iyulab", alternateName: "이유랩", url: "https://iyulab.com", logo: new URL("/brand/apple-touch-icon.png", Astro.site).href, sameAs: ["https://github.com/iyulab"] };
+const site = { "@type": "WebSite", "@id": `${abs("/")}#website`, name: t.site, url: abs("/"), inLanguage: lang, publisher: { "@id": org["@id"] } };
+// A listing page describes itself as a collection and says where it stands under the home page.
+const trail = [{ name: t.site, path: "/" }, ...(path.startsWith("/areas/") && path !== "/areas/" ? [{ name: t.areaH, path: "/areas/" }] : []), { name: title ?? t.site, path }];
+const ld = !list ? null : { "@context": "https://schema.org", "@graph": path === "/" ? [org, site] : [
+  { "@type": "CollectionPage", "@id": canonical, url: canonical, name: title, description, inLanguage: lang, image: new URL(image.src, Astro.site).href,
+    isPartOf: { "@id": site["@id"] }, publisher: { "@id": org["@id"] },
+    ...(list.length > 0 && { mainEntity: { "@type": "ItemList", itemListElement: list.map((i, k) => ({ "@type": "ListItem", position: k + 1, name: i.name, url: new URL(i.path, Astro.site).href })) } }) },
+  { "@type": "BreadcrumbList", itemListElement: trail.map((i, k) => ({ "@type": "ListItem", position: k + 1, name: i.name, item: abs(i.path) })) },
+  site, org,
+] };
 const navPaths = ["/", "/areas/", "/patents/", "/technology/"];
 ---
 <!doctype html>
@@ -30,9 +45,9 @@ const navPaths = ["/", "/areas/", "/patents/", "/technology/"];
     <link rel="canonical" href={canonical} />
     {alternate && <link rel="alternate" hreflang={other} href={new URL(url(other, path), Astro.site).href} />}
     <link rel="alternate" hreflang={lang} href={canonical} />
-    <meta property="og:title" content={title ?? t.site} />
+    <meta property="og:title" content={title ?? t.homeTitle} />
     {description && <meta property="og:description" content={description} />}
-    <meta property="og:type" content={title ? "article" : "website"} />
+    <meta property="og:type" content={list ? "website" : "article"} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === "ko" ? "ko_KR" : "en_US"} />
     {alternate && <meta property="og:locale:alternate" content={lang === "ko" ? "en_US" : "ko_KR"} />}
@@ -46,6 +61,7 @@ const navPaths = ["/", "/areas/", "/patents/", "/technology/"];
     <link rel="icon" href="/brand/iyulab-icon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/brand/iyulab-icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
     <slot name="head" />
   </head>
   <body>

@@ -572,7 +572,26 @@ def fluxindex() -> str:
     return svg("".join(out))
 
 
+def site() -> str:
+    """The site itself: records on the left, the measured curve they add up to, and the level it is held against."""
+    r = random.Random(3)
+    out = []
+    for c in range(12):
+        for k in range(14):
+            x, y = 130 + c * 44, 170 + k * 44
+            col = NAVY if r.random() < 0.72 else SOFT
+            out.append(f'<rect x="{x}" y="{y}" width="26" height="26" fill="{col}"/>')
+    out.append(f'<line x1="740" y1="300" x2="1470" y2="300" stroke="{OCHRE}" stroke-width="10"/>')
+    pts = [(760 + i * 62, 730 - 470 * (1 - math.exp(-i / 3.2)) + r.uniform(-16, 16)) for i in range(12)]
+    out.append('<polyline points="' + " ".join(f"{x:.0f},{y:.0f}" for x, y in pts) + f'" fill="none" stroke="{INK}" stroke-width="6"/>')
+    for x, y in pts:
+        out.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{NAVY if y < 300 else RUST}"/>')
+    out.append(f'<line x1="740" y1="770" x2="1470" y2="770" stroke="{INK}" stroke-width="5"/>')
+    return svg("".join(out))
+
+
 COVERS = {
+    "site": site,
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
     "code-list-replacement": code_list_replacement,

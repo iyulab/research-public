@@ -14,10 +14,12 @@ const pts = await patents();
 const live = await liveAreas();
 const a = AREAS.find((x) => x.id === area);
 const areaItems = all.filter((i) => i.area === area);
+// Pages of this site only: a row that opens a repository or a record elsewhere is not one.
+const listed = (items: typeof all) => items.filter((i) => !i.external).map((i) => ({ name: i.title, path: i.href }));
 const areaPts = pts.filter((p) => p.data.area === area);
 ---
 {view === "area" && a && (
-  <Base lang={lang} title={a[lang][0]} description={a[lang][1]} path={`/areas/${a.id}/`} nav={1}>
+  <Base lang={lang} title={a[lang][0]} description={a[lang][1]} path={`/areas/${a.id}/`} nav={1} list={listed(areaItems)}>
     <div class="wrap">
       <div class="page-h"><div class="eyebrow">{t.areaH}</div><h1>{a[lang][0]}</h1><p>{a[lang][1]}</p></div>
       {areaItems.length > 0 && <><div class="section-h"><h2>{t.inArea}</h2></div><RowList lang={lang} items={areaItems} /></>}
@@ -26,15 +28,15 @@ const areaPts = pts.filter((p) => p.data.area === area);
   </Base>
 )}
 {view === "areas" && (
-  <Base lang={lang} title={t.areaH} path="/areas/" nav={1}>
+  <Base lang={lang} title={t.areaH} description={t.areaP} path="/areas/" nav={1} list={live.map((x) => ({ name: x[lang][0], path: url(lang, `/areas/${x.id}/`) }))}>
     <div class="wrap">
-      <div class="page-h"><div class="eyebrow">{t.areas}</div><h1>{t.areaH}</h1></div>
+      <div class="page-h"><div class="eyebrow">{t.areas}</div><h1>{t.areaH}</h1><p>{t.areaP}</p></div>
       <div class="areas">{live.map((x) => <a class="area" href={url(lang, `/areas/${x.id}/`)}><h3>{x[lang][0]}</h3><p>{x[lang][1]}</p></a>)}</div>
     </div>
   </Base>
 )}
 {view === "patents" && (
-  <Base lang={lang} title={t.ptH} description={t.ptP} path="/patents/" nav={2}>
+  <Base lang={lang} title={t.ptH} description={t.ptP} path="/patents/" nav={2} list={[]}>
     <div class="wrap">
       <div class="page-h"><div class="eyebrow">{t.t.patent}</div><h1>{t.ptH}</h1><p>{t.ptP}</p></div>
       {pts.length ? <PatentTable lang={lang} items={pts} /> : <div class="empty"><h3>{t.ptEmpty}</h3></div>}
@@ -42,7 +44,7 @@ const areaPts = pts.filter((p) => p.data.area === area);
   </Base>
 )}
 {view === "technology" && (
-  <Base lang={lang} title={t.techH} description={t.techP} path="/technology/" nav={3}>
+  <Base lang={lang} title={t.techH} description={t.techP} path="/technology/" nav={3} list={listed(all.filter((i) => i.group === "tech"))}>
     <div class="wrap">
       <div class="page-h"><div class="eyebrow">{t.t.tech}</div><h1>{t.techH}</h1><p>{t.techP}</p></div>
       <Overview lang={lang} />

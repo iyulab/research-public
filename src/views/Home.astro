@@ -11,9 +11,9 @@ const items = await rows(lang);
 const featured = (await research(lang)).find((e) => e.data.has_page);
 const pts = await patents();
 const areaCount = (id: string) => items.filter((i) => i.area === id).length;
-const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area === id).length;
+const areaPatents = (id: string) => pts.filter((p) => p.data.area === id).length;
 ---
-<Base lang={lang} path="/" nav={0} description={t.heroP}>
+<Base lang={lang} path="/" nav={0} description={t.heroP} list={[]}>
   <section class="hero"><div class="wrap">
     <div class="eyebrow">{t.heroEyebrow}</div>
     <h1>{t.hero}</h1>
@@ -51,9 +51,9 @@ const areaTotal = (id: string) => areaCount(id) + pts.filter((p) => p.data.area 
     </div>
     <div class="section-h"><h2>{t.areas}</h2></div>
     <div class="areas">
-      {AREAS.filter((a) => areaTotal(a.id) > 0).map((a) => (
+      {AREAS.filter((a) => areaCount(a.id) + areaPatents(a.id) > 0).map((a) => (
         <a class="area" href={url(lang, `/areas/${a.id}/`)}>
-          <div class="cnt">{areaTotal(a.id)}</div><h3>{a[lang][0]}</h3><p>{a[lang][1]}</p>
+          <div class="cnt">{t.count(areaCount(a.id), areaPatents(a.id))}</div><h3>{a[lang][0]}</h3><p>{a[lang][1]}</p>
         </a>
       ))}
     </div>
