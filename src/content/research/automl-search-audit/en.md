@@ -1,8 +1,8 @@
 ---
 slug: automl-search-audit
 lang: en
-title: "Counting the discarded attempts: what became of 38 design changes to an AutoML search"
-summary: "We counted every design change tried on one tool that picks prediction models by itself, including the ones thrown away. Of 38, 21 were rejected and 9 adopted. With the adopted settings switched on together, 15 of 23 tables never used in design got better and 1 got worse."
+title: "We changed the design 38 times, and counted the changes we threw away"
+summary: "While building a tool that picks prediction models by itself, we tried 38 design changes. We went back through the records to see what became of each. Twenty-one were dropped and nine kept, and only three of those nine went straight in by meeting a bar set beforehand."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-25
@@ -34,110 +34,58 @@ bibtex: |
   }
 ---
 
-A cook reworks a stew. They add the tofu first, turn down the heat, change the stock, and each time let sixteen regulars taste it. Then they say: "I made nine changes and it got better."
+Give some tools a table of last year's sales and they will build a model that predicts next month's. There are many ways to predict and each has many settings, so within a fixed time the tool tries a range of them and picks what fits best. This is called automated machine learning, or AutoML. We make and publish one such tool, [MLoop](https://github.com/iyulab/MLoop).
 
-That sentence leaves things out. How many changes were tried to keep nine? Was the bar for keeping one set beforehand, or after tasting? And would a guest who walks in for the first time like it too?
+How good the result is depends heavily on what the tool tries first and how it spends its time, so we kept changing that part while we developed it: which method to start with, how many pieces to split the data into for each trial, when to give up on a poor candidate. After each change we compared the new version with the old one on a set of public tables, kept the change if it looked better, and undid it if not.
 
-People who improve software do the same thing every day, and the attempts they throw away are seldom written down. This study takes one tool of our own and counts all of them.
+Usually only the changes that were kept get talked about. We reread the whole record, including what had been undone. In 29 benchmark reports and 72 development logs we found 38 design changes. We had dropped 21, kept 9 and left 8 undecided.
 
-## In one sentence
+## How the nine got in
 
-Of 38 design changes tried on the search of an AutoML tool, **21 were rejected, 9 adopted and 8 held.** Three of the nine went in directly because a criterion written down beforehand was met. With the adopted settings switched on together, **15 of 23 tables that no design decision had used got better, 7 were equal and 1 got worse.** The experiment does not say which setting did it.
+The idea was to write down beforehand how much better a change had to be. Rereading the record, we found that three of the nine had gone straight in by meeting such a bar. When the same records were classified a second time, it was two.
 
-## What AutoML is
+Of the other six, four were kept for reasons other than meeting a bar, and two were kept after an unclear result led us to measure further. Going from five pieces of data to three was one of those two. Fewer pieces make each trial shorter, so more candidates can be tried, but each score is less precise. Measured five times on each of 16 tables, the change was better on 6, equal on 7 and worse on 3. By our own bar that was "no conclusion". So we measured five more times. With all ten together it was better on 6 and worse on none, and we kept it.
 
-AutoML tools take a table, try many learning methods and settings by themselves, and pick the prediction model that fits best. The part that decides what to try, in what order and for how long is the **search**. This study looks back at the search of iyulab's open-source tool [MLoop](https://github.com/iyulab/MLoop).
+Measuring again when the picture is unclear is natural. But we decided to do it after seeing the result, and the record does not tell us whether the 21 dropped changes were given the same chance. Choosing this way makes it easy for lucky changes to survive.
 
-Each change was compared with the version before it on up to 16 public tables, with 60 seconds of training and 3 to 5 different splits of the data.
+## Does it hold on tables it has never seen?
 
-## How they were counted
+There was another worry. Nearly all the comparisons used the same 16 tables. It is like revising your study method thirty-eight times against one workbook: the method you end up with may suit only that workbook.
 
-We read 29 benchmark reports and 72 development logs in full, and counted each change that had been compared with a baseline as one **candidate**. For each we recorded what became of it, by which path it was adopted, and whether the criterion was written before the result. Language models read the records and assigned the labels; a second rating, made without sight of the first, agreed on the outcome of 35 of 38. Both were made by models of the same family, so this is not independent evidence that the labels are right.
+So we put together tables that had never been used to choose a design. We took the seven kept changes that can still be switched off, switched them all off at once, and compared the two versions on 23 of those tables. With the changes on, the tool was better on 15, equal on 7 and worse on 1. Running the very same program twice on 16 tables gives about 2 better and 1 worse, so this is clearly more than chance variation. Because all seven were switched together, we do not know which of them made the difference.
 
-The figure shows the three questions the study asks.
+We compared the tool with others in the same way, this time on 25 tables with 60 seconds each.
 
-```declart Figure 1. Three questions for checking whether a change was really an improvement.
-kind = "flow"
-
-[[items]]
-label = "How many were tried?"
-
-[[items]]
-label = "Was the bar set first?"
-emphasis = "primary"
-
-[[items]]
-label = "Does it hold on new data?"
-```
-
-## Result 1 — a little over half were thrown away
-
-| | Meaning | Count |
-|---|---|---|
-| Rejected | No benefit was shown | 21 |
-| Adopted | 3 by rule · 2 after a further step · 4 by stated judgement | 9 |
-| Held | Kept as a diagnostic, deferred, or not settled by the records | 8 |
-
-The rejected share is 55%, with a 95% interval of 40–70%. The candidates share tables and people, so the real uncertainty is larger, and we do not say that most changes fail. "Rejected" does not mean shown to be harmful, either. It means that no benefit was shown.
-
-The adopted side is more telling. Three of nine went in directly on a written criterion that was met; the second rating found two. The rest went in after more runs were added in view of the first result, or on a judgement with stated reasons.
-
-## Result 2 — the same numbers, read differently
-
-Sometimes four of five comparisons come out identical and only one differs. The mean difference then equals its own uncertainty (the standard error) **exactly, every time**, however large or small the difference is. Such a table sits right on the line between "equal" and "different", and until now the computer's rounding had been deciding which.
-
-We varied only two things: how to count such tables, and how strict to be with so few repeats.
-
-| Tables on the line count as | "Clearly" means | Harmful changes |
-|---|---|---|
-| Different | 2 standard errors | **4** |
-| Different | A value adjusted for the few repeats | 2 |
-| Equal | 2 standard errors | 2 |
-| Equal | A value adjusted for the few repeats | **0** |
-
-Not one measurement changed. So the report gives no number of harmful changes, and the code now counts such tables as equal.
-
-## Result 3 — on tables that played no part in the choices
-
-Choosing 38 times on the same 16 tables may simply fit those tables. So we set aside tables that no design decision had used. How to filter the tables and how to read the results were fixed before the runs.
-
-**The adopted settings, on and off.** We put back, all at once, the seven adopted candidates that can be switched in the current code, and compared on with off on 23 tables.
-
-```mermaid Figure 2. Tables on which the settings switched on were better than, equal to, or worse than switched off (23 in all).
-xychart-beta
-  x-axis ["Better", "Equal", "Worse"]
-  y-axis "Tables" 0 --> 16
-  bar [15, 7, 1]
-```
-
-By the rule fixed beforehand, the settings together were ahead. For comparison, two runs of identical code on 16 tables gave 2 · 13 · 1. At the stricter reading, 5 of the 23 were clearly better and none clearly worse.
-
-**Against other tools.** On 25 tables, with the same splits and the same 60 seconds:
-
-| Compared with | Better | Equal | Worse |
+| Compared with | MLoop better | Equal | MLoop worse |
 |---|---|---|---|
+| XGBoost (default settings) | 20 | 2 | 3 |
+| LightGBM (default settings) | 17 | 5 | 3 |
 | FLAML | 6 | 7 | 12 |
-| FLAML without gradient boosting | 12 | 7 | 6 |
-| LightGBM, library defaults | 17 | 5 | 3 |
-| XGBoost, library defaults | 20 | 2 | 3 |
 
-The search was ahead of two boosting libraries at their default settings on most tables, and behind FLAML, whose approach it follows. At the stricter reading, 20 of the 25 tables do not separate it from FLAML; of the five that do, FLAML leads 3 to 2. The table shows how far it has come.
+XGBoost and LightGBM are widely used learning libraries, left here at their default settings. FLAML is the AutoML tool whose approach to searching we follow, and it is still ahead. Counting only the tables with a clear difference, its lead shrinks to 3 against 2, and on the other 20 it is hard to call either one better. That gives us no grounds to say we are ahead.
 
-## How far this goes
+## Four the same, one different
 
-- **It is a retrospective audit, not a preregistered study.** For only two candidates could the version history confirm that the criterion came before the result.
-- **It is evidence from one implementation, one time budget and one team.** It says nothing about other AutoML tools. How the 16 development tables were picked was not recorded, and for 16 candidates the raw results no longer exist.
-- **It is not an independent evaluation.** The organization that made the tool looked back at its own work.
+While recounting, we found a problem in the way we had been judging.
 
-## What it means
+To compare two settings on a table, we measure five times, dividing the data differently each time. We average the five differences and set the average against the amount it could wobble by chance, the standard error. If the average difference is smaller, we call the two equal; if it is larger, one of them is better.
 
-- **Count the discarded attempts, or you cannot weigh the ones you kept.** The adopted changes alone do not show how selective the process was.
-- **The rule for judging matters as much as the result.** The same measurements gave zero harmful changes, or four.
-- **We changed how we work.** A criterion is saved on its own before the run that tests it, every result records the versions of everything compared, and a set of tables is kept apart from design decisions.
+When a search runs against the clock, two settings often arrive at exactly the same model. Four of the five differences may then be zero and only one not. Call that one d. The average is d/5. Work out the standard error and it is also d/5. However small or large d is, the two are always identical. Such a table lies exactly on the line between "equal" and "different", and which side it fell on was being decided by how the computer rounded the last decimal place. In a comparison of 16 tables, as many as 5 were like this.
 
-## Going deeper
+We also looked at how strict the bar was. A difference of more than two standard errors is commonly taken as clear. That "two" is right when there are many measurements. With only five it should be 2.78 to be equally strict, and with three, 4.30.
 
-The report lists all 38 candidates and the source of every table. The archive holds both ratings, the surviving results, and a script that recounts the numbers in the report.
+We then set a rule for how many worse tables make a change "harmful" and counted the 38. The number depends on how these two points are settled. Count the tables on the line as different and use two, and there are 4. Count them as equal and use the stricter value, and there are none. The measurements are the same; only the conclusion moves. So the report gives no number of harmful changes. The 21 we dropped were not shown to be harmful, either. They were not shown to help.
 
-- Technical report: Jung, Kim, Lee, Yoon (2026). *What became of 38 design changes to one AutoML search: a retrospective audit.* Technical report, iyulab. DOI [10.5281/zenodo.25606462](https://doi.org/10.5281/zenodo.25606462)
-- Tool and comparison harness: [MLoop](https://github.com/iyulab/MLoop)
+## Two that could be checked
+
+What we regret most is the order of things. For most of the changes the development logs say that the bar was set first. In the version history, only 2 of the 38 can be confirmed: the bar really was saved before the result. For the rest, bar and result were saved together. We have no reason to think the logs are untrue, but nobody except us has any way to check.
+
+That makes our count of the 38 an audit of past work, with no plan fixed in advance. It covers one team, one tool and a limit of 60 seconds, and the people who built the tool did the looking. How the first 16 tables were chosen was never recorded. For 16 of the 38 changes the original measurements are gone, and we relied on the numbers written in the reports of the time. Whether other AutoML tools would also drop about half of their changes, these data cannot say.
+
+The reading and classifying was done by a language model. Asked to do it again without seeing the first round, it reached the same outcome for 35 of the 38. Both rounds used models of the same family, so this shows consistency, not correctness. That is why we published the classifications, the surviving measurements and a script to recount them along with the report.
+
+Since then, we save a file containing nothing but the bar before we run the experiment. It takes a few minutes, and next time someone else will be able to check the order.
+
+---
+
+The original is the technical report [*What became of 38 design changes to one AutoML search: a retrospective audit*](https://doi.org/10.5281/zenodo.25606462) (Jung, Kim, Lee, Yoon, 2026). It lists all 38 changes and the source of every table. The comparison program is in the [MLoop repository](https://github.com/iyulab/MLoop).

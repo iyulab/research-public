@@ -1,8 +1,8 @@
 ---
 slug: code-list-replacement
 lang: en
-title: "Does a precision promise hold while codes are replaced over several months?"
-summary: "We measured the precision promise of a system that answers only when confident on 230,000 US medical device reports, over six months in which old and new codes were mixed. The average stayed near the promise, but on records whose code was new it promised 0.936 and delivered 0.808."
+title: "Six months of changing codes: how often was the automatic classifier right?"
+summary: "From autumn 2020 the patient problem codes in US medical device reports were replaced over six months. We ran an automatic classifier over the reports from that period. Its overall accuracy hardly moved, but it was often wrong on reports that carried a new code."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-25
@@ -34,106 +34,68 @@ bibtex: |
   }
 ---
 
-A waiter guesses what the regulars will order. They speak up only when sure, and more than nine times out of ten they are right. Then the restaurant changes its menu, and decides to serve the old one alongside the new one for six months.
+When a medical device goes wrong in the United States, its manufacturer files a report with the Food and Drug Administration (FDA). The report carries a code for what happened to the patient: 1735 for a bacterial infection, 2252 for peritonitis. There is a code for nothing happening, too. For years one of them was 2199, "No Consequences Or Impact To Patient".
 
-Six months later the waiter's average has hardly moved. Split the guests in two, though, and the picture changes. With guests who ordered from the old menu the waiter did better than they had claimed; with guests who ordered from the new one they were badly wrong. Only the average of the two looked fine.
+In September 2020 the codes began to change. Seventeen of the common ones, 2199 among them, were on their way out, and new ones such as 4582, "No Clinical Signs, Symptoms or Conditions", came in. It did not happen in a day. Until the following March, some reports carried old codes and others new ones.
 
-The codes used to classify records at work are replaced this way more often than overnight. This study took a real replacement, in the medical device reports of the US Food and Drug Administration (FDA), and measured what happened to the promise of an automatic classifier along the way.
+What happens in those six months to a program that fills in such codes automatically? It has learned from past records, and past records contain almost none of the new codes. We measured it on 230,000 public reports.
 
-## In one sentence
+## A program that answers only when it is sure
 
-Over six months of replacement, the promise "at least this share of my answers will be right" **did not break on average by the size fixed in advance (0.05)**: 0.929 promised, 0.926 delivered. But **on records whose code was new, the system promised 0.936 and delivered 0.808.** Look only at the average, and the errors on exactly those new codes stay out of sight.
+The program is [Gil](https://github.com/iyulab/gil), which we built and published. It looks at records people have already dealt with and suggests a code for a new one, but it does not answer every time. By working through past records again in order, it finds how similar a record has to be for about nine answers in ten to be right, and it speaks up only above that threshold. Each answer comes with an expected accuracy. An answer marked 0.93 is a promise that about ninety-three out of a hundred answers like it will be right.
 
-## Why measure again
+The promise is only good while new records resemble old ones, and a change of codes undermines that. In [an earlier study](/en/research/code-list-revision/) of two code lists that were renumbered overnight, promises of 0.94 and 0.87 turned into 0.44 and 0.007 just after the change. So our hypothesis was that the promise would break here as well. We would call it broken if it exceeded the real accuracy by 0.05, and we wrote that down and fixed it before seeing any result.
 
-An earlier study looked at [codes renumbered in a single day](/en/research/code-list-revision/), and saw the promise break badly: 0.94 and 0.87 promised, 0.44 and 0.007 delivered over the first 1,000 records. The question left open was what happens when old and new codes are mixed for months.
+## The hypothesis was wrong
 
-This time three hypotheses and their lines were fixed before any result was seen (a preregistration).
+Between mid-November 2020 and early March 2021, when the new codes were in full use, the program answered 21,446 of 40,421 reports. It promised 0.929 on average and was right 0.926 of the time. The difference was not 0.05. It was not even 0.01.
 
-| Hypothesis | Line fixed in advance |
-|---|---|
-| H1. Memory carried across the replacement breaks the promise | During the switch the promise exceeds the precision by 0.05 or more, and by clearly more than at dates without a replacement |
-| H2. Memory started afresh afterwards keeps it | In every range with at least 100 answers, the upper end of the precision interval is at least the promise − 0.02 |
-| H3. A monitor notices without being told | It signals between the start and 30 days after the end, and at most once in the 12 months before |
+Had we stopped there, the conclusion would have been that gradual change is harmless. Then we divided the answered reports by the code they were eventually settled with.
 
-## How it was tested
+| Settled code | Share answered | Promised accuracy | Actual accuracy |
+|---|---|---|---|
+| New | 0.340 | 0.936 | 0.808 |
+| Old | 0.728 | 0.930 | 0.973 |
+| Not part of the change | 0.582 | 0.917 | 0.967 |
 
-The sample is 8% of the reports that carry exactly one patient problem code: 233,806 records from September 2019 to August 2021. Seventeen codes that had held 77% of reports in the year before gave way to six new ones.
+On reports with a new code the program fell short of its promise by 0.128. On the rest it did better than promised, by enough to hide the shortfall in the total. The new-code reports took 27.5% of the answers and produced 71.7% of the wrong ones.
 
-Notice in the figure that the replacement has two parts. In the mix, new codes are still rare; from the switch on, they exceed 10% of reports.
+Early on it was worse. In the first 76 days the program answered 193 new-code reports and got 13 right, while the expected accuracy attached to those answers averaged 0.951. Rare codes are often answered wrongly at any time, so the change of codes is not to blame for all of it. To someone relying on the answers, that makes little difference.
 
-```declart Figure 1. The four segments. Old and new codes were in use together in the middle two.
-kind = "flow"
+Why not simply stop the program from answering these? Because at the moment it answers, nobody knows that the report will end up with a new code. The table above can only be drawn once the right codes are in.
 
-[[items]]
-label = "Memory: from 2019-09, 100,755"
+## The alarm did go off
 
-[[items]]
-label = "Mix: from 2020-09, 23,454"
-emphasis = "primary"
+We also ran a monitor that raises an alarm when fewer than seventy-five of the last hundred answers were right. In the earlier study, where the codes changed overnight, it had needed 54 and 163 records.
 
-[[items]]
-label = "Switch: from 2020-11, 40,421"
-emphasis = "primary"
+This time it went off 154 days after the change began, with seventy-four right answers. One more and it would have stayed silent. Through the first 76 days, when the new codes were being answered worst, it said nothing. The likely reason is that new codes were still rare, so mistakes on them were only a few in any hundred.
 
-[[items]]
-label = "After: from 2021-03, 69,176"
-```
+A copy of the program that threw away its old memory once the change was over mostly kept its promise. Over its first 1,000 records, though, it promised 0.991 and delivered 0.966. Clearing the memory did not make it honest at once.
 
-The system measured is a published release, 0.10.0, of iyulab's open-source record keeper [Gil](https://github.com/iyulab/gil). It replays settled records in order, picks thresholds that meet a target precision of 0.9, and picks them again as records accumulate. All arms are the same system; they differ only in **the memory they start with**. The same arms were run at two dates with no replacement, as controls.
+## How far to trust a difference of 0.002
 
-## Result 1 — the average stayed near the promise
+The 95% confidence interval around that 0.002 runs from −0.001 to +0.006. It is narrow because it rests on more than twenty thousand answers, and it seems to leave no room for a break of 0.05.
 
-| Arm | Segment | Answered | Precision | Promise | Gap (95% interval) |
-|---|---|---|---|---|---|
-| Carried | Mix | 13,646 | 0.958 | 0.953 | −0.005 [−0.008, −0.002] |
-| Carried | Switch | 21,446 | 0.926 | 0.929 | **+0.002** [−0.001, +0.006] |
-| Carried | After | 41,980 | 0.975 | 0.969 | −0.006 [−0.008, −0.005] |
-| Fresh | Switch | 21,535 | 0.953 | 0.951 | −0.002 [−0.005, +0.001] |
+But the calculation assumes that the reports have nothing to do with each other, and they do. One manufacturer may file hundreds of similar reports about the same product. Get one of them right and the others tend to follow; get one wrong and they go wrong together. So instead of resampling single reports we resampled whole manufacturers. The interval widened to −0.026 to +0.063, and the 0.05 we had fixed at the start now lies inside it. There were 192 manufacturers with an answer, but a few of them dominate, and the information they carry is about what 6.5 manufacturers of equal size would give.
 
-The gap is the promise minus the precision. H1 was not supported. That does not mean a gradual replacement is safe. One manufacturer tends to file many similar reports at once. When whole manufacturers are resampled instead of single records, the interval widens to −0.026 to +0.063, and 0.05 lies inside it. **A break of the size fixed in advance was not observed, but it is not ruled out.**
+What we can say, then, is that a break of 0.05 was not observed in these data. They are not enough to say that the promise holds. The large shortfall on new codes in the first 76 days, on the other hand, survives the same treatment.
 
-## Result 2 — the new codes were hidden behind the average
+The table by code comes with a condition of its own. That split was not among the hypotheses; we found it while looking at the results. A difference found this way may have caught our eye by chance, and it needs to be stated as a hypothesis and measured again on other data.
 
-Split the answers given during the switch by the code each record was later settled with, and another picture appears.
+## Where we broke our own rule
 
-| Settled code | Records | Answer rate | Precision | Promise |
-|---|---|---|---|---|
-| New | 17,344 | 0.340 | **0.808** | **0.936** |
-| Old | 14,516 | 0.728 | 0.973 | 0.930 |
-| Other | 8,561 | 0.582 | 0.967 | 0.917 |
+The document we fixed before the experiment said that no input would contain the correct code or its name. It also said that if any such condition failed, no result table would be published.
 
-Answers on new-code records were 27.5% of all answers and 71.7% of all errors. On the other records the system did better than it promised, and that made up for the errors in the average.
+When we counted, 6.0% of the reports had the name of the correct code in the narrative of the event. The people who wrote them were just describing what happened, but by the letter of the document the condition had failed. The author took its purpose to be keeping the value of the code field out of the input, and published the tables. That reading was written down after the first run had started but before any output was read, and it was accepted after the main tables had been made. Leaving those reports out raises the difference to 0.010 and changes none of the three verdicts. It does not mean the condition was met, and a reader who disagrees with the reading is right to discount the tables accordingly.
 
-The early weeks are starker. In the 76 days of the mix, the carried memory answered 193 new-code records and got **13 right** (0.067). The fresh memory answered 163 and realized 0.853.
+The program and the test come from the same organization, and this was a single change of codes. We also assumed that the right answer comes back immediately. At work it may take weeks, or only the answers someone doubted get corrected, and then both the thresholds and the monitor have less to go on.
 
-This split was not a hypothesis; it was found by dividing the results. Rare codes are answered poorly even without a replacement, so the 0.067 cannot all be blamed on it. And at the moment of answering, nobody knows that a record will be settled with a new code, so a rule such as "don't answer new codes" is no simple fix.
+## What remains when the average holds
 
-## Result 3 — fresh memory kept its promise, and the monitor was late
+Statisticians separate two kinds of guarantee: one that holds on average, and one that holds within any group you care to pick out. The second is known to be impossible to meet exactly in every case with a finite amount of data. There are methods that keep a promise within groups named in advance. The group that failed here is defined by the right answer itself, so those methods cannot be applied as they are.
 
-- **Fresh memory met its line (H2).** Over its first 1,000 records, however, it promised 0.991 and delivered 0.966. A new memory, too, thinks a little too well of itself at first.
-- **The monitor met its line (H3).** It signals when fewer than 75 of the last 100 answers are right. It signalled once, 154 days after the replacement began, and not in the 18 months before.
+What can be done today is to keep separate books. While codes are changing, put the accuracy on reports settled with a new code next to the overall figure, and at least the mistakes will not disappear into the average. Whether there is a way to notice before answering, we do not know yet.
 
-That one signal came at 74 right answers; one more and it would have stayed silent. It was quiet for the first 76 days, when the new codes were answered worst. In the earlier study, where the codes changed overnight, it took 54 and 163 records. When codes change gradually, a monitor that watches the average is late as well.
+---
 
-## How far this goes
-
-The report records where it did not keep its own rules, and so do we.
-
-- **One validity condition is not met as registered.** It said that no input contains the name of the correct code. In 6.0% of the records the narrative did. The registration also said that no result table is published if a condition fails. The author read the condition as "no value of the code field reaches the input", published the tables, and states in the report when and in what order that was decided. Leaving those records out gives the same three verdicts, but does not turn the condition into one that was met.
-- **It is one replacement, one data source and one system.** Every correct code was assumed to come back at once.
-- **It is not an independent evaluation.** The same organization made the system and the study. The registration was fixed in the organization's private repository, so its time cannot be checked from outside.
-
-## What it means
-
-- **During a replacement, compare promise and precision code by code.** A single average hides the errors on new codes.
-- **A slow replacement can be harder to notice.** Nothing collapses, and the place where it goes wrong stays hidden.
-- **"Did not cross the line" is not "no problem".** When records come from a few sources, a large count is not certainty.
-
-## Going deeper
-
-The report also has the results of six other yearly revisions, the tables without the records that contain a code's name, and the list of departures from the registered plan. The reproduction bundle holds the hash of every downloaded file and a script that runs all steps with one command. The FDA has since replaced some files, so a few of the secondary streams can no longer be rebuilt exactly from what is on offer today.
-
-- Technical report: Jung (2026). *Does a stated precision hold while a code list is replaced over several months? A preregistered measurement on public medical device reports.* Technical report, iyulab. DOI [10.5281/zenodo.25600763](https://doi.org/10.5281/zenodo.25600763)
-- Runner: [gil-replication](https://github.com/iyulab/gil-replication)
-- Record keeper: [Gil](https://github.com/iyulab/gil)
+The original is the technical report [*Does a stated precision hold while a code list is replaced over several months?*](https://doi.org/10.5281/zenodo.25600763) (Jung, 2026). It also covers six other yearly revisions and comes with the scripts needed to reproduce the results. The tool used to run them is [gil-replication](https://github.com/iyulab/gil-replication). The FDA has since replaced some of its files, so a few of the secondary data sets can no longer be rebuilt exactly.
