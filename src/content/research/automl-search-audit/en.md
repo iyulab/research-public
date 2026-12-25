@@ -7,6 +7,7 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-25
 updated: 2026-12-25
+approved: 2026-12-25
 areas: [automl]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
