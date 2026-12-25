@@ -27,6 +27,10 @@ A person sees at once whether two parts overlap. A computer has to compare every
 
 An old trick cuts this down. Hold one part still, press the other against it and slide it all the way round. Trace where one point of the moving part goes, and you get a shape. From now on, if that point is inside the shape the parts overlap, if it is outside they do not, and if it is on the line they are just touching. A complicated comparison of two polygons has become a question about the position of one point. The shape is called the no-fit polygon.
 
+```figure Figure 1. The dashed line is the no-fit polygon. Drag the part round it, then move it to either side of the line.
+nofit
+```
+
 Work it out beforehand, and the places where parts touch without overlapping can be read off directly. In a good layout the parts are up against each other, so it is enough to look for places along that line.
 
 ## The order decides the layout
@@ -37,7 +41,7 @@ So the program does not look at all of them but works its way towards good ones.
 
 A search like this rolls dice, and with bad luck it can run for a long time and end up worse than the quick method. That is hard to accept for someone who has waited ten minutes. On flat surfaces, therefore, the quick result is worked out first, and if the search places fewer parts or uses more length than that, its result is not returned.
 
-```mermaid Figure 1. A request is checked first. A search strategy changes the order and orientation of the parts to find layouts and returns the best one found within the time limit. That layout is no worse than the baseline filled from the bottom left.
+```mermaid Figure 2. A request is checked first. A search strategy changes the order and orientation of the parts to find layouts and returns the best one found within the time limit. That layout is no worse than the baseline filled from the bottom left.
 flowchart TD
   Q([Shapes, boundary, settings]) --> V[Check the request]
   V -- request not accepted --> E([Refusal: a reason code])

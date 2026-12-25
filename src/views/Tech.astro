@@ -125,4 +125,6 @@ const ld = {
     }), { rootMargin: "-80px 0px -70% 0px" });
     links.forEach((l) => { const el = document.getElementById(l.dataset.toc!); if (el) obs.observe(el); });
   }
+  // The code for movable figures is fetched only by a page that has one.
+  if (document.querySelector("[data-figure]")) import("../lib/figures-live.mjs");
 </script>

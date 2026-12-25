@@ -183,4 +183,6 @@ const kindLabel = (k: string) => ({
     b.textContent = b.dataset.done ?? "";
     setTimeout(() => (b.textContent = label), 1600);
   }));
+  // The code for movable figures is fetched only by a page that has one.
+  if (document.querySelector("[data-figure]")) import("../lib/figures-live.mjs");
 </script>

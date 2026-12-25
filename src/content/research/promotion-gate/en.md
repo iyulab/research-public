@@ -55,10 +55,9 @@ Version 0.1.0 of our rule opens the gate when a cautious estimate of the agreeme
 
 Getting through once does not mean staying through. At the first disagreement the agent goes back to asking. Over the long run it handles 1.25% of its decisions alone, and about 25 in every 10,000 decisions are wrong ones made that way. The gate leaks, but it closes again soon. Whether that is acceptable depends on the work being handed over.
 
-<figure>
-<img src="/figures/promotion-gate/recheck-probability.svg" alt="Figure 1. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0." width="830" height="716" loading="lazy">
-<figcaption>Figure 1. Probability of being placed alone within 10,000 decisions against true agreement, per rule (Figure 1 of the report). Source: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.</figcaption>
-</figure>
+```figure Figure 1. Probability of passing the gate at least once within 10,000 decisions. Drag the point to change the agreement. Agents to the left of the bar should not pass. The values are the simulated ones in the report, so 0.80 differs slightly from the computed 0.3866 in the text. Data: Jung, Kim, Lee, Yoon (2026), CC BY 4.0.
+gate
+```
 
 ## Two answers to which rule is fastest
 

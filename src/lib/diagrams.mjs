@@ -1,9 +1,12 @@
 // Turns ```declart and ```mermaid fences into figures: inline SVG drawn at build time, a light and
 // a dark copy switched by CSS. The reader's browser runs no diagram code, so a figure is there
 // without scripts and on paper too.
+// A ```figure fence names a figure of figures.mjs in its body; figures-live.mjs adds the handles.
 // The rest of the fence's info string is the caption: ```declart 그림 2. …
 import { renderDetailed, render, describe } from "@iyulab/declart";
 import mermaidApi from "mermaid";
+import { renderToSvgString } from "@iyulab/u-scene";
+import { open } from "./figures.mjs";
 
 // The Mermaid diagram types in use. Another type fails the build by name until it is added here.
 await mermaidApi.preload({ types: ["flowchart", "xychart"], themes: ["base"] });
@@ -74,13 +77,20 @@ function declart(source, caption, file) {
   return figure(`dg-declart dg-${kind}`, inner, caption);
 }
 
+/** The first state of a figure the reader can move. Its colors are CSS variables, so one copy serves both schemes. */
+function movable(source, caption, file) {
+  const name = source.trim(), f = open(name, /(^|[\\/])en(\.md$|[\\/])/.test(file) ? "en" : "ko");
+  return `<figure class="diagram dg-scene" data-figure="${esc(name)}">${renderToSvgString(f.scene(f.first))}` +
+    `<div class="fig-read">${esc(f.read(f.first))}</div><figcaption>${esc(caption)}</figcaption></figure>`;
+}
+
 /** Sätteri mdast plugin (Astro 7's default Markdown processor). */
 export const diagrams = {
   name: "iyulab-diagrams",
   code(node, ctx) {
-    if (node.lang !== "declart" && node.lang !== "mermaid") return;
+    const draw = { declart, mermaid, figure: movable }[node.lang];
+    if (!draw) return;
     const caption = (node.meta || "").trim();
-    const draw = node.lang === "declart" ? declart : mermaid;
     const value = draw(node.value, caption, ctx?.file?.path ?? "");
     ctx.replaceNode(node, { type: "html", value });
   },

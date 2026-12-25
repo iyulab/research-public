@@ -61,6 +61,10 @@ Had we stopped there, the conclusion would have been that gradual change is harm
 
 On reports with a new code the program fell short of its promise by 0.128. On the rest it did better than promised, by enough to hide the shortfall in the total. The new-code reports took 27.5% of the answers and produced 71.7% of the wrong ones.
 
+```figure Figure 1. A calculation that keeps each group at the accuracy in the table and changes only the share of new codes. Drag the point to see how sound the overall average looks while new codes are rare. Only the 27.5% point was observed.
+hidden
+```
+
 Early on it was worse. In the first 76 days the program answered 193 new-code reports and got 13 right, while the expected accuracy attached to those answers averaged 0.951. Rare codes are often answered wrongly at any time, so the change of codes is not to blame for all of it. To someone relying on the answers, that makes little difference.
 
 Why not simply stop the program from answering these? Because at the moment it answers, nobody knows that the report will end up with a new code. The table above can only be drawn once the right codes are in.

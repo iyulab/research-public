@@ -73,6 +73,10 @@ To compare two settings on a table, we measure five times, dividing the data dif
 
 When a search runs against the clock, two settings often arrive at exactly the same model. Four of the five differences may then be zero and only one not. Call that one d. The average is d/5. Work out the standard error and it is also d/5. However small or large d is, the two are always identical. Such a table lies exactly on the line between "equal" and "different", and which side it fell on was being decided by how the computer rounded the last decimal place. In a comparison of 16 tables, as many as 5 were like this.
 
+```figure Figure 1. With four zeros the mean and the standard error stay the same length whatever d is. Move one other run slightly off zero and the verdict falls to one side.
+boundary
+```
+
 We also looked at how strict the bar was. A difference of more than two standard errors is commonly taken as clear. That "two" is right when there are many measurements. With only five it should be 2.78 to be equally strict, and with three, 4.30.
 
 We then set a rule for how many worse tables make a change "harmful" and counted the 38. The number depends on how these two points are settled. Count the tables on the line as different and use two, and there are 4. Count them as equal and use the stricter value, and there are none. The measurements are the same; only the conclusion moves. So the report gives no number of harmful changes. The 21 we dropped were not shown to be harmful, either. They were not shown to help.
