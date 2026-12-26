@@ -103,6 +103,31 @@ def code_list_replacement() -> str:
     return svg("".join(out))
 
 
+def kcd_revision() -> str:
+    """Two editions of one list, facing each other: most entries carry straight across, some end,
+    and a few keep their place while their line leads somewhere else."""
+    r = random.Random(29)
+    out = []
+    left, right, n = 470, 1130, 27
+    gone = {3, 8, 14, 21, 25}
+    moved = {10: 17, 11: 19, 12: 5}
+    ys = [78 + k * 28.6 for k in range(n)]
+    for k, y in enumerate(ys):
+        w1, w2 = r.randint(150, 330), r.randint(150, 330)
+        col = RUST if k in moved else SOFT if k in gone else NAVY
+        out.append(f'<rect x="{left - w1}" y="{y - 7:.1f}" width="{w1}" height="14" rx="7" fill="{col}"/>')
+        if k not in gone:
+            out.append(f'<rect x="{right}" y="{y - 7:.1f}" width="{w2}" height="14" rx="7" fill="{OCHRE if k in moved else NAVY}"/>')
+        if k in gone:
+            out.append(f'<line x1="{left + 14}" y1="{y:.1f}" x2="{left + 110}" y2="{y:.1f}" stroke="{SOFT}" stroke-width="4" stroke-dasharray="4 12"/>')
+        elif k not in moved:
+            out.append(f'<line x1="{left + 14}" y1="{y:.1f}" x2="{right - 14}" y2="{y:.1f}" stroke="{NAVY}" stroke-width="2" opacity=".35"/>')
+    for k, to in moved.items():
+        a, b = ys[k], ys[to]
+        out.append(f'<path d="M{left + 14},{a:.1f} C{left + 330},{a:.1f} {right - 330},{b:.1f} {right - 14},{b:.1f}" fill="none" stroke="{RUST}" stroke-width="7"/>')
+    return svg("".join(out))
+
+
 def automl_search_audit() -> str:
     """Thirty-eight attempts leave one line of work: most stop short, some wait, a few carry on."""
     r = random.Random(38)
@@ -595,6 +620,7 @@ COVERS = {
     "promotion-gate": promotion_gate,
     "code-list-revision": code_list_revision,
     "code-list-replacement": code_list_replacement,
+    "kcd-revision": kcd_revision,
     "automl-search-audit": automl_search_audit,
     "legateai": legateai,
     "mloop": mloop,
