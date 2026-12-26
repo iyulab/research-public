@@ -7,6 +7,8 @@ license: Apache-2.0
 docs:
   - label: README
     url: "https://github.com/iyulab/Formbase#readme"
+  - label: "벤치마크"
+    url: "https://github.com/iyulab/Formbase/blob/main/benchmarks/README.md"
   - label: "HTTP API"
     url: "https://github.com/iyulab/Formbase/blob/main/docs/API.md"
   - label: "MorphDB README"
@@ -63,12 +65,28 @@ flowchart TD
 
 원본을 계속 쌓으니 스토리지는 더 듭니다. UI는 제공하지 않으며, 입력 화면은 [텍스트로 정의하는 입력 폼](/technology/formdown/)을 비롯해 무엇이든 쓸 수 있습니다.
 
+## SQL 뷰를 직접 쓰는 것과 비교하면
+
+데이터베이스를 잘 다루는 팀이라면 같은 일을 직접 할 수 있습니다. PostgreSQL의 JSONB 컬럼에 원본을 넣고, 테이블은 구체화 뷰(materialized view)로 만들면 됩니다. 어느 쪽이 나은지 같은 기계, 같은 문서로 비교했습니다.
+
+| | Formbase 0.43.0 | JSONB + 구체화 뷰 |
+|:---|---:|---:|
+| 100만 건에 1,000건이 더 들어온 뒤 테이블 갱신 | 0.07초 | 1.5초 |
+| 스키마를 바꾼 뒤 100만 건 다시 만들기 | 93초 | 1.6초 |
+| 한 건 저장 (중앙값) | 0.83ms | 0.19ms |
+
+큰 테이블에 데이터가 계속 들어오는 업무라면 Formbase가 빠르고, 나머지에서는 구체화 뷰가 빠릅니다. Formbase는 새로 들어온 것만 읽지만 구체화 뷰는 매번 전체를 다시 계산하기 때문입니다. 스키마를 바꿀 때는 반대입니다. 뷰는 데이터베이스 안에서 바로 만들어지고, Formbase는 원본을 모두 꺼내 필드마다 검사하고 다시 넣습니다.
+
+Formbase를 고르는 이유는 속도 말고도 있습니다. 보내는 쪽이 어느 날 `qty`를 `quantity`로 바꾸면 뷰에는 조용히 빈칸이 생깁니다. Formbase는 선언에 없는 `quantity`가 1,000건 들어왔고 `qty`가 1,000건에서 빠졌다고 알려 줍니다. 다만 0.43.0은 두 이름의 값을 한 컬럼으로 합치지 못합니다. 이 기능은 다음 버전에 들어갑니다.
+
+받은 문서를 보관하지 않고 테이블에 바로 넣는 방식은 저장 공간을 가장 적게 쓰지만, 나중에 필요해진 항목을 앞의 데이터에서 되찾지 못합니다. 측정 방법과 나머지 결과는 [벤치마크 문서](https://github.com/iyulab/Formbase/blob/main/benchmarks/README.md)에 있습니다.
+
 ## 써 보려면
 
 로컬에서만 접속되도록 컨테이너를 실행합니다.
 
 ```
-docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.42.1
+docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.43.0
 ```
 
 다른 터미널에서 데이터를 보내고, 스키마를 선언하고, 프로젝션을 실행해 조회합니다.

@@ -7,6 +7,8 @@ license: Apache-2.0
 docs:
   - label: README
     url: "https://github.com/iyulab/Formbase#readme"
+  - label: Benchmarks
+    url: "https://github.com/iyulab/Formbase/blob/main/benchmarks/README.md"
   - label: "HTTP API"
     url: "https://github.com/iyulab/Formbase/blob/main/docs/API.md"
   - label: "Table store README"
@@ -63,12 +65,28 @@ Keeping all the originals lets you put off a decision. It does not make the deci
 
 Because the originals keep piling up, this takes more storage. Formbase does not draw input screens. For those you can use [forms written as text](/en/technology/formdown/) or anything else.
 
+## Compared with writing the view yourself
+
+A team at home with databases can do the same by hand: put the originals in a JSONB column of PostgreSQL and make the table a materialized view. We compared the two on one machine with the same documents.
+
+| | Formbase 0.43.0 | JSONB + materialized view |
+|:---|---:|---:|
+| Bringing a table of a million up to date after 1,000 more records | 0.07 s | 1.5 s |
+| Making a table of a million again after its shape has changed | 93 s | 1.6 s |
+| Storing one record (median) | 0.83 ms | 0.19 ms |
+
+Where records keep arriving into a large table, Formbase is faster. Everywhere else the view is. Formbase reads only what is new, while a materialized view is computed again from the start each time. When the shape changes it is the other way round. The view is built inside the database, and Formbase takes every original out, checks each field and writes it back.
+
+Speed is not the only reason to choose. If the sender one day writes `quantity` where it used to write `qty`, the view silently fills with empty cells. Formbase reports that 1,000 records carry a `quantity` nobody declared and that `qty` is missing from 1,000. Version 0.43.0 cannot yet bring the two names together in one column. The next version can.
+
+Putting records straight into a table without keeping them takes the least space, and what turns out to be needed later cannot be recovered from the earlier ones. The method and the other results are in the [benchmark document](https://github.com/iyulab/Formbase/blob/main/benchmarks/README.md).
+
 ## Trying it
 
 Start the service so that it is open only to your own computer.
 
 ```
-docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.42.1
+docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.43.0
 ```
 
 From another terminal, send a record, define the fields, make the table and read it.

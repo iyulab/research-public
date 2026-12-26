@@ -8,6 +8,8 @@ docs:
     url: "https://github.com/iyulab/HoneAI#readme"
   - label: "Charter (what it is and is not)"
     url: "https://github.com/iyulab/HoneAI/blob/main/docs/CHARTER.md"
+  - label: "Compared with a confidence threshold"
+    url: "https://github.com/iyulab/HoneAI/blob/main/docs/confidence-threshold.md"
 related_tech: [mloop]
 approved: 2026-12-18
 ---
@@ -57,6 +59,19 @@ All of this takes the answers from the back as correct. In reality an experience
 There is no complete solution. HoneAI mixes in questions whose answers are already known and measures the people and models at the end as well. Knowing how much the yardstick wavers tells you how far to believe the scores it gives. Records about people are kept anonymous and are meant only for adjusting the system. If they came to be used for judging inspectors, people would start avoiding answers so as not to be wrong, and there would be nothing left worth measuring.
 
 Answers confirmed at the back become the next training data for the front. If the model was made with [the tool that builds prediction models from tables](/en/technology/mloop/), this continues through retraining, comparison and replacement. If the new model loses its standing, the previous one returns without waiting for approval.
+
+## Compared with a confidence threshold
+
+We compared it with the common compromise described at the start, trusting the model only when its confidence is above a threshold. The threshold was given its due: a sample was rechecked, and it was set again every four weeks. The data are public records of volunteers sorting galaxies by shape ([Galaxy Zoo DECaLS](https://doi.org/10.5281/zenodo.4573248), CC BY 4.0). There was one rather weak model and people behind it, and the promise was to agree with people at least 75% of the time.
+
+| | HoneAI | Rechecked threshold |
+|:---|---:|---:|
+| Decisions a person answered | 84.4% | 72.9% |
+| Settled answers in a kind of work more than 2 points below the promise | 0.1% | 20.9% |
+
+By the rule we fixed before measuring, HoneAI came out behind, because it asked people more often for the same promise. What differs is how the promise is kept. A threshold keeps it on average, so a kind of work at 80% covers for one at 72%. HoneAI keeps it for each kind.
+
+If a mistake costs the same wherever it happens and the aim is to ask people less, use a threshold and recheck it regularly. If a drop on one production line or one type of defect must not hide behind the average, HoneAI fits. This is the result of one dataset, one model and two tiers. Results under other conditions, and how to run it again, are in the [comparison document](https://github.com/iyulab/HoneAI/blob/main/docs/confidence-threshold.md).
 
 ## Trying it
 
