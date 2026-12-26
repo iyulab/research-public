@@ -8,8 +8,8 @@
       "https://github.com/iyulab/LegateAI"
     ],
     "ko": {
-      "title": "AI가 혼자 정할 일과 물어볼 일을 구분한다",
-      "summary": "작은 일은 AI가 혼자 정하고, 중요한 일은 선택지와 장단점을 정리해 사람에게 묻게 합니다. 사람의 판단과 일치한 기록이 쌓이면 맡기는 범위를 넓힙니다."
+      "title": "AI 에이전트의 자율 결정과 에스컬레이션을 구분한다",
+      "summary": "작은 결정은 AI 에이전트가 자율로 처리하고, 중요한 결정은 선택지와 트레이드오프를 정리해 사람에게 에스컬레이션합니다. 사람의 판단과 일치한 이력이 쌓이면 자율 범위를 넓힙니다."
     },
     "en": {
       "title": "What an AI may settle alone, and what it must ask",
@@ -26,8 +26,8 @@
       "https://github.com/iyulab/MLoop"
     ],
     "ko": {
-      "title": "표 한 장에서 예측 모델까지",
-      "summary": "표로 정리한 데이터(CSV)를 넣으면 여러 학습 알고리즘을 자동으로 시험해 가장 잘 맞는 예측 모델을 만듭니다. 표 분류부터 딥러닝까지 16가지 작업을 다룹니다."
+      "title": "CSV 한 장에서 예측 모델까지, AutoML",
+      "summary": "CSV 데이터를 넣으면 여러 알고리즘과 하이퍼파라미터를 자동으로 탐색해 성능이 가장 좋은 예측 모델을 만듭니다. 정형 데이터 분류부터 딥러닝까지 16가지 작업을 다룹니다."
     },
     "en": {
       "title": "From one table to a predictive model",
@@ -45,7 +45,7 @@
     ],
     "ko": {
       "title": "업무의 맥락을 잃지 않는 시스템 설계",
-      "summary": "업무를 시스템으로 옮길 때 사라지기 쉬운 맥락과 관계를 지키는 설계 방법입니다. 지금 쓰는 서식을 단서로 삼되 그대로 옮기지 않고, 필요 없는 것은 걷어 냅니다."
+      "summary": "업무를 시스템으로 옮길 때 누락되기 쉬운 도메인 맥락과 관계를 지키는 설계 방법론입니다. 지금 쓰는 서식을 단서로 삼되 그대로 옮기지 않고, 필요 없는 것은 걷어 냅니다."
     },
     "en": {
       "title": "System design that keeps the context of the work",
@@ -63,8 +63,8 @@
     ],
     "approved": "2026-12-14",
     "ko": {
-      "title": "여러 회사의 AI 모델을 하나의 방식으로",
-      "summary": "회사마다 호출 방식이 다른 언어 모델을 같은 코드로 쓰고, 여러 AI 에이전트가 일을 나눠 맡도록 조율합니다. 내 컴퓨터에서 도는 모델도 같은 방식으로 호출합니다."
+      "title": "멀티 프로바이더 LLM과 에이전트 오케스트레이션",
+      "summary": "프로바이더마다 API가 다른 LLM을 같은 코드로 호출하고, 멀티 에이전트 워크플로를 오케스트레이션합니다. 로컬 LLM도 같은 인터페이스로 호출합니다."
     },
     "en": {
       "title": "Many companies' AI models, called one way",
@@ -81,8 +81,8 @@
     ],
     "approved": "2026-12-14",
     "ko": {
-      "title": "답마다 누가 왜 답했는지 남기는 예측",
-      "summary": "빠르고 저렴한 모델이나 규칙이 먼저 답하고, 아직 맡을 자격을 얻지 못한 일은 언어 모델이나 사람에게 넘깁니다. 모든 답에 누가 왜 답했는지가 남습니다."
+      "title": "답마다 출처가 남는 모델 캐스케이드",
+      "summary": "저비용 모델이나 규칙이 먼저 답하고, 아직 성능이 검증되지 않은 일은 LLM이나 사람에게 에스컬레이션합니다. 모든 답에 누가 왜 답했는지가 남습니다."
     },
     "en": {
       "title": "Predictions that say who answered and why",
@@ -98,8 +98,8 @@
       "https://github.com/iyulab/gil"
     ],
     "ko": {
-      "title": "지난 기록에서 배워 빈칸을 제안하고, 약속한 정확도를 검증한다",
-      "summary": "사람들이 확정한 기록을 순서대로 다시 풀어 보아, 빈칸에 넣을 값을 얼마나 믿을지 정합니다. 그리고 약속한 정확도가 지켜졌는지 집계합니다."
+      "title": "과거 기록으로 필드를 자동 완성하고, 약속한 정확도를 검증한다",
+      "summary": "사람이 확정한 기록을 시간순으로 백테스트해 자동 완성의 신뢰도 임계값을 정합니다. 그리고 약속한 정확도가 지켜지는지 모니터링합니다."
     },
     "en": {
       "title": "Suggestions learned from past records, with a counted promise",
@@ -116,8 +116,8 @@
       "https://github.com/iyulab/u-nesting"
     ],
     "ko": {
-      "title": "판 위의 부품과 컨테이너 속 상자의 배치를 찾는다",
-      "summary": "판 위에 여러 모양의 부품을, 컨테이너 안에 여러 크기의 상자를 겹치지 않게 놓는 배치를 계산으로 찾습니다."
+      "title": "2D 네스팅과 3D 적재 최적화",
+      "summary": "판재 위에 여러 형상의 부품을, 컨테이너 안에 여러 크기의 박스를 겹치지 않게 놓는 배치를 최적화 알고리즘으로 찾습니다."
     },
     "en": {
       "title": "Where parts go on a sheet and boxes in a container",
@@ -154,8 +154,8 @@
       "https://github.com/iyulab/lm-supply"
     ],
     "ko": {
-      "title": "내 컴퓨터 사양에 맞는 AI를 로컬에서",
-      "summary": "글 생성, 번역, 음성, 이미지를 다루는 AI 모델을 내 컴퓨터에서 돌립니다. 프로그램에 모델을 넣지 않고, 처음 쓸 때 하드웨어에 맞는 모델을 골라 내려받습니다."
+      "title": "하드웨어에 맞는 AI 모델을 로컬에서",
+      "summary": "텍스트 생성, 번역, 음성, 이미지를 다루는 AI 모델을 로컬에서 추론합니다. 애플리케이션에 모델을 넣지 않고, 처음 쓸 때 하드웨어에 맞는 모델을 골라 다운로드합니다."
     },
     "en": {
       "title": "AI on your own computer, fitted to the machine",
@@ -172,8 +172,8 @@
       "https://github.com/iyulab/formdown"
     ],
     "ko": {
-      "title": "글로 적으면 입력 화면이 된다",
-      "summary": "글을 쓰듯 적은 몇 줄이 그대로 입력 화면이 됩니다. 조건에 따라 나타나는 필드, 자동으로 계산되는 필드, 입력 검증까지 글 안에 담습니다."
+      "title": "텍스트로 정의하는 입력 폼",
+      "summary": "마크다운처럼 텍스트로 적은 몇 줄이 그대로 입력 폼이 됩니다. 조건부 필드, 계산 필드, 유효성 검사까지 텍스트 안에 담습니다."
     },
     "en": {
       "title": "Write it as text, open it as an input screen",
@@ -191,8 +191,8 @@
       "https://github.com/iyulab/lowline-desktop"
     ],
     "ko": {
-      "title": "쓸수록 배우는 입력 화면",
-      "summary": "사람들이 확정한 기록에서 배워 빈칸에 넣을 값을 근거와 함께 제안합니다. 충분히 맞는다는 것이 기록에서 확인된 필드에만 제안하고, 확정은 언제나 사람이 합니다."
+      "title": "쓸수록 추천이 정확해지는 입력 폼",
+      "summary": "사람이 확정한 기록을 학습해 필드 값을 근거와 함께 추천합니다. 정확도가 과거 기록으로 검증된 필드에만 추천하고, 확정은 언제나 사람이 합니다."
     },
     "en": {
       "title": "Input screens that learn as they are used",
@@ -210,8 +210,8 @@
       "https://github.com/iyulab/MorphDB"
     ],
     "ko": {
-      "title": "먼저 쌓고, 표는 나중에 정한다",
-      "summary": "들어오는 기록을 그대로 쌓아 두고, 항목을 정하면 그때 표로 만듭니다. 항목이 바뀌면 원본에서 표를 다시 만들고, 읽지 못한 값은 지어내지 않고 빈칸으로 둔 뒤 이유를 적습니다."
+      "title": "원본 데이터부터 저장하고, 스키마는 나중에 정한다",
+      "summary": "들어오는 데이터를 원본 그대로 저장하고, 스키마를 선언하면 그때 테이블로 만듭니다. 스키마가 바뀌면 원본에서 테이블을 다시 만들고, 매핑하지 못한 값은 지어내지 않고 빈 값으로 둔 뒤 이유를 남깁니다."
     },
     "en": {
       "title": "Store first, decide the table later",
@@ -228,8 +228,8 @@
       "https://github.com/iyulab/Eyu"
     ],
     "ko": {
-      "title": "기록에서 대상과 관계를 찾아, 근거와 함께 제안한다",
-      "summary": "다르게 적힌 기록에서 같은 사람과 같은 물건을 식별하고 서로의 관계를 제안합니다. 제안마다 근거가 된 기록이 붙고, 모델이 근거를 지어내면 답 전체를 돌려보냅니다."
+      "title": "레코드에서 엔터티와 관계를, 근거와 함께 추출한다",
+      "summary": "다르게 적힌 레코드에서 동일 엔터티를 식별하고 엔터티 사이의 관계를 제안합니다. 제안마다 근거 레코드가 붙고, 모델이 근거를 지어내면 응답 전체를 거절합니다."
     },
     "en": {
       "title": "Finding things and relations in records, with the grounds attached",
@@ -246,8 +246,8 @@
       "https://github.com/iyulab/FluxIndex"
     ],
     "ko": {
-      "title": "의미로도 키워드로도 찾아, AI가 답할 근거를 고른다",
-      "summary": "질문과 의미가 가까운 글과 키워드가 겹치는 글을 함께 찾아 하나의 순위로 합칩니다. 모델이 없어도 키워드로 찾고, 한쪽이 멈추면 그 사실을 결과에 적습니다."
+      "title": "RAG를 위한 하이브리드 검색",
+      "summary": "벡터 검색과 키워드 검색을 결합해 LLM이 답할 근거를 찾습니다. 임베딩 모델이 없어도 키워드 검색으로 동작하고, 한쪽에 장애가 나면 그 사실을 결과에 표시합니다."
     },
     "en": {
       "title": "Finding by meaning and by words, to choose what an AI answers from",

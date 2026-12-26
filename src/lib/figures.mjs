@@ -25,8 +25,8 @@ const OPENED = {
 };
 const gate = {
   words: {
-    ko: { title: "실제 일치율에 따라 문을 한 번이라도 통과할 확률", q: "실제 일치율", y: "통과할 확률", rule: "저희 규칙의 추출", fifth: "늘 20% 재판정", fiftieth: "늘 2% 재판정", bar: "기준 0.85",
-      read: (q, a, b, c) => `일치율 ${q}인 에이전트가 통과할 확률: 저희 규칙 ${a}, 늘 20% ${b}, 늘 2% ${c}` },
+    ko: { title: "실제 일치율에 따라 게이트를 한 번이라도 통과할 확률", q: "실제 일치율", y: "통과할 확률", rule: "LegateAI 적응형 샘플링", fifth: "고정 20% 재판정", fiftieth: "고정 2% 재판정", bar: "임계값 0.85",
+      read: (q, a, b, c) => `일치율 ${q}인 에이전트가 통과할 확률: 적응형 샘플링 ${a}, 고정 20% ${b}, 고정 2% ${c}` },
     en: { title: "Probability of passing the gate at least once, by true agreement", q: "True agreement", y: "Probability of passing", rule: "our rule's sampling", fifth: "constant 20%", fiftieth: "constant 2%", bar: "bar 0.85",
       read: (q, a, b, c) => `An agent with agreement ${q} passes with probability ${a} under our rule, ${b} at a constant 20%, ${c} at a constant 2%` },
   },
@@ -56,7 +56,7 @@ const REST = { stated: (0.93 * 10567 + 0.917 * 4982) / 15549, real: (0.973 * 105
 const mix = (k, s) => (NEW[k] * s + REST[k] * (100 - s)) / 100;
 const hidden = {
   words: {
-    ko: { title: "새 코드의 비중에 따른 전체 정확도", x: "답 가운데 새 코드가 차지하는 비중 (%)", y: "전체 정확도", share: "새 코드의 비중", stated: "약속", real: "실제", seen: "이번 자료 27.5%",
+    ko: { title: "새 코드의 비중에 따른 전체 정확도", x: "답 가운데 새 코드가 차지하는 비중 (%)", y: "전체 정확도", share: "새 코드의 비중", stated: "약속", real: "실제", seen: "이번 데이터 27.5%",
       read: (s, a, b, broken) => `새 코드가 ${s}%일 때 전체 평균: 약속 ${a}, 실제 ${b}. 차이가 0.05를 ${broken ? "넘습니다" : "넘지 않습니다"}` },
     en: { title: "Overall accuracy by the share of new codes", x: "Share of answers on new codes (%)", y: "Overall accuracy", share: "Share of new codes", stated: "stated", real: "actual", seen: "this data, 27.5%",
       read: (s, a, b, broken) => `With ${s}% new codes the overall average is ${a} stated and ${b} actual. The gap is ${broken ? "over" : "within"} 0.05` },
@@ -83,7 +83,7 @@ const hidden = {
 // ---------- Four equal, one different ----------
 const boundary = {
   words: {
-    ko: { title: "다섯 번 잰 차이와 그 평균, 표준오차", one: "한 번의 차이 d", other: "다른 한 번의 차이", runs: "다섯 번 잰 차이", mean: "평균", se: "표준오차",
+    ko: { title: "다섯 번 측정한 차이와 그 평균, 표준오차", one: "한 번의 차이 d", other: "다른 한 번의 차이", runs: "다섯 번 측정한 차이", mean: "평균", se: "표준오차",
       read: (m, s, k) => `평균 ${m}, 표준오차 ${s}: ${["표준오차가 더 커서 «같다»", "크기가 똑같아 경계선 위", "평균이 더 커서 «다르다»"][k + 1]}` },
     en: { title: "Five measured differences, their mean and standard error", one: "The one difference, d", other: "Another run's difference", runs: "Five differences", mean: "mean", se: "standard error",
       read: (m, s, k) => `Mean ${m}, standard error ${s}: ${['the error is larger, so "equal"', "exactly the same, on the line", 'the mean is larger, so "different"'][k + 1]}` },
