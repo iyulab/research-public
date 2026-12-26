@@ -14,6 +14,8 @@ docs:
     url: "https://github.com/iyulab/unpdf/blob/main/docs/BENCHMARKS.md"
   - label: "undoc benchmarks"
     url: "https://github.com/iyulab/undoc/blob/main/docs/BENCHMARKS.md"
+  - label: "unhwp benchmarks"
+    url: "https://github.com/iyulab/unhwp#benchmarks"
   - label: "Try it in the browser: PDF"
     url: "https://iyulab.github.io/unpdf/"
   - label: "Try it in the browser: office documents"
@@ -37,16 +39,28 @@ How well that works can be measured with [opendataloader-bench](https://github.c
 | Engine | Overall | Reading order | Tables | Headings |
 |:---|---:|---:|---:|---:|
 | opendataloader-hybrid 2.2.1 | 0.907 | 0.934 | 0.928 | 0.821 |
-| unpdf 0.56.0 | 0.905 | 0.930 | 0.878 | 0.844 |
+| unpdf 0.61.1 | 0.906 | 0.930 | 0.878 | 0.848 |
 | docling 2.135.0 | 0.891 | 0.905 | 0.925 | 0.830 |
 | nutrient 1.0.1 | 0.885 | 0.925 | 0.708 | 0.819 |
 | liteparse 2.15.1 | 0.883 | 0.912 | 0.818 | 0.821 |
 
-It has the highest score for finding headings, and is some way behind the leaders on tables. Several of the engines near the top run vision models on a graphics card. Ours took 20.5 milliseconds a page on a CPU, measured on one laptop processor. This is a public test we have also been running while developing the library, so scores on documents it has never met may differ.
+It has the highest score for finding headings, and is some way behind the leaders on tables. Several of the engines near the top run vision models on a graphics card. Ours took 21.7 milliseconds a page on a CPU, measured on one laptop processor. This is a public test we have also been running while developing the library, so scores on documents it has never met may differ.
 
-Word and PowerPoint files are easier. Their headings and tables are declared in the file, and the job is to carry them over without losing them. When the same 200 reference documents were made into Word files, undoc 0.16.0 scored 0.993 overall. Working out a structure and carrying one over are different tests, so this cannot be set beside the PDF score.
+Word and PowerPoint files are easier. Their headings and tables are declared in the file, and the job is to carry them over without losing them. When the same 200 reference documents were made into Word files, undoc scored 0.992, and two widely used converters scored the same: markitdown 0.993 and pandoc 0.992. For cleanly made documents any of them will do.
+
+The difference shows in files people have really made. We compared the three on 92 Word files that the Apache POI project has collected from bug reports and the like. Headings are scored by F1, tables by the share of cells found in their place.
+
+| Tool | Text | Tables | Headings |
+|:---|---:|---:|---:|
+| undoc 0.33.0 | 0.989 | 1.000 | 0.978 |
+| markitdown 0.1.10 | 0.982 | 0.903 | 0.766 |
+| pandoc 3.9 | 0.964 | 1.000 | 0.757 |
+
+The lead is largest in recognizing headings. On tables undoc and pandoc are level, and the differences in text are not statistically significant. We wrote the scoring program and have published it. undoc has also had defects found and fixed with these files, so the lead may be smaller on documents it has never met.
 
 HWP is a format that tools from outside Korea seldom handle well. An old binary form and a newer XML form are both in use, and paragraphs are numbered at several levels, as in "1.", "가)" and "①". The numbers are not in the text. The file holds only the rules for numbering, and one has to count by those rules to get the number seen on screen.
+
+The HWP library has been compared with others in [hwp-parser-bench](https://github.com/RionHwang0/hwp-parser-bench), a benchmark made by an outside developer. Nine parsers read 105 government press releases in HWPX. unhwp had the highest share of tables that were exactly right, 99.5%, and the shortest median time, 2 milliseconds a file. Cell by cell, rhwp-python was ahead, 99.8% to 99.3%, and on the text of 93 older HWP files kordoc was, 99.6% to 98.6%. The version measured was unhwp 0.24.2, and the author of the benchmark has also contributed changes to unhwp.
 
 ## Three ways to carry over a merged cell
 

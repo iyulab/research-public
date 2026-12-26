@@ -55,6 +55,23 @@ The size of a model is set by how many weights it has and how many bits are used
 
 When the graphics card is too small it is possible to put only part of the model on it, but the traffic between the card and main memory can make that slower than using the processor alone. If the result would not be usable, it moves to the CPU.
 
+## Is it as good as the original?
+
+A model that runs on your own computer is usually a converted or compressed copy. If the convenience costs quality, there is less reason to use it. So we gave the originals the same work and compared.
+
+The embeddings lost nothing. On 213 questions from MIRACL, a public test of Korean search, we measured how near the top the right passages came (nDCG@10). The small model multilingual-e5-small scored 0.704 in the original and 0.704 through LMSupply, and bge-m3 scored 0.798 and 0.800.
+
+With speech a difference did show. This is the share of words wrong on read English speech (LibriSpeech), next to the figures in the Whisper paper.
+
+| Model | In the paper | Measured by us |
+|:---|---:|---:|
+| Whisper Tiny, 8-bit | 7.6% | 12.5% |
+| Whisper Tiny, full precision | 7.6% | 7.3% |
+| Whisper Base, 8-bit | 5.0% | 4.8% |
+| Whisper Small, 8-bit | 3.4% | 3.1% |
+
+Base and Small matched the paper even at 8 bits, but Tiny, the smallest, got much worse. Its default has therefore been changed to the full-precision files. The speech figures come from a sample of the test set, run on a CPU, so differences after the decimal point should not be given much weight. They were measured on the version that will follow 0.145.0, and the [repository](https://github.com/iyulab/lm-supply/blob/main/benchmark/README.md) explains how to repeat them.
+
 ## The price of having it chosen for you
 
 Automatic choice has an uncomfortable side. A large model runs on the developer's computer and a small one on the user's laptop. When the user reports strange answers, the developer cannot see the same problem. Without knowing what was running, it is hard to know where to begin.

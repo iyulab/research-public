@@ -39,7 +39,11 @@ Either way the evidence has to clear a threshold before it counts as an answer. 
 
 The promise is set a little below the exam result. With only a few questions one can do well by luck, so the library uses the lower end of a statistical interval.
 
-We compared it with another method on public records of biological samples. We reimplemented an existing recommender for filling in sample descriptions, the association rules of CEDAR, from its public source, and gave both the same information for 11,347 questions. With a target of 0.9, the existing method answered 160 and got 82.5% right. Ours answered 1,065 and got 95.6% right. That is one data set, measured with version 0.8.0, and another of our own configurations did not reach 0.9. The [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) explains how to run it again.
+We compared it with another method on public records of biological samples. We reimplemented an existing recommender for filling in sample descriptions, the association rules of CEDAR, from its public source, and gave both the same information for 11,347 questions. With a target of 0.9, the existing method answered 160 and got 82.5% right. Ours answered 1,065 and got 95.6% right. Another of our own configurations did not reach 0.9.
+
+We also compared it with stronger opponents, gradient boosting and random forests. When every method has its threshold picked by the same replay, ours answered about 1.5 times as many questions as the best of the others, at targets of 0.8, 0.9 and 0.95 alike. How the threshold is picked mattered even more. Picked in the usual way, on a slice of the data set aside, it broke the promised accuracy in 7 cases of 18. Picked by replaying the records in order, it did so in none of the same 18. The caution has a price in answers given: at the loose target of 0.8, a simple method with its threshold picked on a slice answered more.
+
+All of this is one data set, measured with version 0.18.0. The [benchmark](https://github.com/iyulab/gil/tree/main/benchmarks/biosample) explains how to run it again.
 
 ## It must not learn from its own answers
 

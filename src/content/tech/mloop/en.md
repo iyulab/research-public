@@ -26,7 +26,17 @@ When the model in use gives an answer, the answer is recorded. Later, once the r
 
 All of this is kept as files in one folder. The settings, the results of experiments and the model in use can all be opened and read, and they go into version control as they are. There is no database and no server that has to keep running.
 
-We compared the search itself with other tools on 25 public tables. It did better on most of them than the widely used LightGBM and XGBoost at their default settings, and it was behind FLAML, a tool of the same kind. Those results, together with the designs we tried and threw away, are [written up separately](/en/research/automl-search-audit/).
+## Next to other tools
+
+How well does it find a model? We compared it with other tools on 25 public tables that had not been used in development, with 60 seconds for each.
+
+| Compared with | MLoop better | Same | MLoop worse |
+|:---|---:|---:|---:|
+| XGBoost (default settings) | 20 | 2 | 3 |
+| LightGBM (default settings) | 17 | 5 | 3 |
+| FLAML | 6 | 7 | 12 |
+
+It is mostly better than using a popular library at its default settings. FLAML, a tool that specializes in the search, is ahead of ours. If squeezing out the last bit of accuracy is the goal, FLAML is the better choice. MLoop is for when one tool should carry on from training into running the model and training it again. How this was measured, and the designs we threw away, are [written up separately](/en/research/automl-search-audit/).
 
 ## How do you know the new model is better?
 

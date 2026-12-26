@@ -45,7 +45,7 @@ flowchart TD
   S -. decide again .-> D
 ```
 
-The way from originals to table runs in one direction. Changing the table does not change the originals. A correction, too, is added as a new record, and the table shows the latest one, so everything that was there before the correction is still there. An accountant does the same: a wrong line in the ledger is not erased, and a line that corrects it is added.
+The way from originals to table runs in one direction. Changing the table does not change the originals. A correction, too, is added as a new record, and the table shows the latest one, so everything that was there before the correction is still there. An accountant does the same: a wrong line in the ledger is not erased, and a line that corrects it is added. Content that has to go, such as personal data, is the exception. Someone holding a separate key for it can erase what a record says, and when and why it was erased stays on record.
 
 ## When the shape of the table keeps changing
 

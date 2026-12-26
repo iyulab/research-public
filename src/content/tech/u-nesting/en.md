@@ -57,7 +57,15 @@ flowchart TD
 
 How good is the layout that comes back? This is hard to answer, because nobody knows what the best one is. What can be done is to compare it with the results of other methods on the same problem.
 
-Researchers in this field share a set of standard problems. In those collected by ESICUP, irregular shapes are placed on a long strip of fixed width, and the shortest strip wins. We solved twelve of them on the same computer and in the same time as [Sparrow](https://github.com/JeroenGar/sparrow), a public program made for this one problem. At using the shortest strip, Sparrow is ahead. The [results](https://github.com/iyulab/u-nesting#readme) are public, problem by problem. If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
+Researchers in this field share a set of standard problems. In those collected by ESICUP, irregular shapes are placed on a long strip of fixed width, and the shortest strip wins. We solved twelve of them on the same computer and in the same time as [Sparrow](https://github.com/JeroenGar/sparrow), a public program made for this one problem. This is the share of the strip filled with parts, averaged over the twelve.
+
+| | 30 seconds | 120 seconds |
+|:---|---:|---:|
+| Sparrow 0.3.0 | 81.9% | 83.1% |
+| U-Nesting, new search in development | 77.8% | 81.3% |
+| U-Nesting, best of the existing searches | 76.0% | 76.8% |
+
+Sparrow, built for exactly this, is ahead. The search method coming in our next version has narrowed the distance to 1.8 percentage points. The conditions of the measurement are in the [repository](https://github.com/iyulab/u-nesting#readme). If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
 
 In a comparison you also have to check separately that the layouts obey the rules. A layout in which two parts overlap by a hundredth of a millimetre looks shorter and cannot be cut. That the program which made it says it is fine proves nothing, since it may repeat the same rounding error. We judged the layouts with a program written separately, and there were no violations. The library also includes a function that checks a layout against its problem, so layouts changed by hand or made by other programs can be held to the same standard.
 
