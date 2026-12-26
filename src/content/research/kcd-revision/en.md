@@ -7,6 +7,7 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-25
 updated: 2026-12-26
+approved: 2026-12-26
 areas: [knowledge]
 authors: ["Jung, Un Jong"]
 affiliation: iyulab
