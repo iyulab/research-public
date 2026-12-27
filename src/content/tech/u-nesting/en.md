@@ -39,14 +39,16 @@ Say you place the parts one at a time, each in the lowest place furthest to the 
 
 So the program does not look at all of them but works its way towards good ones. It may combine two good orders into a new one, or take part of a layout out and place it again. U-Nesting has five methods of this kind, and two quick ones that place everything once and stop. Which method suits which shapes is hard to know in advance, so you can choose.
 
+Version 0.31 adds a search that moves positions instead of changing the order. Shorten a finished layout a little and some parts overlap. Push the overlapping parts apart bit by bit, and once no overlap is left, shorten it again. It follows a [method published](https://arxiv.org/abs/2509.13329) by the researchers behind Sparrow, which appears below.
+
 A search like this rolls dice, and with bad luck it can run for a long time and end up worse than the quick method. That is hard to accept for someone who has waited ten minutes. On flat surfaces, therefore, the quick result is worked out first, and if the search places fewer parts or uses more length than that, its result is not returned.
 
-```mermaid Figure 2. A request is checked first. A search strategy changes the order and orientation of the parts to find layouts and returns the best one found within the time limit. That layout is no worse than the baseline filled from the bottom left.
+```mermaid Figure 2. A request is checked first. A search strategy changes the order, orientation and position of the parts to find layouts and returns the best one found within the time limit. That layout is no worse than the baseline filled from the bottom left.
 flowchart TD
   Q([Shapes, boundary, settings]) --> V[Check the request]
   V -- request not accepted --> E([Refusal: a reason code])
   V --> B[Baseline layout: fill from the bottom left]
-  V --> S[Search: change order and orientation, place again]
+  V --> S[Search: change order, orientation, position]
   S -- repeat within the time limit --> S
   B --> C{No worse than the baseline}
   S --> C
@@ -61,11 +63,22 @@ Researchers in this field share a set of standard problems. In those collected b
 
 | | 30 seconds | 120 seconds |
 |:---|---:|---:|
-| Sparrow 0.3.0 | 81.9% | 83.1% |
-| U-Nesting, new search in development | 77.8% | 81.3% |
-| U-Nesting, best of the existing searches | 76.0% | 76.8% |
+| Sparrow 0.3.0 | 81.8% | 83.2% |
+| U-Nesting, search that moves positions | 80.8% | 82.2% |
+| U-Nesting, best of the searches that change the order | 76.0% | 76.8% |
 
-Sparrow, built for exactly this, is ahead. The search method coming in our next version has narrowed the distance to 1.8 percentage points. The conditions of the measurement are in the [repository](https://github.com/iyulab/u-nesting#readme). If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
+Sparrow, built for exactly this, is ahead. The new search has narrowed the distance to one percentage point, though it works only on a single rectangular sheet without holes. The conditions of the measurement are in the [repository](https://github.com/iyulab/u-nesting#readme). If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
+
+Three dimensions have shared problems too: 50 to 200 boxes of different sizes go into equal bins, and the fewest bins win. We solved 240 of them and added up the average number of bins for each group of problems. Lower is better.
+
+| | Bins in total | Time per problem |
+|:---|---:|---:|
+| Theoretical lower bound | 708.8 | |
+| Published search method (GLS) | 730.2 | 1,000 s limit |
+| U-Nesting, placing everything once | 757.8 | 0.007 s on average |
+| Published exact method (MPV) | 769.9 | 1,000 s limit |
+
+A layout that uses 3.8% more bins than the published search comes back in 0.007 seconds on average. The published values were measured on other computers, so this is not a race; it shows where the results stand. On these problems our longer searches used more bins, not fewer. They are built to fill one container as full as they can and give no thought to the boxes left for the next.
 
 In a comparison you also have to check separately that the layouts obey the rules. A layout in which two parts overlap by a hundredth of a millimetre looks shorter and cannot be cut. That the program which made it says it is fine proves nothing, since it may repeat the same rounding error. We judged the layouts with a program written separately, and there were no violations. The library also includes a function that checks a layout against its problem, so layouts changed by hand or made by other programs can be held to the same standard.
 
@@ -79,7 +92,7 @@ In Rust, add one line.
 
 ```
 [dependencies]
-u-nesting = "0.30"
+u-nesting = "0.31"
 ```
 
 This example places five 100×50 rectangles on a 1000×500 sheet, 3 apart and 10 from the edge.
