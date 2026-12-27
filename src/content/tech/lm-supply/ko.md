@@ -20,11 +20,11 @@ approved: 2026-12-20
 
 그런데 막상 해 보면 할 일이 많습니다. 모델 파일은 작아도 수백 메가바이트, 크면 수십 기가바이트라 설치 파일에 넣을 수 없습니다. 사용자의 PC에는 고성능 GPU가 있을 수도, 아예 없을 수도 있습니다. 텍스트를 토큰으로 나누는 토큰화와, 모델의 출력을 결과로 변환하는 후처리도 모델마다 다릅니다.
 
-저희는 이 준비를 대신하는 .NET 라이브러리를 만들어 [LMSupply](https://github.com/iyulab/lm-supply)라는 이름으로 공개했습니다. 쓰는 쪽에는 두 줄이 남습니다.
+저희는 이 준비를 대신하는 .NET 라이브러리를 만들어 [LMSupply](https://github.com/iyulab/lm-supply)라는 이름으로 공개했습니다. 쓰는 쪽에는 두 단계가 남습니다.
 
-```
-await using var model = await LocalEmbedder.LoadAsync("auto");
-float[] embedding = await model.EmbedAsync("Hello, world!");
+```pseudo
+모델 ← 임베딩 모델을 준비한다 (auto: 이 PC에 맞는 것으로)
+벡터 ← 모델에 텍스트를 넣는다
 ```
 
 유사도 검색에 쓰는 임베딩 말고도 텍스트 생성, 번역, OCR(문자 인식), 객체 검출, 음성 인식, 이미지 생성까지 열 가지가 넘는 작업을 같은 방식으로 호출합니다. 기능마다 패키지가 나뉘어 있어 쓰는 것만 넣습니다.
@@ -37,7 +37,7 @@ float[] embedding = await model.EmbedAsync("Hello, world!");
 
 ## auto가 하는 일
 
-`"auto"`라고 적으면 그 PC에 맞는 모델을 고릅니다. GPU 메모리(VRAM)와 시스템 메모리(RAM)가 얼마나 되는지 보고, 들어가는 것 가운데 가장 큰 모델을 고릅니다. 큰 모델이 대체로 더 낫기 때문입니다.
+모델 이름 자리에 auto라고 적으면 그 PC에 맞는 모델을 고릅니다. GPU 메모리(VRAM)와 시스템 메모리(RAM)가 얼마나 되는지 보고, 들어가는 것 가운데 가장 큰 모델을 고릅니다. 큰 모델이 대체로 더 낫기 때문입니다.
 
 ```mermaid 그림 1. 모델을 요청하면 하드웨어를 확인해 맞는 모델을 고르고, 캐시에 없을 때만 다운로드합니다. 다운로드를 꺼 둔 환경에서는 없는 모델을 받지 않고 오류로 알립니다.
 flowchart TD
@@ -88,26 +88,6 @@ LMSupply에 등록된 임베딩, 리랭킹, 이미지 캡션, OCR 모델에는 �
 
 ## 써 보려면
 
-.NET 10 이상에서, 쓰려는 기능의 패키지를 더합니다.
+작은 임베딩 모델부터 시작하는 편이 쉽습니다. CPU로도 충분합니다. 텍스트 두 건을 벡터로 바꾸고 코사인 유사도(cosine similarity)를 구하면 «비슷한 문서 찾기»의 기본이 됩니다. 텍스트 생성은 GPU 메모리가 넉넉해야 쓸 만합니다.
 
-```
-dotnet add package LMSupply.Embedder
-```
-
-텍스트 두 건의 유사도를 코사인 유사도(cosine similarity)로 계산하는 예입니다. 처음 실행할 때만 모델을 다운로드합니다.
-
-```
-using LMSupply.Embedder;
-
-await using var model = await LocalEmbedder.LoadAsync("auto");
-
-float[][] embeddings = await model.EmbedAsync(new[]
-{
-    "First document",
-    "Second document",
-});
-
-float similarity = LocalEmbedder.CosineSimilarity(embeddings[0], embeddings[1]);
-```
-
-작은 임베딩 모델은 CPU로도 충분하고, 텍스트 생성은 GPU 메모리가 넉넉해야 쓸 만합니다. 로드한 모델은 .NET의 표준 AI 인터페이스로도 쓸 수 있어 [하이브리드 검색 라이브러리](/technology/fluxindex/) 같은 다른 구성 요소에 그대로 넘길 수 있습니다.
+로드한 모델은 .NET의 표준 AI 인터페이스로도 쓸 수 있어 [하이브리드 검색 라이브러리](/technology/fluxindex/) 같은 다른 구성 요소에 그대로 넘길 수 있습니다. 기능별 패키지와 예제는 [GitHub 저장소](https://github.com/iyulab/lm-supply#readme)에 있습니다.

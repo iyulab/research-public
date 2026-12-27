@@ -64,26 +64,11 @@ FluxIndex는 질문마다 각 검색의 최고점을 1로, 최저점을 0으로 
 
 ## 써 보려면
 
-```
-dotnet add package FluxIndex.SDK --version 0.114.0
-dotnet add package FluxIndex.Storage.SQLite --version 0.114.0
-```
+처음에는 임베딩 모델 없이 키워드 검색만으로 시작할 수 있습니다. 인덱스는 SQLite 파일 하나에 담깁니다. 데이터가 늘면 저장소를 바꿉니다.
 
-임베딩 모델 없이 문서 하나를 인덱싱하고 키워드로 검색하는 예입니다. 인덱스는 SQLite 파일 하나에 담깁니다.
+| 규모 | 저장소 |
+|:---|:---|
+| 수천 청크(문서를 나눈 단위)까지 | 기본 SQLite. 전수 비교 방식 |
+| 그보다 많을 때 | 벡터 인덱스를 켠 SQLite, PostgreSQL, Qdrant |
 
-```
-using FluxIndex.SDK;
-using FluxIndex.Storage.SQLite;
-
-await using var context = FluxIndexContext.CreateBuilder()
-    .UseSQLite("fluxindex.db")
-    .AddSQLiteStorage()
-    .Build();
-
-await context.Indexer.IndexDocumentAsync(
-    "FluxIndex is a RAG library for .NET", "doc-001");
-
-var results = await context.Retriever.KeywordSearchAsync("RAG library", maxResults: 5);
-```
-
-기본 SQLite 저장소는 전수 비교 방식이므로 수천 청크(문서를 나눈 단위)까지가 알맞습니다. 더 많으면 벡터 인덱스를 켜거나 PostgreSQL, Qdrant로 옮깁니다. 벡터 인덱스를 켠 SQLite에서 문단 43,293개를 검색할 때 응답 시간의 중앙값(p50)은 45밀리초였습니다. 임베딩 모델을 연결하는 예는 README에 있고, 아직 1.0 이전입니다.
+벡터 인덱스를 켠 SQLite에서 문단 43,293개를 검색할 때 응답 시간의 중앙값(p50)은 45밀리초였습니다. 설치와 임베딩 모델을 연결하는 방법은 [GitHub 저장소](https://github.com/iyulab/FluxIndex#readme)에 있습니다. .NET 라이브러리이고, 아직 1.0 이전입니다.

@@ -18,7 +18,7 @@ related_tech: [lowline, formbase, formology]
 
 견적 요청 폼을 하나 만든다고 해 봅시다. 회사 이름과 이메일은 꼭 받아야 하고, 장비를 요청할 때만 장비 번호를 묻고, 금액은 수량과 단가를 곱해 저절로 나오면 좋겠습니다. 저희가 만든 문법으로는 이렇게 적습니다.
 
-```
+```text
 # 견적 요청
 
 @company(회사)*: []
@@ -77,26 +77,6 @@ flowchart TD
 
 ## 써 보려면
 
-[데모](https://formdown.dev/demo)에서 설치 없이 적어 볼 수 있습니다. 프로젝트에는 웹 컴포넌트를 더합니다.
+[데모](https://formdown.dev/demo)에서 설치 없이 적어 볼 수 있습니다.
 
-```
-npm install @formdown/ui
-```
-
-텍스트를 넣으면 폼이 렌더링되고, `validate()`가 필드마다 적힌 규칙으로 값을 검증합니다.
-
-```
-import '@formdown/ui';
-
-const form = document.createElement('formdown-ui');
-form.content = '@company(회사)*: []\n@email(이메일)*: @[]';
-document.body.append(form);
-
-function save() {
-  if (form.validate().isValid) {
-    console.log(form.data); // { company: "…", email: "…" }
-  }
-}
-```
-
-검증 메시지는 영어가 기본이고, 한국어는 `@formdown/core/messages/ko`에서 가져옵니다. 아직 1.0 이전이라 버전을 올리기 전에 변경 로그(CHANGELOG)를 확인하는 편이 좋습니다.
+웹 서비스에는 웹 컴포넌트로 넣습니다. 텍스트를 넘기면 폼이 렌더링되고, 저장하기 전에 필드마다 적힌 규칙으로 값을 검증합니다. 검증 메시지는 영어가 기본이고 한국어도 고를 수 있습니다. 설치 방법은 [GitHub 저장소](https://github.com/iyulab/formdown#readme)에 있습니다. 아직 1.0 이전입니다.

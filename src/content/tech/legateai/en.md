@@ -60,18 +60,13 @@ LegateAI's part ends with the judgment. Which criteria to have is up to the user
 
 ## Trying it
 
-```
-dotnet add package LegateAI
-```
+Ask whether a decision that is visible from outside may be made alone, and this is the answer.
 
-The records are JSON, so other languages can get the same judgment from the `legate` command, one line in and one line out. This example asks whether a decision that is visible from outside may be made alone (.NET 11 SDK).
+| Question | For this decision |
+|:---|:---|
+| Is the way back written down? | Yes |
+| Is it within the work entrusted? | Yes |
+| Is it visible from outside? | Yes |
+| **May it be made alone?** | **No, because it is visible from outside** |
 
-```
-git clone https://github.com/iyulab/LegateAI
-cd LegateAI
-echo '{"op":"floor","floor":{"way_back_named":true,"inside_commission":true,"visible_outside":true}}' | dotnet run --project src/LegateAI.Cli
-
-{"permits_alone":false,"reasons":["visible_outside"]}
-```
-
-The answer is that it may not, with the reason. The project is at an early stage, and the record specification is a draft, 0.2.
+There is a .NET library and a command-line tool. The records are JSON, so agents written in other languages get the same judgment from the tool, one line in and one line out. Installation and the record specification are in the [repository](https://github.com/iyulab/LegateAI#readme). The project is at an early stage, and the specification is a draft, 0.2.

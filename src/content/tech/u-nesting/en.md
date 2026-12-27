@@ -88,35 +88,6 @@ On the shop floor the shortest layout is not always the good one, either. It may
 
 On the [demo page](https://iyulab.github.io/u-nesting/) you can change parts and methods without installing anything. The calculation runs in your browser.
 
-In Rust, add one line.
+In a program you give the outline and quantity of each part, the rotations allowed, the size of the sheet, the gaps between parts and at the edge, and the method. You get back a position and an angle for every part. Curves are not accepted and have to be turned into short straight lines first. To get the same result again, set the random seed.
 
-```
-[dependencies]
-u-nesting = "0.31"
-```
-
-This example places five 100×50 rectangles on a 1000×500 sheet, 3 apart and 10 from the edge.
-
-```
-use u_nesting::d2::{Boundary2D, Geometry2D, Nester2D};
-use u_nesting::{Config, Solver, Strategy};
-
-let geometries = vec![
-    Geometry2D::new("G1")
-        .with_polygon(vec![(0.0, 0.0), (100.0, 0.0), (100.0, 50.0), (0.0, 50.0)])
-        .with_quantity(5)
-        .with_rotations_deg(vec![0.0, 90.0, 180.0, 270.0]),
-];
-
-let boundary = Boundary2D::rectangle(1000.0, 500.0);
-
-let config = Config::new()
-    .with_strategy(Strategy::NfpGuided)
-    .with_spacing(3.0)
-    .with_margin(10.0);
-
-let result = Nester2D::new(config).solve(&geometries, &boundary).unwrap();
-assert_eq!(result.placements.len(), 5);
-```
-
-The package is `u-nesting` in Python, `UNesting` in .NET and `@iyulab/u-nesting` in JavaScript. Curves are not accepted and have to be turned into short straight lines first. To get the same result again, set the random seed. It has not reached 1.0.
+It can be used from Rust, Python, .NET and JavaScript. Installation and examples for each are in the [repository](https://github.com/iyulab/u-nesting#readme). It has not reached 1.0.

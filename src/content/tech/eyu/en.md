@@ -72,33 +72,13 @@ We are also building the other side, which hands this knowledge to an AI. It pas
 
 ## Trying it
 
-```
-dotnet add package Eyu.Core --version 0.25.2
-```
+Here is how a new customer record is matched, without a model, against customers already known. The new record says Kim Minji, 010-1234-5678, Seoul.
 
-This example asks, without a model, whether a new record belongs to someone already known.
+| Known customer | Telephone | City | Fields in common | Outcome |
+|:---|:---|:---|:---|:---|
+| Kim Minji | 010-1234-5678 | Seoul | name, telephone, city | same person |
+| Kim Minji | 010-9876-5432 | Daegu | name | a person looks |
+| Park Seoyeon | 010-4444-5555 | Seoul | city | a person looks |
+| Lee Junho | 010-2222-3333 | Busan | none | dropped |
 
-```
-using Eyu.Core.Linkage;
-using Eyu.Core.Records;
-
-RawRecord[] population =
-[
-    new("c-1", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-1234-5678", ["city"] = "Seoul" }),
-    new("c-2", new Dictionary<string, string?> { ["name"] = "Lee Junho", ["phone"] = "010-2222-3333", ["city"] = "Busan" }),
-    new("c-3", new Dictionary<string, string?> { ["name"] = "Park Seoyeon", ["phone"] = "010-4444-5555", ["city"] = "Seoul" }),
-    new("c-4", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-9876-5432", ["city"] = "Daegu" }),
-];
-KnownEntity[] known = [.. population.Select(r => new KnownEntity(r.Id, r.Fields["name"]!, "Customer", [r]))];
-
-var nonMatch = LinkagePipeline.EstimateNonMatchAgreement(population);
-var parameters = FieldLinkageParameters.FromNonMatchAgreement(nonMatch, matchAgreement: 0.92, matchPrior: 0.001);
-
-RawRecord incoming = new("new-1", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-1234-5678", ["city"] = "Seoul" });
-var analysis = LinkagePipeline.Analyze([incoming], known, parameters);
-
-foreach (var c in analysis.KnownCandidates.OrderByDescending(c => c.LogLikelihoodRatio))
-    Console.WriteLine($"{c.RecordId} ~ {c.KnownEntityKey}: {c.Classification}");
-```
-
-`c-1`, with the same name, telephone number and city, comes out as the same person. `c-4`, which shares only the name, and `c-3`, which shares only the city, are left as pairs for a person to look at. `c-2` has nothing in common and drops out. The README has an example with a model attached. The library has not reached 1.0.
+How to use it in a program, and how to attach a model, is in the [repository](https://github.com/iyulab/Eyu#readme). It is a .NET library and has not reached 1.0.

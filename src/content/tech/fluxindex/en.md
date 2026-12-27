@@ -64,26 +64,11 @@ FluxIndex does not take text out of files. [The libraries that keep a document's
 
 ## Trying it
 
-```
-dotnet add package FluxIndex.SDK --version 0.114.0
-dotnet add package FluxIndex.Storage.SQLite --version 0.114.0
-```
+You can start with word search alone, without an embedding model. The index is a single SQLite file. As the data grow, the store changes.
 
-This example stores one passage and finds it by words, without a model. The index is a single SQLite file.
+| Size | Store |
+|:---|:---|
+| Up to a few thousand passages | Plain SQLite, comparing passages one after another |
+| More than that | SQLite with the vector index, PostgreSQL or Qdrant |
 
-```
-using FluxIndex.SDK;
-using FluxIndex.Storage.SQLite;
-
-await using var context = FluxIndexContext.CreateBuilder()
-    .UseSQLite("fluxindex.db")
-    .AddSQLiteStorage()
-    .Build();
-
-await context.Indexer.IndexDocumentAsync(
-    "FluxIndex is a RAG library for .NET", "doc-001");
-
-var results = await context.Retriever.KeywordSearchAsync("RAG library", maxResults: 5);
-```
-
-The default SQLite store compares passages one after another and suits up to a few thousand of them. Beyond that, switch on the vector index or move to PostgreSQL or Qdrant. With the vector index on SQLite, half of the searches over 43,293 passages finished within 45 milliseconds. The README shows how to connect an embedding model. The library has not reached 1.0.
+With the vector index on SQLite, half of the searches over 43,293 passages finished within 45 milliseconds. Installation and connecting an embedding model are described in the [repository](https://github.com/iyulab/FluxIndex#readme). It is a .NET library and has not reached 1.0.

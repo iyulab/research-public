@@ -20,11 +20,11 @@ You want a desktop program to find documents similar to the one that is open. Ca
 
 Then you try it, and there is a good deal to do. A model file is hundreds of megabytes if it is small and tens of gigabytes if it is large, too much for an installer. The user's computer may have a good graphics card or none. And the code that turns text into the numbers a model reads, and the numbers that come out into something usable, is different for each model.
 
-We have built a .NET library that takes care of these preparations, published as [LMSupply](https://github.com/iyulab/lm-supply). What is left for you is two lines.
+We have built a .NET library that takes care of these preparations, published as [LMSupply](https://github.com/iyulab/lm-supply). What is left for you is two steps.
 
-```
-await using var model = await LocalEmbedder.LoadAsync("auto");
-float[] embedding = await model.EmbedAsync("Hello, world!");
+```pseudo
+model  ← prepare an embedding model (auto: whichever suits this computer)
+vector ← give the model a text
 ```
 
 This one is an embedding, which is what a search for similar text uses. More than ten other jobs are called in the same way, among them generating text, translation, reading text in images, detecting objects, turning speech into text and making pictures. Each has its own package, so you add only what you use.
@@ -37,7 +37,7 @@ Downloading several gigabytes behind the user's back would not do, so you can as
 
 ## What auto does
 
-Write `"auto"`, and it picks a model to suit the computer. It looks at how much graphics memory and main memory there is and takes the largest model that fits, since larger ones are generally better.
+Write auto in place of a model name, and it picks a model to suit the computer. It looks at how much graphics memory and main memory there is and takes the largest model that fits, since larger ones are generally better.
 
 ```mermaid Figure 1. A request for a model looks at the machine, picks a model that fits, and downloads only when the store does not have it. Where downloads are switched off, a missing model is not fetched; an error reports it.
 flowchart TD
@@ -88,26 +88,6 @@ For the embedding, reranking, image description and text recognition models regi
 
 ## Trying it
 
-On .NET 10 or later, add the package for the feature you want.
+A small embedding model is the easiest start and runs well enough on a CPU. Turn two texts into vectors, measure how close they are, and you have the core of a search for similar documents. Generating text needs plenty of graphics memory to be useful.
 
-```
-dotnet add package LMSupply.Embedder
-```
-
-This example measures how similar two texts are. The model is downloaded only on the first run.
-
-```
-using LMSupply.Embedder;
-
-await using var model = await LocalEmbedder.LoadAsync("auto");
-
-float[][] embeddings = await model.EmbedAsync(new[]
-{
-    "First document",
-    "Second document",
-});
-
-float similarity = LocalEmbedder.CosineSimilarity(embeddings[0], embeddings[1]);
-```
-
-A small embedding model runs well enough on a CPU, while generating text needs plenty of graphics memory to be useful. Loaded models are also available through the standard AI interfaces of .NET and can be handed to other parts, such as [the search library](/en/technology/fluxindex/).
+Loaded models are also available through the standard AI interfaces of .NET and can be handed to other parts, such as [the search library](/en/technology/fluxindex/). The package for each feature and examples are in the [repository](https://github.com/iyulab/lm-supply#readme).

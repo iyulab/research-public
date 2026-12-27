@@ -18,7 +18,7 @@ related_tech: [lowline, formbase, formology]
 
 Say you need a form for requesting a quotation. The company name and e-mail address are required, the serial number should be asked only when the request is about hardware, and the amount should come out of quantity times price. In the syntax we have made, it is written like this.
 
-```
+```text
 # Quote request
 
 @company*: []
@@ -77,26 +77,6 @@ When showing a form written by somebody else, switch on `body-html="escape"`, wh
 
 ## Trying it
 
-The [demo](https://formdown.dev/demo) lets you write a form without installing anything. For a project, add the web component.
+The [demo](https://formdown.dev/demo) lets you write a form without installing anything.
 
-```
-npm install @formdown/ui
-```
-
-Give it the text and the form appears. `validate()` checks the values against the rules written next to each field.
-
-```
-import '@formdown/ui';
-
-const form = document.createElement('formdown-ui');
-form.content = '@company*: []\n@email*: @[]';
-document.body.append(form);
-
-function save() {
-  if (form.validate().isValid) {
-    console.log(form.data); // { company: "…", email: "…" }
-  }
-}
-```
-
-Messages are in English by default, and Korean ones are in `@formdown/core/messages/ko`. It has not reached 1.0, so it is worth reading the change log before moving to a new version.
+In a web service it is used as a web component. Give it the text and the form appears, and before saving it checks the values against the rules written next to each field. Messages are in English by default, and Korean ones are included. Installation is described in the [repository](https://github.com/iyulab/formdown#readme). It has not reached 1.0.

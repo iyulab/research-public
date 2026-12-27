@@ -59,41 +59,14 @@ flowchart TD
 
 ## 써 보려면
 
-.NET 프로젝트에는 `Gil`, Python에는 `iyulab-gil` 패키지를 더합니다. 코어는 Rust로 작성되어 패키지 안에 들어 있습니다.
+확정된 기록 세 건만 있어도 어떻게 답하는지 볼 수 있습니다.
 
-```
-dotnet add package Gil
-```
+| 확정된 기록 | 구성 요소 | 담당 팀 |
+|:---|:---|:---|
+| 1월 5일 | VPN | 네트워크 |
+| 1월 6일 | VPN | 네트워크 |
+| 1월 7일 | 청구서 | 정산 |
 
-확정된 기록 세 건으로 담당 팀을 채우는 예입니다. VPN에는 네트워크 팀이라고 답하고, 본 적 없는 프린터에는 답하지 않습니다.
+새 접수의 구성 요소가 VPN이면 «네트워크»라고 답하고, 무엇을 근거로 한 답인지도 함께 알려 줍니다. 프린터는 기록에 없으므로 답하지 않고 사람에게 맡깁니다. 기록이 충분히 쌓이면 임계값은 백테스트로 정합니다.
 
-```
-using Gil;
-
-using var schema = new Schema("ticket",
-[
-    new AttributeDefinition("component", AttributeRole.Observed),
-    new AttributeDefinition("team", AttributeRole.Decided) { KeyThreshold = 0.6 },
-]);
-
-// What people settled so far: one line per settlement, oldest first.
-var lines = string.Join('\n',
-    """{"id":"t1","settled_at":"2026-01-05T09:00:00Z","values":{"component":"vpn","team":"network"},"settlements":{"team":"Enter"}}""",
-    """{"id":"t2","settled_at":"2026-01-06T09:00:00Z","values":{"component":"vpn","team":"network"},"settlements":{"team":"Enter"}}""",
-    """{"id":"t3","settled_at":"2026-01-07T09:00:00Z","values":{"component":"invoice","team":"billing"},"settlements":{"team":"Enter"}}""");
-
-using var decider = new Decider();
-using var saved = SettledRecords.FromJsonLines(lines);
-decider.Put(schema, saved);
-
-foreach (var component in new[] { "vpn", "printer" })
-{
-    using var ticket = OpenRecord.Open(schema, "new-" + component, DateTimeOffset.UtcNow);
-    var team = ticket.Observe(decider, "component", component).Single(a => a.Attribute == "team");
-    Console.WriteLine(team.Answered
-        ? $"{component}: {team.Candidates[0].Value} (from {team.Source})"
-        : $"{component}: no answer — a person decides");
-}
-```
-
-여기서는 임계값을 손으로 적었습니다. 백테스트로 임계값을 자동 튜닝하는 방법은 저장소 문서에 있습니다. 아직 초기 단계라 버전이 바뀔 때 코드를 고쳐야 할 수 있습니다.
+.NET과 Python에서 쓸 수 있습니다. 설치 방법과 예제는 [GitHub 저장소](https://github.com/iyulab/gil#readme)에 있습니다. 아직 초기 단계입니다.

@@ -48,37 +48,12 @@ There is a similar limit when several agents are combined. Let agents pass work 
 
 ## Trying it
 
-Add two packages to a console project on .NET 10 or later.
+You can start with a model server on your own computer and move to a cloud model later. A program decides three things.
 
-```
-dotnet add package IronHive.Core
-dotnet add package IronHive.Providers.OpenAI.Compatible
-```
+| What you decide | Starting locally | Moving to the cloud |
+|:---|:---|:---|
+| Provider | The address of your server | Add that company's provider |
+| Model | The name of the model on the server | The name of that company's model |
+| The agent's instructions and tools | Written by you | Unchanged |
 
-This code talks to a server on your own computer. Replace the address and the model name with yours.
-
-```
-using IronHive.Abstractions;
-using IronHive.Abstractions.Messages.Content;
-using IronHive.Core;
-using IronHive.Core.Agent;
-using IronHive.Providers.OpenAI.Compatible;
-
-var hive = new HiveServiceBuilder()
-    .AddOpenAICompatibleProviders("local",
-        new OpenAICompatibleConfig { BaseUrl = "http://localhost:8080" })
-    .Build();
-
-var agent = hive.CreateAgentFrom(cfg =>
-{
-    cfg.Provider = "local";
-    cfg.Model = "my-model";
-    cfg.Instructions = "Answer in one sentence.";
-});
-
-var reply = await agent.InvokeAsync("Why do bees dance?");
-foreach (var text in reply.Message?.Content.OfType<TextMessageContent>() ?? [])
-    Console.WriteLine(text.Value);
-```
-
-To move to a cloud model, add and register that company's package and change `cfg.Provider` and `cfg.Model`. Models are also available as `IChatClient`, the standard AI interface of .NET, for code that expects it. It has not reached 1.0.
+Models are also available through the standard AI interface of .NET, so other libraries that use it connect directly. Installation and examples are in the [repository](https://github.com/iyulab/ironhive#readme). It has not reached 1.0.

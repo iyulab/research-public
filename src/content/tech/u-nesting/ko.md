@@ -88,35 +88,6 @@ flowchart TD
 
 [데모 페이지](https://iyulab.github.io/u-nesting/)에서 설치 없이 부품과 알고리즘을 바꿔 가며 볼 수 있습니다. 연산은 브라우저 안에서 합니다.
 
-Rust에서는 한 줄을 추가합니다.
+프로그램에 넣을 때 정하는 것은 부품의 외곽선과 수량, 허용할 회전 각도, 판의 크기, 부품 사이와 가장자리의 간격, 배치 알고리즘입니다. 결과로 부품마다 위치와 각도를 받습니다. 곡선은 지원하지 않으므로 짧은 선분으로 근사해서 넣어야 합니다. 같은 결과를 재현하려면 난수 시드를 지정합니다.
 
-```
-[dependencies]
-u-nesting = "0.31"
-```
-
-100×50 사각형 다섯 개를 1000×500 판에 놓는 예입니다. 부품 사이는 3, 가장자리는 10을 띄웁니다.
-
-```
-use u_nesting::d2::{Boundary2D, Geometry2D, Nester2D};
-use u_nesting::{Config, Solver, Strategy};
-
-let geometries = vec![
-    Geometry2D::new("G1")
-        .with_polygon(vec![(0.0, 0.0), (100.0, 0.0), (100.0, 50.0), (0.0, 50.0)])
-        .with_quantity(5)
-        .with_rotations_deg(vec![0.0, 90.0, 180.0, 270.0]),
-];
-
-let boundary = Boundary2D::rectangle(1000.0, 500.0);
-
-let config = Config::new()
-    .with_strategy(Strategy::NfpGuided)
-    .with_spacing(3.0)
-    .with_margin(10.0);
-
-let result = Nester2D::new(config).solve(&geometries, &boundary).unwrap();
-assert_eq!(result.placements.len(), 5);
-```
-
-Python은 `u-nesting`, .NET은 `UNesting`, JavaScript는 `@iyulab/u-nesting`입니다. 곡선은 지원하지 않으므로 짧은 선분으로 근사해서 넣어야 합니다. 같은 결과를 재현하려면 난수 시드를 지정합니다. 아직 1.0 이전입니다.
+Rust, Python, .NET, JavaScript에서 쓸 수 있고, 언어별 설치 방법과 예제는 [GitHub 저장소](https://github.com/iyulab/u-nesting#readme)에 있습니다. 아직 1.0 이전입니다.

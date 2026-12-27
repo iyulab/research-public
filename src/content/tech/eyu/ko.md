@@ -72,33 +72,13 @@ flowchart TD
 
 ## 써 보려면
 
-```
-dotnet add package Eyu.Core --version 0.25.2
-```
+새로 들어온 고객 레코드가 이미 있는 고객 가운데 누구인지 LLM 없이 매칭하면 이렇게 나뉩니다. 새 레코드는 이름이 김민지, 전화번호가 010-1234-5678, 도시가 서울입니다.
 
-새로 들어온 레코드가 기존 엔터티와 같은 사람인지 LLM 없이 매칭하는 예입니다.
+| 기존 고객 | 전화번호 | 도시 | 새 레코드와 같은 필드 | 판정 |
+|:---|:---|:---|:---|:---|
+| 김민지 | 010-1234-5678 | 서울 | 이름, 전화번호, 도시 | 같은 사람 |
+| 김민지 | 010-9876-5432 | 대구 | 이름 | 사람이 확인 |
+| 박서연 | 010-4444-5555 | 서울 | 도시 | 사람이 확인 |
+| 이준호 | 010-2222-3333 | 부산 | 없음 | 후보에서 제외 |
 
-```
-using Eyu.Core.Linkage;
-using Eyu.Core.Records;
-
-RawRecord[] population =
-[
-    new("c-1", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-1234-5678", ["city"] = "Seoul" }),
-    new("c-2", new Dictionary<string, string?> { ["name"] = "Lee Junho", ["phone"] = "010-2222-3333", ["city"] = "Busan" }),
-    new("c-3", new Dictionary<string, string?> { ["name"] = "Park Seoyeon", ["phone"] = "010-4444-5555", ["city"] = "Seoul" }),
-    new("c-4", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-9876-5432", ["city"] = "Daegu" }),
-];
-KnownEntity[] known = [.. population.Select(r => new KnownEntity(r.Id, r.Fields["name"]!, "Customer", [r]))];
-
-var nonMatch = LinkagePipeline.EstimateNonMatchAgreement(population);
-var parameters = FieldLinkageParameters.FromNonMatchAgreement(nonMatch, matchAgreement: 0.92, matchPrior: 0.001);
-
-RawRecord incoming = new("new-1", new Dictionary<string, string?> { ["name"] = "Kim Minji", ["phone"] = "010-1234-5678", ["city"] = "Seoul" });
-var analysis = LinkagePipeline.Analyze([incoming], known, parameters);
-
-foreach (var c in analysis.KnownCandidates.OrderByDescending(c => c.LogLikelihoodRatio))
-    Console.WriteLine($"{c.RecordId} ~ {c.KnownEntityKey}: {c.Classification}");
-```
-
-이름과 전화번호와 도시가 모두 같은 `c-1`은 같은 사람으로 나옵니다. 이름만 같은 `c-4`와 도시만 같은 `c-3`은 사람이 볼 쌍으로 남고, 일치하는 필드가 없는 `c-2`는 빠집니다. LLM을 연동하는 예는 README에 있습니다. 아직 1.0 이전입니다.
+프로그램에서 쓰는 방법과 LLM을 연동하는 방법은 [GitHub 저장소](https://github.com/iyulab/Eyu#readme)에 있습니다. .NET 라이브러리이고, 아직 1.0 이전입니다.

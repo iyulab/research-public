@@ -60,18 +60,13 @@ LegateAI가 맡는 것은 판단까지입니다. 어떤 기준을 둘지는 쓰�
 
 ## 써 보려면
 
-```
-dotnet add package LegateAI
-```
+외부에 드러나는 결정을 혼자 해도 되는지 물어보면 이렇게 답합니다.
 
-레코드는 JSON이라 다른 언어에서는 JSON을 한 줄씩 주고받는 `legate` CLI로 같은 판단을 얻을 수 있습니다. 외부에 드러나는 결정을 혼자 해도 되는지 물어보는 예입니다(.NET 11 SDK).
+| 질문 | 이 결정의 답 |
+|:---|:---|
+| 되돌리는 방법이 적혀 있는가 | 예 |
+| 맡은 범위 안의 일인가 | 예 |
+| 외부에 드러나는가 | 예 |
+| **혼자 결정해도 되는가** | **아니요. 외부에 드러나기 때문입니다** |
 
-```
-git clone https://github.com/iyulab/LegateAI
-cd LegateAI
-echo '{"op":"floor","floor":{"way_back_named":true,"inside_commission":true,"visible_outside":true}}' | dotnet run --project src/LegateAI.Cli
-
-{"permits_alone":false,"reasons":["visible_outside"]}
-```
-
-혼자 할 수 없다는 답과 이유가 돌아옵니다. 아직 초기 단계이고 레코드 스펙은 초안 0.2입니다.
+.NET 라이브러리와 CLI가 있습니다. 레코드는 JSON이라 다른 언어로 만든 에이전트도 CLI와 한 줄씩 주고받으며 같은 판단을 얻습니다. 설치 방법과 레코드 스펙은 [GitHub 저장소](https://github.com/iyulab/LegateAI#readme)에 있습니다. 아직 초기 단계이고 레코드 스펙은 초안 0.2입니다.

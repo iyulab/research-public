@@ -59,41 +59,14 @@ It is no use for fields that past records cannot settle, such as names or free t
 
 ## Trying it
 
-Add the package `Gil` to a .NET project, or `iyulab-gil` in Python. The core is written in Rust and is inside the package.
+Three settled records are enough to see how it answers.
 
-```
-dotnet add package Gil
-```
+| Settled on | Component | Team |
+|:---|:---|:---|
+| 5 January | VPN | network |
+| 6 January | VPN | network |
+| 7 January | invoice | billing |
 
-This example fills in the team from three settled records. It answers "network" for the VPN and gives no answer for a printer, which it has never seen.
+For a new ticket about the VPN it answers "network" and says where the answer came from. A printer is not in the records, so it gives no answer and leaves the matter to a person. Once there are enough records, the threshold is chosen by replaying them.
 
-```
-using Gil;
-
-using var schema = new Schema("ticket",
-[
-    new AttributeDefinition("component", AttributeRole.Observed),
-    new AttributeDefinition("team", AttributeRole.Decided) { KeyThreshold = 0.6 },
-]);
-
-// What people settled so far: one line per settlement, oldest first.
-var lines = string.Join('\n',
-    """{"id":"t1","settled_at":"2026-01-05T09:00:00Z","values":{"component":"vpn","team":"network"},"settlements":{"team":"Enter"}}""",
-    """{"id":"t2","settled_at":"2026-01-06T09:00:00Z","values":{"component":"vpn","team":"network"},"settlements":{"team":"Enter"}}""",
-    """{"id":"t3","settled_at":"2026-01-07T09:00:00Z","values":{"component":"invoice","team":"billing"},"settlements":{"team":"Enter"}}""");
-
-using var decider = new Decider();
-using var saved = SettledRecords.FromJsonLines(lines);
-decider.Put(schema, saved);
-
-foreach (var component in new[] { "vpn", "printer" })
-{
-    using var ticket = OpenRecord.Open(schema, "new-" + component, DateTimeOffset.UtcNow);
-    var team = ticket.Observe(decider, "component", component).Single(a => a.Attribute == "team");
-    Console.WriteLine(team.Answered
-        ? $"{component}: {team.Candidates[0].Value} (from {team.Source})"
-        : $"{component}: no answer — a person decides");
-}
-```
-
-The threshold is written by hand here. The repository explains how to have it chosen from records. The library is at an early stage, and a new version may require changes to your code.
+It can be used from .NET and Python. Installation and examples are in the [repository](https://github.com/iyulab/gil#readme). The library is at an early stage.

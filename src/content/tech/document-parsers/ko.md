@@ -82,26 +82,4 @@ Word나 PowerPoint는 사정이 낫습니다. 제목과 표가 파일에 태그�
 
 [PDF](https://iyulab.github.io/unpdf/), [오피스 문서](https://iyulab.github.io/undoc/), [한글 문서](https://iyulab.github.io/unhwp/) 데모 페이지에 파일을 드래그 앤 드롭하면 설치 없이 결과를 볼 수 있습니다. 파일은 브라우저 안에서만 처리됩니다.
 
-CLI는 저장소의 릴리스에서 받거나 Rust로 설치합니다.
-
-```
-cargo install unpdf-cli
-cargo install undoc-cli
-cargo install unhwp-cli
-```
-
-문서 이름을 주면 옆에 결과 폴더가 생깁니다.
-
-```
-unpdf contract.pdf
-undoc report.docx
-unhwp notice.hwp
-```
-
-언어별 패키지 이름입니다.
-
-| | Rust | .NET | Python | JavaScript |
-|:---|:---|:---|:---|:---|
-| PDF | `unpdf` | `Unpdf` | `unpdf-markdown` | `@iyulab/unpdf` |
-| 오피스 문서 | `undoc` | `Undoc` | `undoc` | `@iyulab/undoc` |
-| 한글 문서 | `unhwp` | `Unhwp` | `unhwp` | `@iyulab/unhwp` |
+파일이 많을 때는 CLI로 처리합니다. 문서마다 옆에 결과 폴더가 생깁니다. 프로그램에 넣을 때는 Rust, .NET, Python, JavaScript 패키지 가운데 하나를 씁니다. 설치 방법과 예제는 [PDF](https://github.com/iyulab/unpdf#readme), [오피스 문서](https://github.com/iyulab/undoc#readme), [한글 문서](https://github.com/iyulab/unhwp#readme) 저장소에 있습니다.

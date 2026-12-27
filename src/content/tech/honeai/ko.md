@@ -75,42 +75,11 @@ flowchart TD
 
 ## 써 보려면
 
-.NET 10 이상에서 씁니다. 코어 패키지는 외부 의존성이 없습니다.
+가장 작은 구성은 규칙 하나와 사람 하나입니다. 문장에 «균열»이 있으면 불량, 없으면 정상이라고 답하는 규칙을 두고 «표면이 매끄럽다»를 넣어 봅니다.
 
-```
-dotnet add package HoneAI.Core
-```
+1. 규칙이 «정상»이라고 답합니다.
+2. 이 규칙에는 아직 혼자 결정할 자격이 없으므로 사람에게 에스컬레이션합니다.
+3. 사람의 답이 최종 결정이 됩니다.
+4. 규칙의 답도 기록되어, 나중에 자격을 따질 근거가 됩니다.
 
-규칙 하나와 사람 하나로 구성한 가장 작은 예입니다.
-
-```
-using HoneAI;
-using HoneAI.Routing;
-
-var rule = Judge.From<string, string>(
-    new Tier { Id = "rule", Kind = JudgeKind.System1, Version = "1", CostRank = 1 },
-    (text, _, _) => ValueTask.FromResult(JudgeVerdict<string>.Answer(
-        text.Contains("crack") ? "defect" : "normal")));
-
-var person = Judge.From<string, string>(
-    new Tier { Id = "person", Kind = JudgeKind.Human, Version = "1", CostRank = 2 },
-    (text, _, _) =>
-    {
-        Console.Write($"{text} — normal / defect? ");
-        return ValueTask.FromResult(JudgeVerdict<string>.Answer(Console.ReadLine()!));
-    });
-
-var router = new TieredRouter<string, string>(
-    [rule, person],
-    SettlementPolicy.Categorical(settleable: ["normal"], mustCatch: ["defect"]),
-    SliceKey.From<string>("v1", _ => "line-a"),
-    decisionIdOf: text => text,
-    snapshot: () => null);
-
-var decision = await router.DecideAsync("smooth surface");
-foreach (var step in decision.Steps)
-    Console.WriteLine($"{step.Tier.Id}: {step.Verdict.Value} ({step.Outcome})");
-Console.WriteLine($"{decision.Prediction.Value} by {decision.Prediction.Provenance.TierId}");
-```
-
-실행하면 규칙이 «normal»이라고 답했는데도 사람에게 에스컬레이션합니다. 아직 아무 자격도 주지 않았기 때문입니다. 규칙의 답은 기록되어 나중에 자격을 따질 근거가 됩니다. 아직 1.0 이전이라 버전이 바뀔 때 코드를 고쳐야 할 수 있습니다.
+설치 방법과 예제 코드는 [GitHub 저장소](https://github.com/iyulab/HoneAI#readme)에 있습니다. .NET 라이브러리이고, 아직 1.0 이전입니다.

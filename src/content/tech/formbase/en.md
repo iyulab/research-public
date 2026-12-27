@@ -20,11 +20,11 @@ related_tech: [formdown, eyu, formology]
 
 Three orders have come in.
 
-```
-{ "customer": "Hanbit", "total": 42 }
-{ "customer": "Saebom", "total": "to be agreed" }
-{ "customer": "Hanbit", "total": 18, "due": "2026-12-30" }
-```
+| Order | What came in |
+|:---|:---|
+| First | customer Hanbit, amount 42 |
+| Second | customer Saebom, amount "to be agreed" |
+| Third | customer Hanbit, amount 18, due 2026-12-30 |
 
 The amount of the second is not a number. A system whose amount column holds numbers will refuse to store this order, or, following a rule somebody once wrote, turn the amount into 0 and store that. The third order has a due date, which the first two lacked. If nobody made a column for it, it is thrown away.
 
@@ -32,9 +32,9 @@ Business systems usually begin with the table. Only after deciding which columns
 
 ## A table is something you can make again
 
-All three orders are stored as they arrived. Tell it later that `customer` is text and `total` is an integer, and at that point a table appears. The second amount cannot be read as an integer, so that cell stays empty, and a separate note says which field of which record could not be read and why.
+All three orders are stored as they arrived. Tell it later that the customer is text and the amount is an integer, and at that point a table appears. The second amount cannot be read as an integer, so that cell stays empty, and a separate note says which field of which record could not be read and why.
 
-When the due date becomes important a few months on, you add `due` as a date and make the table again, and the due date of the third order shows up. It was not thrown away on arrival, so it can be recovered. There is no separate job of moving old data into a new shape. Reading the originals again from the start gives the new table. If only new records have been added, only those are read.
+When the due date becomes important a few months on, you add it as a date and make the table again, and the due date of the third order shows up. It was not thrown away on arrival, so it can be recovered. There is no separate job of moving old data into a new shape. Reading the originals again from the start gives the new table. If only new records have been added, only those are read.
 
 ```mermaid Figure 1. Records are first stored as originals. Once the columns are decided, the table is made from them, and what could not be read is kept aside with the reason. Decide the columns again, and the table is made again from the same originals.
 flowchart TD
@@ -83,27 +83,11 @@ Putting records straight into a table without keeping them takes the least space
 
 ## Trying it
 
-Start the service so that it is open only to your own computer.
+It runs as a single container and is used over HTTP. The steps are those of the orders above.
 
-```
-docker run -p 127.0.0.1:8080:8080 ghcr.io/iyulab/formbase:0.43.0
-```
+1. Send the orders. No field has been defined yet.
+2. Define the fields the table should have, and their types.
+3. Have the table made.
+4. Read it, filtered and sorted.
 
-From another terminal, send a record, define the fields, make the table and read it.
-
-```
-H='Content-Type: application/json'; B=http://127.0.0.1:8080
-
-curl -X POST $B/formtypes/orders/documents -H "$H" \
-  -d '{ "customer": "ada", "total": 42 }'
-
-curl -X PUT $B/formtypes/orders/declaration -H "$H" \
-  -d '{ "tableName": "orders", "declarationVersion": 1,
-        "fields": [ { "name": "customer", "type": "text" },
-                    { "name": "total", "type": "integer" } ] }'
-
-curl -X POST $B/formtypes/orders/projection
-curl "$B/formtypes/orders/records?filter=customer:ada&orderBy=-total"
-```
-
-The first request is sent before any field is defined. With the initial settings the data are held in memory and vanish on restart, and there is no access key, so both need to be set before real use. For a .NET program, start with the packages `Formbase.Core` and `Formbase.DependencyInjection`. It has not reached 1.0.
+With the initial settings the data are held in memory and vanish on restart, and there is no access key, so both need to be set before real use. The [README](https://github.com/iyulab/Formbase#readme) explains how to run it, and the [HTTP API](https://github.com/iyulab/Formbase/blob/main/docs/API.md) document describes the requests. It has not reached 1.0.

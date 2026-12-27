@@ -56,14 +56,11 @@ related_tech: [honeai, formbase]
 
 ## 써 보려면
 
-.NET SDK가 있으면 됩니다. 설치하고, 폴더를 만들고, 학습하고, 예측하는 네 단계입니다.
+CLI에서 네 단계로 씁니다.
 
-```
-dotnet tool install --global mloop
-mloop init my-ml-project --task regression
-cd my-ml-project
-mloop train datasets/train.csv --label price --time 60
-mloop predict
-```
+1. 도구를 설치합니다. .NET SDK가 있으면 됩니다.
+2. 작업의 종류를 골라 프로젝트 폴더를 만듭니다. 집값처럼 숫자를 예측한다면 회귀입니다.
+3. CSV 파일, 예측할 열, 학습에 쓸 시간을 정해 학습합니다.
+4. 가장 좋은 모델로 새 데이터를 예측합니다.
 
-이미지와 텍스트를 다루는 작업은 처음 쓸 때 필요한 런타임을 다운로드합니다. CP949나 EUC-KR로 저장된 한글 파일은 자동으로 인코딩을 변환해 읽습니다.
+이미지와 텍스트를 다루는 작업은 처음 쓸 때 필요한 런타임을 다운로드합니다. CP949나 EUC-KR로 저장된 한글 파일은 자동으로 인코딩을 변환해 읽습니다. 명령은 [GitHub 저장소](https://github.com/iyulab/MLoop#readme)에 있습니다.

@@ -75,42 +75,11 @@ If a mistake costs the same wherever it happens and the aim is to ask people les
 
 ## Trying it
 
-It needs .NET 10 or later. The core package depends on no other packages.
+The smallest arrangement has one rule and one person. Say the rule answers "defect" when a sentence contains "crack" and "normal" otherwise, and it is given "smooth surface".
 
-```
-dotnet add package HoneAI.Core
-```
+1. The rule answers "normal".
+2. It has not yet been given the standing to decide alone, so the person is asked.
+3. The person's answer is the decision.
+4. The rule's answer is recorded as well, and will count as evidence later.
 
-The smallest example has one rule and one person.
-
-```
-using HoneAI;
-using HoneAI.Routing;
-
-var rule = Judge.From<string, string>(
-    new Tier { Id = "rule", Kind = JudgeKind.System1, Version = "1", CostRank = 1 },
-    (text, _, _) => ValueTask.FromResult(JudgeVerdict<string>.Answer(
-        text.Contains("crack") ? "defect" : "normal")));
-
-var person = Judge.From<string, string>(
-    new Tier { Id = "person", Kind = JudgeKind.Human, Version = "1", CostRank = 2 },
-    (text, _, _) =>
-    {
-        Console.Write($"{text} — normal / defect? ");
-        return ValueTask.FromResult(JudgeVerdict<string>.Answer(Console.ReadLine()!));
-    });
-
-var router = new TieredRouter<string, string>(
-    [rule, person],
-    SettlementPolicy.Categorical(settleable: ["normal"], mustCatch: ["defect"]),
-    SliceKey.From<string>("v1", _ => "line-a"),
-    decisionIdOf: text => text,
-    snapshot: () => null);
-
-var decision = await router.DecideAsync("smooth surface");
-foreach (var step in decision.Steps)
-    Console.WriteLine($"{step.Tier.Id}: {step.Verdict.Value} ({step.Outcome})");
-Console.WriteLine($"{decision.Prediction.Value} by {decision.Prediction.Provenance.TierId}");
-```
-
-Run it, and it asks the person even though the rule has already answered "normal". No standing has been given yet. The rule's answer is recorded and will count as evidence later. The library has not reached 1.0, and a new version may require changes to your code.
+Installation and examples are in the [repository](https://github.com/iyulab/HoneAI#readme). It is a .NET library and has not reached 1.0.

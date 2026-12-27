@@ -18,15 +18,15 @@ related_tech: [formdown, gil]
 
 A report of an equipment fault has three fields: which machine, what is wrong, and which team should take it. The first two are written down as seen. The third is a judgment. Someone who has worked there for years looks at the machine and the symptom and writes the team. Someone new has to ask. The answer is in the old reports, and the form does not tell them.
 
-[Lowline](https://github.com/iyulab/lowline) is our technology for letting a form learn from past records. The form is written as text.
+[Lowline](https://github.com/iyulab/lowline) is our technology for letting a form learn from past records. The form says, for each field, whether it is written down as seen or judged.
 
-```
-@equipment: [text]
-@symptom: [text]
-@owner: [radio options="equipment,accounts,payroll,facilities" suggest:role=judged]
-```
+| Field | Input | Kind |
+|:---|:---|:---|
+| Machine | text | written as seen |
+| Symptom | text | written as seen |
+| Team | one of equipment, accounts, payroll, facilities | judged by a person → suggested |
 
-`suggest:role=judged` on the last line says that this field is a judgment and should get a suggestion. Fill in the machine and the symptom, and one appears for the team, along with the records it is based on. It becomes a value only when a person accepts or corrects it, and the outcome is evidence for the next suggestion.
+Only the field that is judged gets a suggestion. Fill in the machine and the symptom, and one appears for the team, along with the records it is based on. It becomes a value only when a person accepts or corrects it, and the outcome is evidence for the next suggestion.
 
 There is an app for Windows, ready to use, and an engine to put into your own program. The app keeps documents as ordinary files in a folder on your computer and works without an account or a connection. Documents written on the same form can be seen together as one table.
 
@@ -65,20 +65,4 @@ Nor does this show whether the answer was really right. That the suggestion matc
 
 [Download the app](https://github.com/iyulab/lowline-releases/releases/latest) and choose an empty folder. A sample form is included. The syntax of forms is described in [input forms written as text](/en/technology/formdown/).
 
-For your own web service, add the engine to the server and the element to the page.
-
-```
-dotnet add package Lowline
-npm install @iyulab/lowline-form
-```
-
-```
-<lowline-form src="/lowline" form="intake" record="r-17"></lowline-form>
-<script type="module">
-  import '@iyulab/lowline-form'
-  const form = document.querySelector('lowline-form')
-  form.content = '@customer: [text]\n@owner: [select options="kim,lee"]'
-</script>
-```
-
-Call `form.save()` when saving, and what was shown and what the person did with it are passed on together with the values. The repository has an example server with the routes the element uses. The engine is under the MIT licence and the app under AGPL-3.0, and both are at an early stage.
+For your own web service, add the engine to the server and the form element to the page. On saving, what was suggested and what the person did with it are passed on together with the values and count as evidence for the next suggestion. Installation and an example server are in the [repository](https://github.com/iyulab/lowline#readme). The engine is under the MIT licence and the app under AGPL-3.0, and both are at an early stage.

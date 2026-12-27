@@ -48,37 +48,12 @@ IronHive는 모델이 받지 않는 값을 빼고 보냅니다. 대신 뺐다는
 
 ## 써 보려면
 
-.NET 10 이상의 콘솔 프로젝트에 패키지 둘을 더합니다.
+로컬 LLM 서버로 시작해 클라우드 모델로 옮겨 갈 수 있습니다. 프로그램이 정하는 것은 셋입니다.
 
-```
-dotnet add package IronHive.Core
-dotnet add package IronHive.Providers.OpenAI.Compatible
-```
+| 정하는 것 | 로컬에서 시작할 때 | 클라우드로 옮길 때 |
+|:---|:---|:---|
+| 프로바이더 | 로컬 서버의 주소 | 그 회사의 프로바이더를 추가 |
+| 모델 | 서버에 올린 모델의 이름 | 그 회사의 모델 이름 |
+| 에이전트의 지시문과 도구 | 직접 작성 | 그대로 |
 
-로컬 LLM 서버를 호출하는 코드입니다. 주소와 모델 이름을 자기 것으로 바꿉니다.
-
-```
-using IronHive.Abstractions;
-using IronHive.Abstractions.Messages.Content;
-using IronHive.Core;
-using IronHive.Core.Agent;
-using IronHive.Providers.OpenAI.Compatible;
-
-var hive = new HiveServiceBuilder()
-    .AddOpenAICompatibleProviders("local",
-        new OpenAICompatibleConfig { BaseUrl = "http://localhost:8080" })
-    .Build();
-
-var agent = hive.CreateAgentFrom(cfg =>
-{
-    cfg.Provider = "local";
-    cfg.Model = "my-model";
-    cfg.Instructions = "한 문장으로 답합니다.";
-});
-
-var reply = await agent.InvokeAsync("벌은 왜 춤을 추나요?");
-foreach (var text in reply.Message?.Content.OfType<TextMessageContent>() ?? [])
-    Console.WriteLine(text.Value);
-```
-
-클라우드 모델로 전환하려면 그 프로바이더의 패키지를 더해 등록하고 `cfg.Provider`와 `cfg.Model`을 바꿉니다. .NET의 표준 AI 인터페이스인 `IChatClient`로도 제공하므로 그 인터페이스를 받는 코드에 바로 연결할 수 있습니다. 아직 1.0 이전입니다.
+.NET의 표준 AI 인터페이스로도 제공하므로, 그 인터페이스를 쓰는 다른 라이브러리와 바로 연결됩니다. 설치 방법과 예제는 [GitHub 저장소](https://github.com/iyulab/ironhive#readme)에 있습니다. 아직 1.0 이전입니다.

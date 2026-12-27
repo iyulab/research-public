@@ -56,14 +56,11 @@ This does not remove the slant. To learn the true accuracy, someone has to look 
 
 ## Trying it
 
-All you need is the .NET SDK. There are four steps: install, create a folder, train, predict.
+It is used from the command line, in four steps.
 
-```
-dotnet tool install --global mloop
-mloop init my-ml-project --task regression
-cd my-ml-project
-mloop train datasets/train.csv --label price --time 60
-mloop predict
-```
+1. Install the tool. All you need is the .NET SDK.
+2. Choose the kind of task and create a project folder. Predicting a number, such as a price, is regression.
+3. Train, giving the CSV file, the column to predict and the time to spend.
+4. Predict on new data with the best model.
 
-Tasks on images and text download the runtime they need the first time. Korean files saved in CP949 or EUC-KR are converted automatically.
+Tasks on images and text download the runtime they need the first time. Korean files saved in CP949 or EUC-KR are converted automatically. The commands are in the [repository](https://github.com/iyulab/MLoop#readme).

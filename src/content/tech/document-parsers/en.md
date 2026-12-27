@@ -82,26 +82,4 @@ Some documents cannot be read at all. A PDF scanned from paper contains no lette
 
 Drop a file on the demo page for [PDF](https://iyulab.github.io/unpdf/), [Office documents](https://iyulab.github.io/undoc/) or [HWP](https://iyulab.github.io/unhwp/) to see the result without installing anything. The file is read inside your browser and goes nowhere else.
 
-The command-line tools can be downloaded from the releases of each repository or installed with Rust.
-
-```
-cargo install unpdf-cli
-cargo install undoc-cli
-cargo install unhwp-cli
-```
-
-Give one the name of a document, and a folder with the result appears next to it.
-
-```
-unpdf contract.pdf
-undoc report.docx
-unhwp notice.hwp
-```
-
-These are the package names for use in programs.
-
-| | Rust | .NET | Python | JavaScript |
-|:---|:---|:---|:---|:---|
-| PDF | `unpdf` | `Unpdf` | `unpdf-markdown` | `@iyulab/unpdf` |
-| Office documents | `undoc` | `Undoc` | `undoc` | `@iyulab/undoc` |
-| HWP | `unhwp` | `Unhwp` | `unhwp` | `@iyulab/unhwp` |
+For many files there are command-line tools, which leave a folder with the result next to each document. For use in programs there are packages for Rust, .NET, Python and JavaScript. Installation and examples are in the repositories for [PDF](https://github.com/iyulab/unpdf#readme), [Office documents](https://github.com/iyulab/undoc#readme) and [HWP](https://github.com/iyulab/unhwp#readme).

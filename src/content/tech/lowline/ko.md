@@ -18,15 +18,15 @@ related_tech: [formdown, gil]
 
 설비 고장 접수증에는 필드가 셋 있습니다. 어느 설비인지, 증상이 무엇인지, 어느 팀이 맡을지. 앞의 둘은 본 대로 적으면 되고 셋째는 판단입니다. 오래 일한 사람은 설비와 증상만 보고 담당을 적습니다. 새로 온 사람은 물어봐야 합니다. 답은 지난 접수증에 다 있는데 폼은 그것을 알려 주지 않습니다.
 
-[Lowline](https://github.com/iyulab/lowline)은 폼이 과거 기록을 학습해 필드 값을 추천하게 하는 저희 기술입니다. 폼은 텍스트로 정의합니다.
+[Lowline](https://github.com/iyulab/lowline)은 폼이 과거 기록을 학습해 필드 값을 추천하게 하는 저희 기술입니다. 폼을 정의할 때 필드마다 본 대로 적는 것인지 판단하는 것인지를 함께 적습니다.
 
-```
-@설비: [text]
-@증상: [text]
-@담당: [radio options="장비,계정,급여,시설" suggest:role=judged]
-```
+| 필드 | 입력 | 성격 |
+|:---|:---|:---|
+| 설비 | 텍스트 | 본 대로 적는다 |
+| 증상 | 텍스트 | 본 대로 적는다 |
+| 담당 | 장비 · 계정 · 급여 · 시설 중 선택 | 사람이 판단한다 → 추천한다 |
 
-마지막 줄의 `suggest:role=judged`가 이 필드는 사람이 판단하는 항목이니 추천해 달라는 표시입니다. 설비와 증상을 입력하면 담당에 추천값이 뜹니다. 어떤 기록을 근거로 한 추천인지도 함께 보입니다. 사람이 받아들이거나 고쳐서 확정해야 값이 되고, 그 결과가 다음 추천의 근거가 됩니다.
+추천은 판단하는 필드에만 붙습니다. 설비와 증상을 입력하면 담당에 추천값이 뜹니다. 어떤 기록을 근거로 한 추천인지도 함께 보입니다. 사람이 받아들이거나 고쳐서 확정해야 값이 되고, 그 결과가 다음 추천의 근거가 됩니다.
 
 바로 쓸 수 있는 Windows용 데스크톱 앱과, 자기 서비스에 임베드하는 엔진이 있습니다. 앱은 문서를 로컬 폴더에 일반 파일로 저장하고, 계정 없이 오프라인에서도 동작합니다. 같은 폼으로 쓴 문서들은 표 하나로 모아 볼 수 있습니다.
 
@@ -65,20 +65,4 @@ flowchart TD
 
 [앱을 다운로드해](https://github.com/iyulab/lowline-releases/releases/latest) 빈 폴더를 고르면 예시 폼이 들어 있습니다. 폼의 문법은 [텍스트로 정의하는 입력 폼](/technology/formdown/)에서 볼 수 있습니다.
 
-자기 웹 서비스에 넣을 때는 서버에 엔진을, 페이지에 웹 컴포넌트를 추가합니다.
-
-```
-dotnet add package Lowline
-npm install @iyulab/lowline-form
-```
-
-```
-<lowline-form src="/lowline" form="intake" record="r-17"></lowline-form>
-<script type="module">
-  import '@iyulab/lowline-form'
-  const form = document.querySelector('lowline-form')
-  form.content = '@customer: [text]\n@owner: [select options="kim,lee"]'
-</script>
-```
-
-저장할 때 `form.save()`를 호출하면 무엇을 추천했고 사용자가 수락했는지 수정했는지가 값과 함께 전송됩니다. 컴포넌트와 서버가 통신하는 엔드포인트를 구현한 예제가 GitHub 저장소에 있습니다. 엔진은 MIT, 앱은 AGPL-3.0 라이선스이고 아직 초기 단계입니다.
+자기 웹 서비스에 넣을 때는 서버에 엔진을, 페이지에 웹 컴포넌트를 추가합니다. 저장할 때는 무엇을 추천했고 사용자가 수락했는지 수정했는지가 값과 함께 전송되어 다음 추천의 근거가 됩니다. 설치 방법과 서버 예제는 [GitHub 저장소](https://github.com/iyulab/lowline#readme)에 있습니다. 엔진은 MIT, 앱은 AGPL-3.0 라이선스이고 아직 초기 단계입니다.
