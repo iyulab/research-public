@@ -57,6 +57,10 @@ It fails when the text names something a reader outside cannot look up, such as 
 
 A page carries a publication date and an update date. When a change would make someone who relied on the earlier text wrong, add an entry to `updates`. A retracted page stays online with `retracted` set.
 
+## For search engines and language models
+
+`/sitemap.xml`, `/llms.txt`, `/llms-full.txt` and `/en/llms-full.txt` are built from the pages themselves (`src/lib/site-pages.ts`). A page's date is the day its source file last changed in the commit history, so build from a full clone. The `<key>.txt` file in `public/` is the site's public [IndexNow](https://www.indexnow.org/) key.
+
 ## Deploy
 
 The site is built locally and uploaded as static assets to Cloudflare (no server code).
