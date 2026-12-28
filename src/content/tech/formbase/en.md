@@ -65,19 +65,19 @@ Keeping all the originals lets you put off a decision. It does not make the deci
 
 Because the originals keep piling up, this takes more storage. Formbase does not draw input screens. For those you can use [forms written as text](/en/technology/formdown/) or anything else.
 
-## Compared with writing the view yourself
+## Compared with other ways
 
-A team at home with databases can do the same by hand: put the originals in a JSONB column of PostgreSQL and make the table a materialized view. We compared the two on one machine with the same documents.
+A team at home with databases can do the same by hand: put the originals in a JSONB column of PostgreSQL and make the table a materialized view, or use an existing library. We compared these ways on one machine with the same documents.
 
-| | Formbase 0.43.0 | JSONB + materialized view |
-|:---|---:|---:|
-| Bringing a table of a million up to date after 1,000 more records | 0.07 s | 1.5 s |
-| Making a table of a million again after its shape has changed | 93 s | 1.6 s |
-| Storing one record (median) | 0.83 ms | 0.19 ms |
+| | Formbase | JSONB + materialized view | Marten |
+|:---|---:|---:|---:|
+| Bringing a table of a million up to date after 1,000 more records | 0.06 s | 1.3 s | 0.02 s |
+| Making a table of a million again after its shape has changed | 64 s | 1.2 s | 17 s |
+| Storing one record (median) | 0.36 ms | 0.10 ms | 0.17 ms |
 
-Where records keep arriving into a large table, Formbase is faster. Everywhere else the view is. Formbase reads only what is new, while a materialized view is computed again from the start each time. When the shape changes it is the other way round. The view is built inside the database, and Formbase takes every original out, checks each field and writes it back.
+[Marten](https://martendb.io) is a widely used .NET library that stores documents and events in PostgreSQL. On speed alone there is no reason to choose Formbase. Marten is faster on all three rows, and the view is faster on everything but keeping a large table current. A view is computed again from the start each time, while Formbase and Marten read only what is new.
 
-Speed is not the only reason to choose. If the sender one day writes `quantity` where it used to write `qty`, the view silently fills with empty cells. Formbase reports that 1,000 records carry a `quantity` nobody declared and that `qty` is missing from 1,000. Version 0.43.0 cannot yet bring the two names together in one column. The next version can.
+The reason to choose Formbase shows when a form changes. If the sender one day writes `quantity` where it used to write `qty`, the other ways silently fill with empty cells. Formbase reports that 1,000 records carry a `quantity` nobody declared and that `qty` is missing from 1,000. Write the former name into the declaration, and the values under both names come together in one column. What takes new SQL for a view, or new C# and a release for Marten, is one line of a declaration here. While the table is being made again, readers keep the one they had.
 
 Putting records straight into a table without keeping them takes the least space, and what turns out to be needed later cannot be recovered from the earlier ones. The method and the other results are in the [benchmark document](https://github.com/iyulab/Formbase/blob/main/benchmarks/README.md).
 

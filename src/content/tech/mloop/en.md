@@ -22,21 +22,20 @@ Making the model is the easier part. Once it is in use, a prediction model slowl
 
 ## The loop of learning again
 
-When the model in use gives an answer, the answer is recorded. Later, once the real price is known, the two are put side by side. The tool looks at how far the incoming data have moved from what the model learned on and whether its accuracy has dropped, and says when it is time to train again. A newly trained model takes over only if it does better than the old one, and if there is trouble the old one can be brought back.
+When the model in use gives an answer, the answer is recorded. Later, once the real price is known, the two are put side by side. The tool looks at how far the incoming data have moved from what the model learned on and whether its accuracy has dropped, and says when it is time to train again. A newly trained model takes over only if it does better than the old one, and if there is trouble the old one can be brought back. Put on a schedule, a single command makes one turn of this loop: it reads the confirmed outcomes and decides whether to roll back, train again or promote. A new model goes up only when it is clearly better on 40% of those outcomes that were kept out of training.
 
 All of this is kept as files in one folder. The settings, the results of experiments and the model in use can all be opened and read, and they go into version control as they are. There is no database and no server that has to keep running.
 
 ## Next to other tools
 
-How well does it find a model? We compared it with other tools on 25 public tables that had not been used in development, with 60 seconds for each.
+How well does it find a model? We compared it with other tools on 23 public tables that had not been used in development. Each search had 60 seconds, and scores are averaged over five splits (version 0.60.0, December 2026).
 
 | Compared with | MLoop better | Same | MLoop worse |
 |:---|---:|---:|---:|
-| XGBoost (default settings) | 20 | 2 | 3 |
-| LightGBM (default settings) | 17 | 5 | 3 |
-| FLAML | 6 | 7 | 12 |
+| LightGBM (default settings) | 16 | 5 | 2 |
+| FLAML | 6 | 8 | 9 |
 
-It is mostly better than using a popular library at its default settings. FLAML, a tool that specializes in the search, is ahead of ours. If squeezing out the last bit of accuracy is the goal, FLAML is the better choice. MLoop is for when one tool should carry on from training into running the model and training it again. How this was measured, and the designs we threw away, are [written up separately](/en/research/automl-search-audit/).
+It is mostly better than using a popular library at its default settings. FLAML, a tool that specializes in the search, is somewhat ahead of ours. If squeezing out the last bit of accuracy is the goal, FLAML is the better choice. MLoop is for when one tool should carry on from training into running the model and training it again. The scores on each table are in the [benchmark document](https://github.com/iyulab/MLoop/blob/main/docs/BENCHMARKS.md), and the designs we threw away are in [a research article](/en/research/automl-search-audit/).
 
 ## How do you know the new model is better?
 

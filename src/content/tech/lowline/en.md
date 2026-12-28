@@ -49,6 +49,19 @@ flowchart TD
 
 At the beginning there is nothing to learn from, so there are hardly any suggestions. If you have records already, you can put them in, but only ones that a person really confirmed.
 
+## Next to simpler ways
+
+Would it not do to fill in the commonest value, or the one used last time? We replayed public records in order of time and compared the engine with seven simple methods, among them a rule that counts which value is commonest for each value of another field. Correcting one wrong suggestion was taken to cost as much as four right ones save, and the net gain is the share of right values less that price, in percent. These are our own measurements.
+
+| Public records | Suggested | Right when suggested | Lowline, net | Count rule, net | Best of the others |
+|:---|---:|---:|---:|---:|---:|
+| Fire investigations (6 fields) | 31.1% | 89.3% | 14.4 | 7.8 | 2.3 |
+| Consumer counselling (3 fields) | 27.3% | 86.2% | 8.4 | 2.4 | 8.2 |
+| Severe injuries (4 fields) | 3.7% | 81.1% | 0.2 | −1.7 | 0 |
+| Device recalls (1 field) | 0% | | 0 | −5.1 | 0 |
+
+On the fire records it was ahead of all seven, and on the counselling records level with filling in the commonest value. In the last two sets it suggested almost nothing, which did no harm there and no good. On a form where a wrong value is corrected at a glance, the picture changes. If a wrong suggestion costs only what one right one saves, the count rule is level on the fire records and ahead on the counselling records. How to run the same comparison on your own records is in the [comparison document](https://github.com/iyulab/lowline/blob/main/docs/comparison.md).
+
 ## Measuring whether suggestions help
 
 Once it is in use, you can see what share of suggestions was accepted. If it is 90%, were 90% of them right? No. People lean towards an answer that is in front of them. When it is unclear whether a fault belongs to the equipment team or the facilities team and "equipment" is on the screen, they choose equipment, including those who would have chosen facilities if nothing had been shown.

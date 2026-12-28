@@ -86,7 +86,7 @@ We made decisions within a stretch of work, 50 on average, resemble each other w
 
 With the sampling our specification uses, the risk of the adjusted rules stayed at or below 0.0184. It samples more often after a disagreement and less often while agreements continue. It would be wrong to call this a solution, though. Sampling heavily after disagreements fills the sample with wrong decisions, and an agent whose real rate is 0.80 looks like 0.645 on average. Part of why the gate leaks less is that it takes the agent to be worse than it is. Under most of the rules, agents at 0.90, which deserved to pass, passed less often too.
 
-A sample that leans one way can be corrected if the probability of each draw is recorded. Decisions that resemble each other can be handled by, for instance, counting a stretch of work as one. Which rule does both without asking too much of the people involved is not something this comparison covers. And because the agents were imaginary, how alike decisions are in real work has yet to be measured.
+A sample that leans one way can be corrected if the probability of each draw is recorded. Decisions that resemble each other can be handled by, for instance, counting a stretch of work as one. Which rule does both without asking too much of the people involved is not something this comparison covers. And because the agents were imaginary, how alike decisions are in real work has to be measured separately. As a first step we measured [how alike people's approvals are](/en/research/verdict-dependence/) in public records.
 
 ---
 

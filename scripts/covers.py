@@ -53,6 +53,37 @@ def promotion_gate() -> str:
     return svg("".join(out))
 
 
+def verdict_dependence() -> str:
+    """One row per reviewer, verdicts in bunches by day; the rows differ in how often work is sent back,
+    and an unbroken run of twenty approvals is underlined."""
+    r = random.Random(19)
+    out = []
+    rates = [1.0, 0.72, 0.97, 0.6, 0.86, 1.0, 0.5, 0.93, 0.78]
+    for k, rate in enumerate(rates):
+        y = 118 + k * 83
+        xs, x, good = [], 120.0, []
+        while x < W - 130:
+            for _ in range(r.choice([1, 2, 3, 5, 7])):
+                if x >= W - 130:
+                    break
+                xs.append(x)
+                good.append(r.random() < rate)
+                x += 29
+            x += 30
+        start = 0
+        for i in range(len(xs) + 1):
+            if i == len(xs) or not good[i]:
+                if i - start >= 20:
+                    out.append(f'<rect x="{xs[start] - 12:.0f}" y="{y + 21}" width="{xs[i - 1] - xs[start] + 24:.0f}" height="9" fill="{OCHRE}"/>')
+                start = i + 1
+        for x, ok in zip(xs, good):
+            if ok:
+                out.append(f'<circle cx="{x:.0f}" cy="{y}" r="11" fill="{NAVY}"/>')
+            else:
+                out.append(f'<circle cx="{x:.0f}" cy="{y}" r="9.5" fill="none" stroke="{RUST}" stroke-width="4"/>')
+    return svg("".join(out))
+
+
 def code_list_revision() -> str:
     """Rows of codes that line up until a revision, then drift out of register."""
     r = random.Random(11)
@@ -618,6 +649,7 @@ def site() -> str:
 COVERS = {
     "site": site,
     "promotion-gate": promotion_gate,
+    "verdict-dependence": verdict_dependence,
     "code-list-revision": code_list_revision,
     "code-list-replacement": code_list_replacement,
     "kcd-revision": kcd_revision,
