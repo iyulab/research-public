@@ -1,12 +1,14 @@
 // Turns ```declart and ```mermaid fences into figures: inline SVG drawn at build time, a light and
 // a dark copy switched by CSS. The reader's browser runs no diagram code, so a figure is there
 // without scripts and on paper too.
+// A ```chart fence is a table drawn as bars (charts.mjs), in a wide and a narrow copy.
 // A ```figure fence names a figure of figures.mjs in its body; figures-live.mjs adds the handles.
 // The rest of the fence's info string is the caption: ```declart 그림 2. …
 import { renderDetailed, render, describe } from "@iyulab/declart";
 import mermaidApi from "mermaid";
 import { renderToSvgString } from "@iyulab/u-scene";
 import { open } from "./figures.mjs";
+import { readChart, drawChart } from "./charts.mjs";
 
 // The Mermaid diagram types in use. Another type fails the build by name until it is added here.
 await mermaidApi.preload({ types: ["flowchart", "xychart"], themes: ["base"] });
@@ -84,14 +86,26 @@ function movable(source, caption, file) {
     `<div class="fig-read">${esc(f.read(f.first))}</div><figcaption>${esc(caption)}</figcaption></figure>`;
 }
 
+/** Bars for the shape of the numbers, and the table they came from folded underneath. */
+function chart(source, caption, file) {
+  const lang = /(^|[\\/])en(\.md$|[\\/])/.test(file) ? "en" : "ko", c = readChart(source, file);
+  const pictures = [["wide", 560], ["narrow", 320]].map(([cls, width]) =>
+    `<div class="ch-${cls}">${copies(caption, drawChart(c, "light", width, lang), drawChart(c, "dark", width, lang))}</div>`).join("");
+  const row = (tag, cells) => `<tr>${cells.map((x) => `<${tag}>${esc(x)}</${tag}>`).join("")}</tr>`;
+  const table = `<details><summary>${lang === "en" ? "Show the table" : "표로 보기"}</summary><table><thead>${row("th", c.head)}</thead><tbody>${c.rows.map((r) => row("td", r)).join("")}</tbody></table></details>`;
+  return `<figure class="diagram dg-chart">${pictures}<figcaption>${esc(caption)}</figcaption>${table}</figure>`;
+}
+
 /** Sätteri mdast plugin (Astro 7's default Markdown processor). */
 export const diagrams = {
   name: "iyulab-diagrams",
   code(node, ctx) {
-    const draw = { declart, mermaid, figure: movable }[node.lang];
+    const draw = { declart, mermaid, chart, figure: movable }[node.lang];
     if (!draw) return;
     const caption = (node.meta || "").trim();
-    const value = draw(node.value, caption, ctx?.file?.path ?? "");
+    // The file tells the language, so a figure without one would be drawn in the wrong one.
+    if (!ctx.fileURL) throw new Error(`diagrams: no file for «${caption}»`);
+    const value = draw(node.value, caption, decodeURIComponent(ctx.fileURL.pathname));
     ctx.replaceNode(node, { type: "html", value });
   },
 };

@@ -32,6 +32,8 @@ On Febrl, a public data set of invented people, grouping records of the same per
 
 Setting it beside other tools shows more clearly where it stands. The field has public benchmarks made of record pairs with the right answers attached, and papers report how matching models score after training on those answers. Here are the F1 scores next to [Ditto](https://arxiv.org/abs/2004.00584), one of the best known. Eyu was not shown a single answer.
 
+```chart Figure 1. F1 scores on five data sets. Closer to 1 is more accurate.
+pair
 | Data set | Eyu (no training) | Ditto (trained on answers) |
 |:---|---:|---:|
 | Restaurants (Fodors-Zagats) | 1.00 | 1.00 |
@@ -39,6 +41,7 @@ Setting it beside other tools shows more clearly where it stands. The field has 
 | Electronics (Abt-Buy) | 0.63 | 0.89 |
 | Retail products (Walmart-Amazon) | 0.61 | 0.87 |
 | Software products (Amazon-Google) | 0.57 | 0.76 |
+```
 
 The first two rows are counting alone, with fields compared by how alike they are spelled. The last three also use an open model (qwen4-35b-a3b). Where records are tidy, as with names and addresses, the result comes close to a trained model without anyone preparing answers to train on. For matching product titles the trained model is well ahead, and if you have the answers to train one, it is the better choice.
 
@@ -46,7 +49,7 @@ The first two rows are counting alone, with fields compared by how alike they ar
 
 The model is given the records with numbers attached. Every time it says that these two are the same person, or that this person reviewed that job, it has to write down the numbers of the records it relied on. If the answer contains even one number that was never handed over, the whole answer is sent back. If one source was made up, the rest cannot be trusted either.
 
-```mermaid Figure 1. Records are first compared by counting, and what that cannot settle is put to the model. The model's answer becomes a proposal only after its grounds are checked.
+```mermaid Figure 2. Records are first compared by counting, and what that cannot settle is put to the model. The model's answer becomes a proposal only after its grounds are checked.
 flowchart TD
   R([Records from<br/>many places]) --> L[Count agreeing fields:<br/>the same thing or not]
   D([Kinds and relations<br/>already decided]) --> M

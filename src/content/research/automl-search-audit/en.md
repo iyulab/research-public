@@ -57,11 +57,14 @@ So we put together tables that had never been used to choose a design. We took t
 
 We compared the tool with others in the same way, this time on 25 tables with 60 seconds each.
 
+```chart Figure 1. On how many of the 25 tables it was better, equal and worse.
+sides
 | Compared with | MLoop better | Equal | MLoop worse |
 |---|---|---|---|
 | XGBoost (default settings) | 20 | 2 | 3 |
 | LightGBM (default settings) | 17 | 5 | 3 |
 | FLAML | 6 | 7 | 12 |
+```
 
 XGBoost and LightGBM are widely used learning libraries, left here at their default settings. FLAML is the AutoML tool whose approach to searching we follow, and it is still ahead. Counting only the tables with a clear difference, its lead shrinks to 3 against 2, and on the other 20 it is hard to call either one better. That gives us no grounds to say we are ahead.
 
@@ -73,7 +76,7 @@ To compare two settings on a table, we measure five times, dividing the data dif
 
 When a search runs against the clock, two settings often arrive at exactly the same model. Four of the five differences may then be zero and only one not. Call that one d. The average is d/5. Work out the standard error and it is also d/5. However small or large d is, the two are always identical. Such a table lies exactly on the line between "equal" and "different", and which side it fell on was being decided by how the computer rounded the last decimal place. In a comparison of 16 tables, as many as 5 were like this.
 
-```figure Figure 1. With four zeros the mean and the standard error stay the same length whatever d is. Move one other run slightly off zero and the verdict falls to one side.
+```figure Figure 2. With four zeros the mean and the standard error stay the same length whatever d is. Move one other run slightly off zero and the verdict falls to one side.
 boundary
 ```
 

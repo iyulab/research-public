@@ -58,14 +58,17 @@ The codes in a list are not used equally often. Hundreds of rarely used ones can
 
 ## Records announced as one edition and written like the next
 
-Following the four changed categories through the records turned up something stranger. This table counts which character was written in the fourth place each year.
+Following the four changed categories through the records turned up something stranger. We counted which character was written in the fourth place each year.
 
-| Year | Records | 4 | 2 | Others |
-|---|---|---|---|---|
-| 2019 | 2,416 | 87.2% | 0% | 12.9% |
-| 2020 | 2,043 | 84.4% | 0% | 15.6% |
-| 2021 | 2,136 | 5.0% | 80.5% | 14.5% |
-| 2022 | 1,999 | 5.7% | 78.4% | 16.0% |
+```chart Figure 1. What was written in the fourth place in the records of the four changed categories.
+shares
+| Year (records) | Fourth is 4 | Fourth is 2 | Others |
+| --- | --- | --- | --- |
+| 2019 (2,416) | 87.2% | 0% | 12.9% |
+| 2020 (2,043) | 84.4% | 0% | 15.6% |
+| 2021 (2,136) | 5.0% | 80.5% | 14.5% |
+| 2022 (1,999) | 5.7% | 78.4% | 16.0% |
+```
 
 Up to 2020 the records are in the 7th edition, so the fourth character should be a place. Among the places, 0 is the home. Yet from 1997 to 2020 there is no 0 anywhere in the four categories. Read as places, the records would say that in 24 years not one of these events happened at home.
 

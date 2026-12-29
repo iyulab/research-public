@@ -30,10 +30,13 @@ All of this is kept as files in one folder. The settings, the results of experim
 
 How well does it find a model? We compared it with other tools on 23 public tables that had not been used in development. Each search had 60 seconds, and scores are averaged over five splits (version 0.60.0, December 2026).
 
+```chart Figure 1. On how many of the 23 tables it was better, the same and worse.
+sides
 | Compared with | MLoop better | Same | MLoop worse |
 |:---|---:|---:|---:|
 | LightGBM (default settings) | 16 | 5 | 2 |
 | FLAML | 6 | 8 | 9 |
+```
 
 It is mostly better than using a popular library at its default settings. FLAML, a tool that specializes in the search, is somewhat ahead of ours. If squeezing out the last bit of accuracy is the goal, FLAML is the better choice. MLoop is for when one tool should carry on from training into running the model and training it again. The scores on each table are in the [benchmark document](https://github.com/iyulab/MLoop/blob/main/docs/BENCHMARKS.md), and the designs we threw away are in [a research article](/en/research/automl-search-audit/).
 
