@@ -1,7 +1,7 @@
 ---
 id: formology
 lang: en
-dek: "A design method that keeps the context and relationships that tend to vanish when work moves into a system. It takes the forms people use as evidence and draws the data structure and the flow of work from them."
+dek: "A design methodology that preserves the domain context and relationships that tend to be lost when work moves into a system. It derives the data model and the business process from the forms people use."
 license: CC BY 4.0
 docs:
   - label: "README (Korean)"

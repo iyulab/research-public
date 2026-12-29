@@ -1,7 +1,7 @@
 ---
 id: u-nesting
 lang: en
-dek: "A Rust library that finds where to put parts of many shapes on a sheet, and boxes of many sizes in a container, without overlap. It does not ask which industry the job belongs to; it handles geometry and search."
+dek: "A Rust optimization library that solves both 2D nesting and 3D bin packing. It is tied to no particular industry and deals only with geometry and search."
 license: MIT
 docs:
   - label: README

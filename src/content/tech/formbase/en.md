@@ -1,7 +1,7 @@
 ---
 id: formbase
 lang: en
-dek: "Records are kept just as they arrive, and the shape of the table is decided later. When the columns change, the table is made again from the originals, and a value that cannot be read is left empty with the reason."
+dek: "A data engine that stores raw data before any schema is defined and builds tables later as projections. When the schema changes, tables are rebuilt from the raw data, and a value that cannot be mapped is left empty with the reason."
 approved: 2026-12-23
 license: Apache-2.0
 docs:

@@ -1,7 +1,7 @@
 ---
 id: document-parsers
 lang: en
-dek: "Three Rust libraries that take the content out of PDF, Word, Excel and PowerPoint, and Korean HWP documents with the structure of headings, lists and tables intact, and write it as Markdown, plain text or JSON."
+dek: "Three Rust document parsers that extract content from PDF, Word, Excel, PowerPoint and Korean HWP documents with the structure of headings, lists and tables preserved, and convert it to Markdown, plain text or JSON."
 license: MIT
 docs:
   - label: "unpdf (PDF)"

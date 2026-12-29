@@ -12,5 +12,5 @@ export async function fullText(lang: Lang, site: URL | undefined) {
       .replace(/^(#{2,5}) /gm, "#$1 ");
     return `## ${p.title}\n\n${address(site, p)}${p.lastmod ? ` · ${T[lang].updated} ${p.lastmod}` : ""}\n\n> ${p.summary}\n\n${body.trim()}\n`;
   });
-  return new Response([`# ${T[lang].homeTitle}\n`, `> ${T[lang].heroP}\n`, ...parts].join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response([`# ${T[lang].homeTitle}\n`, `> ${T[lang].heroP.join(" ")}\n`, ...parts].join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

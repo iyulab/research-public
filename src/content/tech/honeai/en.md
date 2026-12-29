@@ -1,7 +1,7 @@
 ---
 id: honeai
 lang: en
-dek: "A .NET library that arranges judges from cheap models up to people, lets a tier answer where it has shown it can, and makes every answer say who gave it and why."
+dek: "A .NET library for model cascades that routes work through tiers, from low-cost models to LLMs to people. Only a tier with verified performance can finalize an answer, and every answer carries its provenance."
 license: Apache-2.0
 docs:
   - label: README

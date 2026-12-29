@@ -2,7 +2,7 @@
 slug: code-list-revision
 lang: en
 title: "What happens to automatic classification the day the codes are renumbered"
-summary: "The codes used to classify everyday records are renumbered every few years. From that day on, a program that learned from old records is confidently wrong. Using Chicago food inspections and US workplace injury reports, we measured how wrong, and what can notice it."
+summary: "The codes used to classify everyday records are renumbered every few years. From that day on, a classifier trained on past data is wrong with high confidence. Using Chicago food inspections and US workplace injury reports, we measured how wrong, and what can notice it."
 type: preprint
 published: 2026-11-16
 approved: 2026-12-17

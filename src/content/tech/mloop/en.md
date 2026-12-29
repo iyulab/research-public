@@ -2,7 +2,7 @@
 id: mloop
 lang: en
 approved: 2026-12-17
-dek: "A tool that trains and serves a model with your own data on your own computer, and closes — in a few commands — the loop in which the model's wrong answers in the field are noticed from evidence and learned from again."
+dek: "An AutoML and MLOps tool that takes you through model training, serving, performance monitoring and retraining in a local environment with a few CLI commands."
 license: MIT
 docs:
   - label: README

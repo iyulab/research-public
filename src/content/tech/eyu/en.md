@@ -1,7 +1,7 @@
 ---
 id: eyu
 lang: en
-dek: "It recognizes the same person and the same thing in records written differently in different places, and proposes how they are related. Every proposal comes with the records it rests on, and one that cannot name its records cannot be made."
+dek: "It resolves the same entity across records written differently in different systems, and proposes relations between entities. Every proposal comes with its evidence records, and one without evidence cannot be made."
 approved: 2026-12-23
 license: MIT
 docs:

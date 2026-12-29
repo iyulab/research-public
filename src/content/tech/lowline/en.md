@@ -1,7 +1,7 @@
 ---
 id: lowline
 lang: en
-dek: "Forms filled in again and again learn from the records people confirmed. Values for the empty fields are suggested with what they rest on, and nothing is suggested until the records show it is right often enough."
+dek: "Input forms that learn from records people have confirmed and suggest field values. Each suggestion comes with its evidence, and only fields whose accuracy has been verified on past records get suggestions."
 approved: 2026-12-22
 license: [MIT, AGPL-3.0-only]
 docs:

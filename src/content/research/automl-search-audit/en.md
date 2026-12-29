@@ -2,7 +2,7 @@
 slug: automl-search-audit
 lang: en
 title: "We changed the design 38 times, and counted the changes we threw away"
-summary: "While building a tool that picks prediction models by itself, we tried 38 design changes. We went back through the records to see what became of each. Twenty-one were dropped and nine kept, and only three of those nine went straight in by meeting a bar set beforehand."
+summary: "While building an AutoML tool, we tried 38 changes to its search design. We went back through the records to see what became of each. Twenty-one were dropped and nine kept, and only three of those nine went straight in by meeting a bar set beforehand."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-25

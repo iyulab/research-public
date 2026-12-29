@@ -1,7 +1,7 @@
 ---
 id: document-parsers
 lang: ko
-dek: "PDF, Word · Excel · PowerPoint, 한글(HWP) 문서에서 제목 · 목록 · 표의 구조를 유지한 채 내용을 추출해 Markdown · 일반 텍스트 · JSON 으로 변환하는 Rust 문서 파서 3종입니다."
+dek: "PDF, Word · Excel · PowerPoint, 한글(HWP) 문서에서 제목 · 목록 · 표의 구조를 유지한 채 내용을 추출해 Markdown · 일반 텍스트 · JSON으로 변환하는 Rust 문서 파서 3종입니다."
 license: MIT
 docs:
   - label: "unpdf (PDF)"

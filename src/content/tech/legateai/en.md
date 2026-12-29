@@ -1,7 +1,7 @@
 ---
 id: legateai
 lang: en
-dek: "A specification and library that sort out what an AI agent may settle alone and what it must ask, and widen what it is trusted with only as far as agreement has been shown."
+dek: "A specification and library that separate what an AI agent may decide autonomously from what it must escalate to a person, and widen its autonomy only as far as its agreement with human judgment has been verified."
 license: MIT
 docs:
   - label: README

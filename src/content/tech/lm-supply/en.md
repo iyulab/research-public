@@ -1,7 +1,7 @@
 ---
 id: lm-supply
 lang: en
-dek: "A .NET library that runs AI models on your own computer, from embeddings and generation to translation, speech and images. It ships no models; the first time one is needed, it fetches the one that fits the machine."
+dek: "An on-device AI library for .NET that runs local inference for embeddings, generation, translation, speech and images. No models are bundled in the package; on first use it downloads the one that fits the hardware."
 license: MIT
 docs:
   - label: README

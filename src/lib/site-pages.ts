@@ -27,7 +27,7 @@ export async function sitePages(): Promise<SitePage[]> {
     const explainers = await techPages(lang);
     const picture = await overview(lang);
 
-    add("home", "/", t.homeTitle, t.heroP, [...articles.map((e) => text("research", e.id)), TECH, PATENTS]);
+    add("home", "/", t.homeTitle, t.homeDesc, [...articles.map((e) => text("research", e.id)), TECH, PATENTS]);
     for (const e of articles) if (e.data.has_page) add("research", `/research/${e.data.slug}/`, e.data.title, e.data.summary, [text("research", e.id)], e.body);
     add("technology", "/technology/", t.techH, t.techP, [TECH, ...(picture ? [`src/content/overview/${lang}.md`] : [])]);
     for (const [id, item] of items) {

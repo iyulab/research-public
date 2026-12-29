@@ -13,11 +13,11 @@ const pts = await patents();
 const areaCount = (id: string) => items.filter((i) => i.area === id).length;
 const areaPatents = (id: string) => pts.filter((p) => p.data.area === id).length;
 ---
-<Base lang={lang} path="/" nav={0} description={t.heroP} list={[]}>
+<Base lang={lang} path="/" nav={0} description={t.homeDesc} list={[]}>
   <section class="hero"><div class="wrap">
     <div class="eyebrow">{t.heroEyebrow}</div>
     <h1>{t.hero}</h1>
-    <p>{t.heroP}</p>
+    {t.heroP.map((p) => <p>{p}</p>)}
     <p class="hero-link"><a href="https://github.com/iyulab" target="_blank" rel="noopener">{t.heroGh} ↗</a></p>
   </div></section>
   <section class="wrap">

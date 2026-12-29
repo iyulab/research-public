@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
   const section = (group: string, title: string) => `## ${title}\n\n${ko.filter((p) => p.group === group).map(line).join("\n")}\n`;
   const out = [
     `# ${T.ko.homeTitle}\n`,
-    `> ${T.ko.heroP}\n>\n> ${T.en.heroP}\n`,
+    `> ${T.ko.heroP.join(" ")}\n>\n> ${T.en.heroP.join(" ")}\n`,
     `Korean pages are the originals; English versions live under ${new URL("/en/", site).href}. Text is CC BY 4.0.\n`,
     section("research", "연구 해설 (Research)"),
     section("technology", "기술 (Technology)"),

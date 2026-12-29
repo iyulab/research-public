@@ -2,10 +2,10 @@ export type Lang = "ko" | "en";
 export const LANGS: Lang[] = ["ko", "en"];
 
 export const AREAS = [
-  { id: "ai-oversight", ko: ["AI 판단과 사람의 감독", "AI 가 언제 자율로 결정하고 언제 사람에게 에스컬레이션해야 하는지, 약속한 정확도를 어떻게 측정하고 지키는지."], en: ["AI judgment and human oversight", "When an AI should decide alone or ask a person, and how to measure and keep that promise."] },
-  { id: "automl", ko: ["AutoML", "정형 데이터에서 예측 모델을 만드는 과정을 자동화하고 그 설계를 검증합니다."], en: ["Automated machine learning", "Automating the path from a table of data to a predictive model, and testing its design."] },
-  { id: "knowledge", ko: ["문서 · 지식 모델링", "파일과 기록에 흩어진 구조와 지식을 추출해, 소프트웨어와 AI 가 쓸 수 있게 정리하는 방법."], en: ["Document and knowledge modelling", "Drawing out the structure and knowledge scattered across files and records, and setting it in order for software and AI to use."] },
-  { id: "ai-apps", ko: ["AI 에이전트와 애플리케이션 기반", "여러 LLM 과 에이전트를 연결해 애플리케이션을 개발하는 기반 기술."], en: ["AI agents and application groundwork", "The groundwork for building applications out of language models and agents."] },
+  { id: "ai-oversight", ko: ["AI 판단과 사람의 감독", "AI가 언제 자율로 결정하고 언제 사람에게 에스컬레이션해야 하는지, 약속한 정확도를 어떻게 측정하고 지키는지."], en: ["AI judgment and human oversight", "When an AI should decide autonomously and when it should escalate to a person, and how to measure and keep the accuracy it promises."] },
+  { id: "automl", ko: ["AutoML", "정형 데이터에서 예측 모델을 만드는 과정을 자동화하고 그 설계를 검증합니다."], en: ["AutoML", "Automating the path from tabular data to a predictive model, and testing its design."] },
+  { id: "knowledge", ko: ["문서 · 지식 모델링", "파일과 기록에 흩어진 구조와 지식을 추출해, 소프트웨어와 AI가 쓸 수 있게 정리하는 방법."], en: ["Document and knowledge modelling", "Extracting the structure and knowledge scattered across files and records, and organizing it for software and AI to use."] },
+  { id: "ai-apps", ko: ["AI 에이전트와 애플리케이션 기반", "여러 LLM과 에이전트를 연결해 애플리케이션을 개발하는 기반 기술."], en: ["AI agents and application foundations", "Foundations for building applications with LLMs and agents."] },
   { id: "industrial", ko: ["산업 시스템", "제조 현장의 모니터링 · 진단 · 스케줄링 · 설비 관리 기술."], en: ["Industrial systems", "Monitoring, diagnosis, scheduling and equipment management for manufacturing."] },
 ] as const;
 export type AreaId = (typeof AREAS)[number]["id"];
@@ -16,7 +16,8 @@ export const T = {
     nav: ["연구", "영역", "특허", "기술"],
     heroEyebrow: "iyulab Research",
     hero: "제품에 담기 전에, 깊이 검증합니다",
-    heroP: "이유랩은 책임 있는 연구개발을 합니다. 제품에 넣을 기술은 먼저 연구로 확인하고, 다른 사람도 따라 검증할 수 있도록 근거를 남깁니다. 지금은 AI 의 판단을 사람이 믿고 맡길 수 있게 하는 법, 머신러닝 모델 개발을 자동화하는 AutoML, 문서 속 지식을 데이터로 구조화하는 법, LLM 과 에이전트로 애플리케이션을 개발하는 기반 기술, 그리고 산업 현장에 AI 를 적용하는 법을 연구합니다.", heroGh: "GitHub 에서 공개 코드 보기",
+    heroP: ["이유랩은 제품에 쓸 기술을 먼저 연구로 확인합니다. 잘된 결과만이 아니라 버린 시도까지 적고, 누구나 다시 확인할 수 있도록 방법과 근거를 공개합니다.", "지금은 AI의 판단을 어디까지 맡길 수 있는지를 중심으로, AutoML, 문서와 지식의 구조화, AI 에이전트, 산업 현장의 AI를 연구합니다."],
+    homeDesc: "제품에 쓸 기술을 먼저 연구로 확인하고, 버린 시도까지 근거와 함께 공개합니다.", heroGh: "GitHub에서 공개 코드 보기",
     latest: "최근 연구", all: "모든 연구", areas: "연구 영역", areaAll: "모든 영역", read: "읽기", source: "원문",
     t: { "research-note": "리서치 글", "technical-report": "기술보고서", preprint: "프리프린트", paper: "논문", patent: "특허", tech: "공개 기술" } as Record<string, string>,
     emptyH: "이 조건에 맞는 연구가 없습니다", emptyP: "필터를 바꾸거나 모든 연구를 보세요.", reset: "필터 지우기",
@@ -27,7 +28,7 @@ export const T = {
     contact: '이 연구와 관련된 제품이나 협업이 궁금하시면 <a href="https://iyulab.com">이유랩에 문의</a>해 주세요.',
     retractH: "이 글은 철회되었습니다", retractKeep: "아래 본문은 기록으로 남겨 둡니다.",
     ptH: "특허", ptP: "이유랩이 등록한 특허입니다. 명칭을 누르면 특허 공보 원문(KIPRIS)이 열립니다.", ptCols: ["발명의 명칭", "등록번호", "등록일", "영역"], ptEmpty: "아직 공개한 특허가 없습니다", ptJoint: "공동 출원:",
-    techH: "공개 기술", techP: "이유랩이 개발해 공개한 기술입니다.", named: "이유랩이 개발해 공개한 기술입니다. 이름은", namedEnd: " 입니다.", repo: "리포지토리", date: "날짜", start: "시작하기", publicRepo: "공개 리포지토리",
+    techH: "공개 기술", techP: "이유랩이 개발해 공개한 기술입니다.", named: "이유랩이 개발해 공개한 기술입니다. 이름은", namedEnd: "입니다.", repo: "리포지토리", date: "날짜", start: "시작하기", publicRepo: "공개 리포지토리",
     areaH: "연구 영역", areaP: "이유랩이 연구하는 영역입니다. 영역마다 연구 해설과 공개 기술, 특허를 모았습니다.", count: (n: number, p: number) => [n && `글 ${n}`, p && `특허 ${p}`].filter(Boolean).join(" · "), inArea: "이 영역의 연구",
     footL: "© 2026 iyulab · 본문 CC BY 4.0 · 코드 MIT", footR: "iyulab.com", footGh: "GitHub",
     preview: "미리보기 — 공개 승인 전",
@@ -37,8 +38,9 @@ export const T = {
     site: "iyulab Research", homeTitle: "iyulab Research",
     nav: ["Research", "Areas", "Patents", "Technology"],
     heroEyebrow: "iyulab Research",
-    hero: "Verified in depth before it goes into a product",
-    heroP: "iyulab practises responsible research and development. Technology meant for a product is first tested as research, and the evidence is left so that others can check it too. The work covers how people can trust and hand over decisions to AI, how to build machine-learning models with less hand work, how to turn the knowledge in documents into structures machines can use, how to lay the groundwork for applications built from language models and agents, and how to bring AI into industry.", heroGh: "Public code on GitHub",
+    hero: "Tested in depth before it reaches a product",
+    heroP: ["We study a technology before we build it into a product. We publish our methods and evidence so others can check them, including the attempts we dropped.", "Our main question is how far AI judgment can be trusted. We also work on AutoML, structuring documents and knowledge, AI agents, and AI in industry."],
+    homeDesc: "We study a technology before we build it into a product, and publish the evidence, including the attempts we dropped.", heroGh: "Public code on GitHub",
     latest: "Latest", all: "All research", areas: "Research areas", areaAll: "All areas", read: "Read", source: "Source",
     t: { "research-note": "Research note", "technical-report": "Technical report", preprint: "Preprint", paper: "Paper", patent: "Patent", tech: "Technology" } as Record<string, string>,
     emptyH: "No research matches these filters", emptyP: "Change the filters or see all research.", reset: "Clear filters",

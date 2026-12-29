@@ -2,7 +2,7 @@
 slug: promotion-gate
 lang: en
 title: "When can an AI agent be left to decide on its own?"
-summary: "One way to decide is to have a person judge a sample of the agent's decisions again without seeing its answers, and to hand over the work once they agree often enough. We compared ten such rules at the same level of risk. Agents below the bar often got through, and the risk jumped when similar decisions came in runs."
+summary: "A promotion gate is a rule that grants an AI agent autonomy once a person, re-judging its decisions blind, agrees often enough. We compared ten such rules at the same level of risk. Agents below the bar often got through, and the risk jumped when similar decisions came in runs."
 type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-09

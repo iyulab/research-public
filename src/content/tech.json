@@ -12,8 +12,8 @@
       "summary": "작은 결정은 AI 에이전트가 자율로 처리하고, 중요한 결정은 선택지와 트레이드오프를 정리해 사람에게 에스컬레이션합니다. 사람의 판단과 일치한 이력이 쌓이면 자율 범위를 넓힙니다."
     },
     "en": {
-      "title": "What an AI may settle alone, and what it must ask",
-      "summary": "Small matters the AI settles alone; what matters it brings to a person with options and trade-offs. As the record shows its judgment matching the person's, more is handed over."
+      "title": "Autonomous decisions and escalation for AI agents",
+      "summary": "An AI agent decides small matters autonomously and escalates important ones to a person, with options and trade-offs laid out. As the record of agreement with human judgment grows, its autonomy is widened."
     },
     "approved": "2026-12-10"
   },
@@ -30,8 +30,8 @@
       "summary": "CSV 데이터를 넣으면 여러 알고리즘과 하이퍼파라미터를 자동으로 탐색해 성능이 가장 좋은 예측 모델을 만듭니다. 정형 데이터 분류부터 딥러닝까지 16가지 작업을 다룹니다."
     },
     "en": {
-      "title": "From one table to a predictive model",
-      "summary": "Give it data in a table (CSV) and it tries several learning methods by itself and builds the predictive model that fits best. It covers 16 kinds of task, from classifying rows to deep learning."
+      "title": "From one CSV file to a predictive model, with AutoML",
+      "summary": "Given CSV data, it searches algorithms and hyperparameters automatically and builds the best-performing predictive model. It covers 16 kinds of task, from tabular classification to deep learning."
     },
     "approved": "2026-12-10"
   },
@@ -49,7 +49,7 @@
     },
     "en": {
       "title": "System design that keeps the context of the work",
-      "summary": "A design method that keeps the context and relationships that tend to vanish when work moves into a system. It takes today's forms as evidence, does not copy them as they are, and clears away the ones nobody needs."
+      "summary": "A design methodology that preserves the domain context and relationships that tend to be lost when work moves into a system. It uses today's forms as evidence without copying them as they are, and clears away the ones nobody needs."
     },
     "approved": "2026-12-10"
   },
@@ -67,8 +67,8 @@
       "summary": "프로바이더마다 API가 다른 LLM을 같은 코드로 호출하고, 멀티 에이전트 워크플로를 오케스트레이션합니다. 로컬 LLM도 같은 인터페이스로 호출합니다."
     },
     "en": {
-      "title": "Many companies' AI models, called one way",
-      "summary": "It calls language models from different companies with the same code and coordinates several AI agents on one task. Models running on your own computer are called the same way."
+      "title": "Multi-provider LLMs and agent orchestration",
+      "summary": "It calls LLMs whose APIs differ by provider with the same code, and orchestrates multi-agent workflows. Local LLMs are called through the same interface."
     }
   },
   {
@@ -85,8 +85,8 @@
       "summary": "저비용 모델이나 규칙이 먼저 답하고, 아직 성능이 검증되지 않은 일은 LLM이나 사람에게 에스컬레이션합니다. 모든 답에 누가 왜 답했는지가 남습니다."
     },
     "en": {
-      "title": "Predictions that say who answered and why",
-      "summary": "A fast, cheap model or a rule answers first, and what it has not yet earned goes up to a language model or a person. Every answer carries who gave it and why."
+      "title": "Model cascades with provenance on every answer",
+      "summary": "A low-cost model or a rule answers first, and work it has not yet been verified on is escalated to an LLM or a person. Every answer records who gave it and why."
     }
   },
   {
@@ -102,8 +102,8 @@
       "summary": "사람이 확정한 기록을 시간순으로 백테스트해 자동 완성의 신뢰도 임계값을 정합니다. 그리고 약속한 정확도가 지켜지는지 모니터링합니다."
     },
     "en": {
-      "title": "Suggestions learned from past records, with a counted promise",
-      "summary": "It replays the records people have settled to decide how far a suggested value can be trusted, then counts whether that promise was kept."
+      "title": "Field autocompletion from past records, with verified accuracy",
+      "summary": "It backtests confirmed records in time order to set the confidence threshold for autocompletion, then monitors whether the promised accuracy holds."
     },
     "approved": "2026-12-19"
   },
@@ -120,8 +120,8 @@
       "summary": "판재 위에 여러 형상의 부품을, 컨테이너 안에 여러 크기의 박스를 겹치지 않게 놓는 배치를 최적화 알고리즘으로 찾습니다."
     },
     "en": {
-      "title": "Where parts go on a sheet and boxes in a container",
-      "summary": "It works out where to put parts of many shapes on a sheet, and boxes of many sizes in a container, without overlap."
+      "title": "2D nesting and 3D packing optimization",
+      "summary": "It uses optimization algorithms to lay out parts of many shapes on a sheet, and boxes of many sizes in a container, without overlap."
     },
     "approved": "2026-12-20"
   },
@@ -140,8 +140,8 @@
       "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 유지한 채 내용을 추출합니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
     },
     "en": {
-      "title": "Text out of PDF, office and HWP documents, with the structure kept",
-      "summary": "It takes the content out of PDF, Word, Excel and PowerPoint, and Korean HWP documents with headings, lists and tables intact. PDF extraction ranks second of 16 engines on a public benchmark."
+      "title": "Structure-preserving text extraction from PDF, Office and HWP documents",
+      "summary": "It extracts content from PDF, Word, Excel, PowerPoint and Korean HWP documents with the structure of headings, lists and tables preserved. PDF extraction ranks second of 16 engines on a public benchmark."
     },
     "approved": "2026-12-20"
   },
@@ -158,8 +158,8 @@
       "summary": "텍스트 생성, 번역, 음성, 이미지를 다루는 AI 모델을 로컬에서 추론합니다. 애플리케이션에 모델을 넣지 않고, 처음 쓸 때 하드웨어에 맞는 모델을 골라 다운로드합니다."
     },
     "en": {
-      "title": "AI on your own computer, fitted to the machine",
-      "summary": "It runs AI models for text, translation, speech and images on your own computer. The program ships no models; on first use it picks and fetches the one that fits the machine."
+      "title": "Local AI models matched to your hardware",
+      "summary": "It runs AI models for text generation, translation, speech and images locally. Applications ship no models; on first use it picks and downloads the one that fits the hardware."
     },
     "approved": "2026-12-20"
   },
@@ -176,8 +176,8 @@
       "summary": "마크다운처럼 텍스트로 적은 몇 줄이 그대로 입력 폼이 됩니다. 조건부 필드, 계산 필드, 유효성 검사까지 텍스트 안에 담습니다."
     },
     "en": {
-      "title": "Write it as text, open it as an input screen",
-      "summary": "A few lines written like a note become an input screen. Fields that appear on a condition, fields that compute themselves and checks on what is entered all live in the text."
+      "title": "Input forms defined in plain text",
+      "summary": "A few lines written as text, much like Markdown, become an input form. Conditional fields, computed fields and validation all live in the text."
     },
     "approved": "2026-12-22"
   },
@@ -195,8 +195,8 @@
       "summary": "사람이 확정한 기록을 학습해 필드 값을 근거와 함께 추천합니다. 정확도가 과거 기록으로 검증된 필드에만 추천하고, 확정은 언제나 사람이 합니다."
     },
     "en": {
-      "title": "Input screens that learn as they are used",
-      "summary": "It learns from the records people confirmed and suggests values for empty fields, with what they rest on. It suggests only where the records show it is right often enough, and a person always confirms."
+      "title": "Input forms whose suggestions improve with use",
+      "summary": "It learns from records people have confirmed and suggests field values with their evidence. It suggests only for fields whose accuracy has been verified on past records, and a person always confirms."
     },
     "approved": "2026-12-22"
   },
@@ -214,8 +214,8 @@
       "summary": "들어오는 데이터를 원본 그대로 저장하고, 스키마를 선언하면 그때 테이블로 만듭니다. 스키마가 바뀌면 원본에서 테이블을 다시 만들고, 매핑하지 못한 값은 지어내지 않고 빈 값으로 둔 뒤 이유를 남깁니다."
     },
     "en": {
-      "title": "Store first, decide the table later",
-      "summary": "It keeps records just as they arrive and makes a table of them once the columns are decided. When the columns change, the table is made again from the originals, and a value it cannot read is left empty with the reason, never made up."
+      "title": "Store raw data first, define the schema later",
+      "summary": "It stores incoming data as it arrives and builds tables once a schema is declared. When the schema changes, tables are rebuilt from the raw data, and a value that cannot be mapped is left empty with the reason, never made up."
     },
     "approved": "2026-12-23"
   },
@@ -232,8 +232,8 @@
       "summary": "다르게 적힌 레코드에서 동일 엔터티를 식별하고 엔터티 사이의 관계를 제안합니다. 제안마다 근거 레코드가 붙고, 모델이 근거를 지어내면 응답 전체를 거절합니다."
     },
     "en": {
-      "title": "Finding things and relations in records, with the grounds attached",
-      "summary": "It recognizes the same person and the same thing in records written differently, and proposes how they are related. Every proposal names the records it rests on, and an answer with invented grounds is sent back whole."
+      "title": "Evidence-backed entity and relation extraction from records",
+      "summary": "It resolves records written differently to the same entity and proposes relations between entities. Every proposal comes with its evidence records, and if the model invents evidence, the whole response is rejected."
     },
     "approved": "2026-12-23"
   },
@@ -250,8 +250,8 @@
       "summary": "벡터 검색과 키워드 검색을 결합해 LLM이 답할 근거를 찾습니다. 임베딩 모델이 없어도 키워드 검색으로 동작하고, 한쪽에 장애가 나면 그 사실을 결과에 표시합니다."
     },
     "en": {
-      "title": "Finding by meaning and by words, to choose what an AI answers from",
-      "summary": "It looks for passages close in meaning and passages that share words, and ranks them as one list. Without a model it still finds by words, and when one side stops, the result says so."
+      "title": "Hybrid search for RAG",
+      "summary": "It combines vector search and keyword search to find the evidence an LLM answers from. Without an embedding model it still works on keyword search, and if either side fails, the results say so."
     },
     "approved": "2026-12-23"
   }

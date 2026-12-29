@@ -1,7 +1,7 @@
 ---
 id: gil
 lang: en
-dek: "A library that replays the records people have already settled, in order, to decide how far a suggested value for a form field can be trusted, and then counts whether that promise was kept."
+dek: "A library that backtests records people have confirmed to set the autocompletion threshold for form fields, and monitors whether the promised accuracy holds."
 license: Apache-2.0
 docs:
   - label: README

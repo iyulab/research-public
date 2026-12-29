@@ -1,7 +1,7 @@
 ---
 id: ironhive
 lang: en
-dek: "A .NET framework that calls language models from different companies, and models running on your own machine, with the same code, and divides work among several agents."
+dek: "A .NET framework that calls cloud LLMs and local LLMs through the same API and orchestrates multiple agents."
 license: MIT
 docs:
   - label: README

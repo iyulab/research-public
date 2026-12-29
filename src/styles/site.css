@@ -34,6 +34,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-he
 .hero{padding:72px 0 48px;border-bottom:1px solid var(--line)}
 .hero h1{font-size:44px;max-width:860px;margin:10px 0 18px}
 .hero p{font-size:19px;color:var(--ink-2);max-width:720px;margin:0}
+.hero p+p{margin-top:12px}
 .featured{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;padding:48px 0;border-bottom:1px solid var(--line);align-items:center}
 .featured h2{font-size:30px;margin:10px 0 12px}
 .featured p{color:var(--ink-2);font-size:17px}

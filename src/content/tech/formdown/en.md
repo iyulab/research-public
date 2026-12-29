@@ -1,7 +1,7 @@
 ---
 id: formdown
 lang: en
-dek: "A few lines written like text become an input form as they are. An open syntax and web components that keep conditional fields, computed fields and validation inside one readable document."
+dek: "Text written much like Markdown becomes an input form. An open-source syntax and web components that define conditional fields, computed fields and validation in a single text."
 approved: 2026-12-22
 license: MIT
 docs:
