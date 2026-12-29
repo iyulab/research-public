@@ -11,8 +11,6 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/SYNTAX.md"
   - label: "Source editing and API"
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
-  - label: "Comparison with other tools"
-    url: "https://github.com/iyulab/formdown/blob/main/docs/COMPARISON.md"
   - label: "Demo"
     url: "https://formdown.dev/demo"
 related_tech: [lowline, formbase, formology]
@@ -76,23 +74,6 @@ Deleting looks tidy, but a person who clicked the wrong option by accident and w
 For a similar reason it neither stores nor sends anything. A file field only hands the chosen file to the program. In exchange, one form can be used in several places. [The form that suggests answers from past records](/en/technology/lowline/) and [the engine that keeps records and makes tables](/en/technology/formbase/) both read the same text.
 
 When showing a form written by somebody else, switch on `body-html="escape"`, which shows any HTML in the text as plain characters. It is not the default, and it is easy to forget.
-
-## The same form in other tools
-
-Several tools already define a form as data. We wrote one purchase request in four of them. It has nine fields, asks for a reason only when the purchase was not planned, and works the amount out from quantity and price.
-
-| | formdown | JSON Forms | SurveyJS | Form.io |
-|:---|:---|:---|:---|:---|
-| Written as | Text | JSON Schema and a UI schema | JSON | JSON |
-| Length of the definition | 420 characters | 1,342 | 892 | 1,451 |
-| Calculated field | In the definition | In the app's code | In the definition | In the definition |
-| Repeating rows | No | Yes | Yes | Yes |
-
-The JSON is counted with all its spacing removed. formdown is short partly because it says less: this form writes no separate labels, and the JSON of SurveyJS and Form.io is normally made in a visual editor rather than by hand.
-
-We then checked the same seven submissions without a screen, as a server would. The tools part in two places. A date that does not exist, such as 30 February, is refused by formdown and JSON Forms and accepted by SurveyJS and Form.io. An amount that is not quantity times price is taken as sent by JSON Forms, and worked out again by the other three. With formdown and Form.io, that has to be asked for, and so does refusing a department that was not among the choices.
-
-For a form with repeating rows, such as an order with many items, the other three fit better. If your server is not written in JavaScript, a JSON Schema can be checked in many languages. For a form that people read and edit themselves, formdown is the shorter one. We did not compare appearance, speed or accessibility. We ran this comparison ourselves, and [the definitions, the submissions and the script](https://github.com/iyulab/formdown/blob/main/docs/COMPARISON.md) are public, so you can run it again.
 
 ## Trying it
 
