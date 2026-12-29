@@ -12,6 +12,8 @@ docs:
     url: "https://github.com/iyulab/ironhive/blob/main/docs/ORCHESTRATION.md"
   - label: "프로바이더 설정"
     url: "https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md"
+  - label: "Agent Framework와의 동작 비교 코드"
+    url: "https://github.com/iyulab/ironhive/tree/main/comparisons/agent-framework"
 approved: 2026-12-18
 related_tech: [legateai]
 ---
@@ -39,6 +41,24 @@ IronHive는 모델이 받지 않는 값을 빼고 보냅니다. 대신 뺐다는
 알아채기 가장 어려운 실패는 답이 나오다가 끊기는 것입니다. 긴 답은 토큰 단위로 스트리밍됩니다. 중간에 연결이 끊기면 그때까지 온 텍스트가 남는데, 문장이 마침 마침표에서 끊겼다면 다 온 답처럼 보입니다. 계약서 요약에서 마지막 두 조항이 빠진 셈입니다. 그래서 종료 신호를 받지 못한 응답은 정상으로 넘기지 않고 예외로 알립니다.
 
 로컬 LLM에는 또 다른 구별이 필요합니다. 긴 문서를 넣으면 첫 토큰이 나올 때까지(TTFT) 몇 분이 걸리기도 합니다. 입력을 처리하는 중인지 멈춘 것인지 외부에서는 알 수 없습니다. 응답이 없는 시간에 한도(타임아웃)를 정해 두는 것이 지금 할 수 있는 방법이고, 그 한도가 얼마여야 하는지는 하드웨어와 문서의 길이에 따라 다릅니다.
+
+## 다른 .NET 도구와 비교하면
+
+.NET에서 에이전트를 만드는 사람은 대개 Microsoft Agent Framework를 먼저 떠올립니다. 그래서 두 쪽에 똑같은 응답을 주고, 앱이 무엇을 받는지 비교했습니다. 둘이 같은 항목도 많습니다. 출력 스키마는 같은 자리에 실려 나가고, 정상으로 끝난 스트림의 내용도 같습니다. 차이가 난 항목 가운데 앱 개발자가 부딪히기 쉬운 것은 다음과 같습니다.
+
+| 상황 | Agent Framework 아래의 클라이언트 | IronHive |
+|:---|:---|:---|
+| 스트림이 끝나지 않고 닫힘 | 예외 없이 끝나고 종료 사유가 비어 있음 | 예외 |
+| 모델이 답을 거절함 | 프로바이더마다 다른 형태 | 넷 모두 같은 종료 사유 |
+| Anthropic에 JSON 모드를 요청함 | 보내지 않고, 응답에 알림이 없음 | 지시문으로 바꿔 보냄 |
+| OpenAI에 중지 문자열을 지정함 | 보내지 않고, 응답에 알림이 없음 | 받은 답을 그 자리에서 자름 |
+| Gemini의 추론에 서명이 붙어 옴 | 보관했다가 다음 요청에 돌려보냄 | 텍스트만 돌려보냄 |
+
+앞서 말한 끊긴 답이 여기서 갈립니다. 스트림이 끝나지 않고 닫히면 IronHive는 네 프로바이더 모두에서 예외로 알리고, 비교한 쪽에서는 앱이 종료 사유가 비었는지를 직접 확인해야 합니다. 거꾸로 Gemini의 추론 서명은 저희가 아직 돌려보내지 못합니다.
+
+이 차이는 에이전트가 아니라 그 아래에서 프로바이더의 API를 호출하는 패키지에서 납니다. 끊긴 스트림은 `Microsoft.Extensions.AI.OpenAI`, `Anthropic`, `Google.GenAI` 셋 모두이고, 거절은 첫째와 셋째, JSON 모드는 `Anthropic`, 중지 문자열은 `Microsoft.Extensions.AI.OpenAI`, 추론 서명은 `Google.GenAI`입니다. Agent Framework는 받은 것을 그대로 전달합니다. 그래서 둘은 양자택일이 아닙니다. Agent Framework의 에이전트를 IronHive의 클라이언트 위에 올리면 끊긴 스트림이 예외로 오고, 거절도 한 가지 종료 사유로 옵니다. 세션과 워크플로, 호스팅은 비교하지 않았고 그쪽은 Agent Framework의 폭이 넓습니다.
+
+2026년 12월 29일에 IronHive 0.90.0과 Microsoft.Agents.AI 1.29.0, Microsoft.Extensions.AI 11.1.0, OpenAI 2.15.0, Anthropic 13.25.0, Google.GenAI 2.7.0으로 측정했습니다. 응답은 실제 서버의 기록이 아니라 저희가 각 프로바이더의 형식에 맞춰 작성한 것입니다. IronHive를 만드는 저희가 직접 한 비교이고, Microsoft와 제휴하거나 인증받은 것이 아닙니다. [전체 표](https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md)와 [비교 코드](https://github.com/iyulab/ironhive/tree/main/comparisons/agent-framework)를 공개해 두어 API 키 없이 그대로 다시 실행할 수 있습니다.
 
 ## 모델을 교체할 수 있다는 말의 한계
 

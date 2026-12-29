@@ -35,16 +35,18 @@ The two Korean rows are opposites. On Wikipedia, searching by meaning is far ahe
 
 Searching Korean by words needs one more preparation. A noun changes its ending according to its role in the sentence, so "규정" (rule) turns up as "규정에", "규정을" or "규정상", and splitting at spaces will not find it. Instead of using a dictionary of word forms we cut the text into overlapping pairs of characters, and the score for word search on the Wikipedia set went from 0.290 to 0.408.
 
-How good that is can be seen by setting it beside Lucene, the engine under much of today's search software. Both were given the same 43,293 passages and 213 questions.
+Version 0.119 then changed how the words of a question are weighted. Ask "what do I do when A-1234 comes up" in Korean, and the common words around the number used to count for more than the number itself. With that corrected, the score on the same set is 0.437.
+
+How good that is can be seen by setting it beside Lucene, the engine under much of today's search software. Both were given the same 43,293 passages and 213 questions. The word search is version 0.120; the change left searching both ways where it was, so that row is the same as in the table above.
 
 | Search | nDCG@10 | Right passages in the top 100 |
 |:---|---:|---:|
-| FluxIndex by words (pairs of characters) | 0.408 | 81.8% |
+| FluxIndex by words (pairs of characters) | 0.437 | 85.1% |
 | Lucene BM25 (pairs of characters) | 0.415 | 81.3% |
 | Lucene BM25 (Korean word analysis) | 0.480 | 91.8% |
 | FluxIndex both ways | 0.726 | 97.5% |
 
-With the text cut in the same way, the two word searches cannot be told apart statistically. Lucene with its analyser for Korean is better than our word search. Searching both ways is far ahead of either. If you have to search Korean by words alone, without a model, it is worth plugging in a Korean analyser, and FluxIndex has a place for one.
+With the text cut in the same way, our word search is slightly ahead (by 0.023, 95% interval 0.004 to 0.042). Lucene with its analyser for Korean is better than our word search. Searching both ways is far ahead of either. If you have to search Korean by words alone, without a model, it is worth plugging in a Korean analyser, and FluxIndex has a place for one.
 
 ## Adding two scores in different units
 

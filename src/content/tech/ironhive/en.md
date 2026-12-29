@@ -12,6 +12,8 @@ docs:
     url: "https://github.com/iyulab/ironhive/blob/main/docs/ORCHESTRATION.md"
   - label: "Provider settings (Korean)"
     url: "https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md"
+  - label: "Code of the comparison with Agent Framework (Korean)"
+    url: "https://github.com/iyulab/ironhive/tree/main/comparisons/agent-framework"
 approved: 2026-12-18
 related_tech: [legateai]
 ---
@@ -39,6 +41,24 @@ The trouble is that each company says this in its own way. The same error number
 The hardest failure to notice is an answer that breaks off. Long answers arrive a little at a time. If the connection drops halfway, what has arrived so far is still there, and if it happens to end at a full stop, it looks complete. A contract summary is then missing its last two clauses. So an answer that never received its end signal is not passed off as finished but reported as an exception.
 
 Models on your own computer call for one more distinction. With a long document it can take minutes for the first word to appear. From outside there is no telling whether the model is reading or dead. What can be done at present is to set a limit on how long it may stay silent, and how long that should be depends on the machine and the length of the document.
+
+## Beside another .NET tool
+
+Someone building agents in .NET usually thinks of Microsoft Agent Framework first. So we gave both the same responses and compared what the application receives. Much of it is the same: an output schema goes out in the same place, and a stream that finishes normally has the same content. Of the differences, these are the ones an application is most likely to run into.
+
+| What happens | The clients under Agent Framework | IronHive |
+|:---|:---|:---|
+| A stream closes without finishing | Ends without an exception, with no finish reason | An exception |
+| The model refuses to answer | A different form for each provider | The same finish reason for all four |
+| JSON mode is asked of Anthropic | Not sent, and nothing in the response says so | Sent as an instruction instead |
+| Stop strings are set for OpenAI | Not sent, and nothing in the response says so | The answer is cut there on arrival |
+| Gemini's reasoning arrives with a signature | Kept, and sent back with the next request | Only the text is sent back |
+
+The broken-off answer described above is where they part. When a stream closes without finishing, IronHive reports an exception for all four providers; on the other side the application has to check for itself whether the finish reason is empty. In the other direction, we do not yet send back the signature on Gemini's reasoning.
+
+These differences do not come from the agents but from the packages underneath that call each provider. For the broken stream it is all three of `Microsoft.Extensions.AI.OpenAI`, `Anthropic` and `Google.GenAI`; for refusals the first and the third; for JSON mode `Anthropic`; for stop strings `Microsoft.Extensions.AI.OpenAI`; and for the reasoning signature `Google.GenAI`. Agent Framework passes on what it is given. So this is not a choice of one or the other. Put an Agent Framework agent on top of IronHive's client, and broken streams arrive as exceptions and refusals as one finish reason. We did not compare sessions, workflows or hosting, where Agent Framework covers more ground.
+
+This was measured on 29 December 2026 with IronHive 0.90.0, Microsoft.Agents.AI 1.29.0, Microsoft.Extensions.AI 11.1.0, OpenAI 2.15.0, Anthropic 13.25.0 and Google.GenAI 2.7.0. The responses are not recordings of real servers; we wrote them to each provider's format. The comparison was made by us, the makers of IronHive, and we are not affiliated with or endorsed by Microsoft. The [full table](https://github.com/iyulab/ironhive/blob/main/docs/PROVIDERS.md) and the [code](https://github.com/iyulab/ironhive/tree/main/comparisons/agent-framework) are public, and can be run again as they are, without an API key.
 
 ## What "interchangeable" does not cover
 
