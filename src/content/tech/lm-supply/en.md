@@ -35,6 +35,8 @@ The packages contain no models. The first call downloads one and stores it, and 
 
 Downloading several gigabytes behind the user's back would not do, so you can ask beforehand how much it will be. The program can show the size, get the user's consent and then download. With downloading switched off, it makes no network requests at all and runs only on stored models. That is how it is used where the internet is blocked.
 
+Where the source publishes a hash, the downloaded file is checked against it. We tried sending a model file with one byte changed on purpose. Its size was the same, but LMSupply deleted it and reported an error.
+
 ## What auto does
 
 Write auto in place of a model name, and it picks a model to suit the computer. It looks at how much graphics memory and main memory there is and takes the largest model that fits, since larger ones are generally better.
@@ -70,7 +72,7 @@ With speech a difference did show. This is the share of words wrong on read Engl
 | Whisper Base, 8-bit | 5.0% | 4.8% |
 | Whisper Small, 8-bit | 3.4% | 3.1% |
 
-Base and Small matched the paper even at 8 bits, but Tiny, the smallest, got much worse. Its default has therefore been changed to the full-precision files. The speech figures come from a sample of the test set, run on a CPU, so differences after the decimal point should not be given much weight. They were measured on the version that will follow 0.145.0, and the [repository](https://github.com/iyulab/lm-supply/blob/main/benchmark/README.md) explains how to repeat them.
+Base and Small matched the paper even at 8 bits, but Tiny, the smallest, got much worse. Its default has therefore been changed to the full-precision files. The speech figures come from a sample of the test set, run on a CPU, so differences after the decimal point should not be given much weight. The code we measured is in version 0.146.0, and the [repository](https://github.com/iyulab/lm-supply/blob/main/benchmark/README.md) explains how to repeat them.
 
 ## The price of having it chosen for you
 
