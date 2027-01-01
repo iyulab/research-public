@@ -61,7 +61,7 @@ A page carries a publication date and an update date. When a change would make s
 
 `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` and `/en/llms-full.txt` are built from the pages themselves (`src/lib/site-pages.ts`). A page's date is the day its source file last changed in the commit history, so build from a full clone.
 
-`/articles.json` lists every published entry for other sites to read when they build: `kind` (`research`, `technology` or `patent`), `title`, `summary`, `date`, `area`, `url` and `doi`, with Korean and English side by side, plus each area with its name and counts. `summary` is `null` for patents, and `doi` is `null` where there is none.
+`/index.json` lists every published entry for other sites to read, also from a browser (`Access-Control-Allow-Origin: *`): `areas` in the order of the site, each with its number of `patents`; `posts` with `kind` (`research` or `technology`), `title`, `summary`, `date`, `area` (the name of one of `areas`), `url` and, for research, `doi`; and `patents`. Text is Korean, with the English under `en`.
 
 The `<key>.txt` file in `public/` is the site's public [IndexNow](https://www.indexnow.org/) key.
 
