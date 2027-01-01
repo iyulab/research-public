@@ -84,7 +84,7 @@ Where do these differences in approval rate sit? On a wider set of 4,395 lines w
 | the person, in another repository | 0.23 | 0.16 to 0.30 |
 | the repository, with another person | 0.06 | 0.04 to 0.09 |
 
-One person's verdicts in different repositories were more alike than two people's verdicts in the same one. We did not test the difference between the two figures, but they suggest that a record of approvals carries the reviewer's standards as well as the agent's ability.
+One person's verdicts in different repositories were more alike than two people's verdicts in the same one. We did not test the difference between the two figures, but they suggest that a record of approvals carries the reviewer's standards as well as the agent's ability. What happens when two people disagree about the same change is the subject of [the next study](/en/research/reviewer-record/).
 
 ## Before counting approvals
 

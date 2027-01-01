@@ -7,6 +7,7 @@ type: technical-report
 status: "Technical report — not peer-reviewed"
 published: 2026-12-31
 updated: 2027-01-01
+approved: 2027-01-01
 areas: [ai-oversight]
 authors: ["Jung, Un Jong"]
 affiliation: iyulab
