@@ -233,18 +233,3 @@ table.pt td.num{white-space:nowrap}
 .stages p{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin:0 0 10px}
 .stage-links{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600}
 @media(max-width:860px){.picture-body{grid-template-columns:minmax(0,1fr);gap:0}}
-/* listen: the bar that reads an article aloud */
-[data-listen][hidden],.listen-bar[hidden],.listen-bar label[hidden]{display:none}
-.is-reading{background:var(--accent-soft);box-shadow:0 0 0 6px var(--accent-soft);border-radius:4px}
-tr.is-reading{box-shadow:none}
-.listen-bar{position:fixed;left:50%;bottom:14px;z-index:30;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;width:max-content;max-width:calc(100vw - 24px);padding:10px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);box-shadow:0 6px 28px rgba(20,30,45,.22);font-size:14px}
-.listen-bar>span,.listen-bar label{display:flex;align-items:center;gap:8px}
-.listen-bar>span{flex-wrap:wrap;justify-content:center}
-.listen-now{min-width:64px;color:var(--muted);font-variant-numeric:tabular-nums}
-.listen-bar :is(button,select){min-height:36px;padding:4px 10px;border:1px solid var(--line-2);border-radius:6px;background:transparent;color:var(--ink);font:inherit}
-.listen-bar option{background:var(--surface);color:var(--ink)}
-.listen-bar button{cursor:pointer}.listen-bar button:disabled{opacity:.4;cursor:default}
-.listen-bar .listen-play{min-width:96px;border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.listen-bar select{max-width:130px}
-body.has-listen{padding-bottom:110px}
-@media print{.listen-bar{display:none}.is-reading{background:none;box-shadow:none}}

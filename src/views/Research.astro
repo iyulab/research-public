@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Listen from "../components/Listen.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
 import { tech, techLinks } from "../lib/data";
@@ -105,7 +104,6 @@ const kindLabel = (k: string) => ({
       <div class="actions">
         {d.cite_doi && <a class="btn" href={`https://doi.org/${d.cite_doi}`} target="_blank" rel="noopener">{t.readType[d.type]} ↗</a>}
         <a class="btn ghost" href="#cite">{t.cite}</a>
-        <Listen lang={lang} />
       </div>
       <img class="art-cover" src={cover(d.slug).src} alt="" width="1600" height="900" />
       <dl class="facts">
