@@ -6,14 +6,14 @@ summary: "The codes used to classify everyday records are renumbered every few y
 type: preprint
 published: 2026-11-16
 approved: 2026-12-17
-updated: 2026-12-25
+updated: 2027-01-01
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: preprint
     title: "Preprint"
-    date: 2026-12-16
+    date: 2026-12-31
     doi: "10.5281/zenodo.24069103"
   - kind: kit
     title: "Reproduction kit (public data → main tables)"
@@ -57,7 +57,7 @@ We prepared two copies. One kept its memory from before the change and went on w
 
 In Chicago the program that kept its memory promised 0.940 and got fewer than half right. On the OSHA records it answered 153 times and was right once. The copy that started again answered less but kept its promise, and on the OSHA records, knowing nothing, it answered nothing at all. In that situation this is the right thing to do. Even counting correct answers in Chicago, the copy that answered less comes out ahead, with about 347 against about 289.
 
-Given time, the first copy improves too, as records with the new numbers pile up and push out the old memory. In Chicago, though, recovery showed only after 20,000 records, and on the OSHA records it did not recover within the 17,746 available.
+Given time, the first copy improves too, as records with the new numbers pile up and push out the old memory. In Chicago it kept its promise again from about the 5,000th record on. On the OSHA records it did not recover within the 17,746 available.
 
 If the date of the change is known in advance, it is clear what to do: split the memory on that day.
 
@@ -91,4 +91,4 @@ In both of these cases the numbers changed in a single day. What happens when ol
 
 ---
 
-The original is the preprint [*When a code list is revised, a stated precision stops holding*](https://doi.org/10.5281/zenodo.24069103) (Jung, Kim, Lee, Yoon, 2026). It also reports what happens with other targets and other classifiers, and how the monitor behaved on thirteen sets of records with no revision. [gil-replication](https://github.com/iyulab/gil-replication) rebuilds the main tables from public data. The Chicago data are still being updated, so rates may differ by up to 0.002.
+The original is the preprint [*When a code list is revised, a stated precision stops holding*](https://doi.org/10.5281/zenodo.24069103) (Jung, Kim, Lee, Yoon, 2026). It also reports what happens with other targets and other classifiers, and how the monitor behaved on eleven sets of records with no revision. [gil-replication](https://github.com/iyulab/gil-replication) rebuilds the main tables from public data. The Chicago data are still being updated, so rates may differ by up to 0.002.

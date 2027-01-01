@@ -6,14 +6,14 @@ summary: "업무에 쓰는 분류 코드는 몇 년에 한 번씩 번호가 다�
 type: preprint
 published: 2026-11-16
 approved: 2026-12-17
-updated: 2026-12-25
+updated: 2027-01-01
 areas: [ai-oversight]
 authors: ["Jung, Un Jong", "Kim, Su Il", "Lee, June Hyung", "Yoon, Sung-joon"]
 affiliation: iyulab
 outputs:
   - kind: preprint
     title: "Preprint"
-    date: 2026-12-16
+    date: 2026-12-31
     doi: "10.5281/zenodo.24069103"
   - kind: kit
     title: "재현 키트 (공개 데이터 → 주요 표)"
@@ -57,7 +57,7 @@ bibtex: |
 
 시카고에서 메모리를 유지한 쪽은 0.940을 약속하고 절반도 못 맞혔습니다. OSHA에서는 153건에 답해 한 건을 맞혔습니다. 초기화한 쪽은 답은 적게 했지만 약속을 지켰고, OSHA에서는 아는 것이 없으니 한 건도 답하지 않았습니다. 이 상황에서는 그것이 올바른 행동입니다. 시카고에서 맞힌 건수를 세어 보아도 덜 답한 쪽이 347건쯤으로, 289건쯤인 다른 쪽보다 많습니다.
 
-시간이 지나면 메모리를 유지한 쪽도 나아집니다. 새 번호의 기록이 쌓여 옛 데이터를 밀어내기 때문입니다. 하지만 시카고에서는 2만 건이 지나서야 회복이 확인되었고, OSHA에서는 주어진 17,746건 안에 회복하지 못했습니다.
+시간이 지나면 메모리를 유지한 쪽도 나아집니다. 새 번호의 기록이 쌓여 옛 데이터를 밀어내기 때문입니다. 시카고에서는 5,000건을 지난 뒤부터 다시 약속을 지켰지만, OSHA에서는 주어진 17,746건 안에 회복하지 못했습니다.
 
 번호가 바뀌는 날을 미리 안다면 할 일은 분명합니다. 그날을 기준으로 메모리를 분리하면 됩니다.
 
@@ -91,4 +91,4 @@ OSHA에서 분류기는 번호가 바뀐 뒤에도 전과 똑같은 신뢰도를
 
 ---
 
-원문은 프리프린트 [*When a code list is revised, a stated precision stops holding*](https://doi.org/10.5281/zenodo.24069103) (Jung, Kim, Lee, Yoon, 2026)입니다. 목표 정확도와 분류기를 바꿔 본 결과, 번호가 바뀌지 않은 기록 열세 가지에 모니터를 돌린 결과도 실려 있습니다. [gil-replication](https://github.com/iyulab/gil-replication)으로 공개 데이터에서 주요 표를 다시 만들 수 있습니다. 시카고 데이터는 계속 갱신되므로 비율이 0.002 안에서 달라질 수 있습니다.
+원문은 프리프린트 [*When a code list is revised, a stated precision stops holding*](https://doi.org/10.5281/zenodo.24069103) (Jung, Kim, Lee, Yoon, 2026)입니다. 목표 정확도와 분류기를 바꿔 본 결과, 번호가 바뀌지 않은 기록 열한 가지에 모니터를 돌린 결과도 실려 있습니다. [gil-replication](https://github.com/iyulab/gil-replication)으로 공개 데이터에서 주요 표를 다시 만들 수 있습니다. 시카고 데이터는 계속 갱신되므로 비율이 0.002 안에서 달라질 수 있습니다.
