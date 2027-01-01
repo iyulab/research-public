@@ -28,6 +28,13 @@ npm run check   # type check of the views, components and scripts
 The public deploy runs it before building.
 
 ```sh
+npm test        # rules for reading an article aloud
+node scripts/check-listen.mjs http://127.0.0.1:8787   # the Listen button of a running copy
+```
+
+"Listen" uses the speech synthesis built into the browser, so there is no audio file and no service to pay for. It takes a voice installed on the device, and one of the browser's online voices only when the device has none. The rules are in `src/lib/speech.mjs`, the controls in `src/lib/listen.ts`.
+
+```sh
 scripts/check-site.sh                        # pages and links of the public site
 scripts/check-site.sh http://127.0.0.1:8787  # the same for a local copy
 ```

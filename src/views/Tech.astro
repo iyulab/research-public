@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Listen from "../components/Listen.astro";
 import { render, type CollectionEntry } from "astro:content";
 import { T, areaName, fmt, url, type Lang } from "../lib/i18n";
 import { overview, repoName, research, tech, techLinks, techPages } from "../lib/data";
@@ -61,6 +62,7 @@ const ld = {
       <div class="actions">
         {d.repos.map((r) => <a class="btn" href={r} target="_blank" rel="noopener">{d.repos.length > 1 ? repoName(r).split("/")[1] : t.repo} ↗</a>)}
         {start && <a class="btn ghost" href={`#${start.slug}`}>{t.start}</a>}
+        <Listen lang={lang} />
       </div>
       <img class="art-cover" src={cover(d.id).src} alt="" width="1600" height="900" />
       <dl class="facts">

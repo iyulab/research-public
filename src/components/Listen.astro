@@ -1,0 +1,10 @@
+---
+import { T, type Lang } from "../lib/i18n";
+const { lang } = Astro.props as { lang: Lang };
+---
+<button class="btn ghost" type="button" data-listen hidden>▶&#xFE0E; {T[lang].listen}</button>
+
+<script>
+  import { listen } from "../lib/listen";
+  document.querySelectorAll<HTMLButtonElement>("[data-listen]").forEach(listen);
+</script>
