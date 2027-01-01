@@ -11,6 +11,8 @@ docs:
     url: "https://github.com/iyulab/formdown/blob/main/docs/SYNTAX.md"
   - label: "원문 편집과 API"
     url: "https://github.com/iyulab/formdown/blob/main/docs/CORE_ARCHITECTURE.md"
+  - label: "다른 도구와의 비교"
+    url: "https://github.com/iyulab/formdown/blob/main/docs/COMPARISON.md"
   - label: "데모"
     url: "https://formdown.dev/demo"
 related_tech: [lowline, formbase, formology]
@@ -73,7 +75,24 @@ flowchart TD
 
 비슷한 이유로 저장과 전송도 하지 않습니다. 파일 필드는 고른 파일을 애플리케이션에 넘기기만 합니다. 그 대신 같은 폼을 여러 곳에 쓸 수 있습니다. [과거 기록으로 필드 값을 추천하는 폼](/technology/lowline/)과 [스키마 온 리드 데이터 엔진](/technology/formbase/)이 이 텍스트를 그대로 읽습니다.
 
-다른 사람이 쓴 폼을 렌더링할 때는 본문의 HTML을 이스케이프하는 `body-html="escape"`를 켜야 합니다. 기본값이 아니므로 잊기 쉬운 부분입니다.
+다른 사람이 쓴 폼을 렌더링할 때는 본문의 HTML을 이스케이프하는 `body-html="escape"`를 켜고 0.32.1 이상을 써야 합니다. 기본값이 아니므로 잊기 쉬운 부분입니다.
+
+## 같은 폼을 다른 도구로 적으면
+
+입력 폼을 데이터로 정의하는 도구는 이미 여럿 있습니다. 구매 요청서 하나를 네 가지로 적어 보았습니다. 필드는 아홉 개이고, 계획에 없던 구매일 때만 사유를 묻고, 금액은 수량과 단가를 곱합니다.
+
+| | formdown | JSON Forms | SurveyJS | Form.io |
+|:---|:---|:---|:---|:---|
+| 적는 형식 | 텍스트 | JSON Schema와 UI 스키마 | JSON | JSON |
+| 정의의 길이 | 420자 | 1,342자 | 892자 | 1,451자 |
+| 계산 필드 | 정의에 적음 | 앱의 코드로 작성 | 정의에 적음 | 정의에 적음 |
+| 반복되는 행 | 지원하지 않음 | 지원 | 지원 | 지원 |
+
+길이는 JSON에서 공백을 모두 뺀 글자 수입니다. formdown이 짧은 데에는 적게 말하는 탓도 있습니다. 이 폼에서는 라벨을 따로 적지 않았고, SurveyJS와 Form.io의 JSON은 보통 손이 아니라 화면 편집기로 만듭니다.
+
+같은 제출 일곱 건을 화면 없이 서버처럼 검증해 보면 차이는 두 곳에서 납니다. 2월 30일처럼 존재하지 않는 날짜를 formdown과 JSON Forms는 거절하고, SurveyJS와 Form.io는 받습니다. 수량과 단가의 곱이 아닌 금액을 보내면 JSON Forms는 보낸 값을 그대로 받고, 나머지 셋은 다시 계산합니다. 다만 formdown과 Form.io는 서버에서 다시 계산하도록 따로 지정해야 합니다. 보기에 없던 부서를 거절하는 것도 이 둘은 옵션을 켜야 합니다.
+
+품목이 여러 줄인 주문서처럼 행이 반복되는 폼이라면 다른 셋이 맞습니다. 서버가 JavaScript가 아니라면 여러 언어로 검증할 수 있는 JSON Schema가 낫습니다. 사람이 직접 읽고 고치는 폼이라면 formdown이 짧습니다. 화면의 모양, 속도, 접근성은 비교하지 않았습니다. 저희가 직접 한 비교이며, [정의와 제출 데이터와 실행 코드](https://github.com/iyulab/formdown/blob/main/docs/COMPARISON.md)를 공개해 두어 그대로 다시 실행할 수 있습니다.
 
 ## 써 보려면
 
