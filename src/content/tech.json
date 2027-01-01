@@ -137,11 +137,11 @@
     ],
     "ko": {
       "title": "PDF, 오피스, 한글 문서에서 구조를 유지한 채 텍스트를 추출한다",
-      "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 유지한 채 내용을 추출합니다. PDF 추출은 공개 벤치마크에서 16개 엔진 가운데 2위입니다."
+      "summary": "PDF, Word · Excel · PowerPoint, 한글 문서에서 제목 · 목록 · 표의 구조를 유지한 채 내용을 추출합니다. PDF는 AI 모델 없이 CPU만으로 페이지당 0.02초에 읽습니다."
     },
     "en": {
       "title": "Structure-preserving text extraction from PDF, Office and HWP documents",
-      "summary": "It extracts content from PDF, Word, Excel, PowerPoint and Korean HWP documents with the structure of headings, lists and tables preserved. PDF extraction ranks second of 16 engines on a public benchmark."
+      "summary": "It extracts content from PDF, Word, Excel, PowerPoint and Korean HWP documents with the structure of headings, lists and tables preserved. PDF pages are read in about 0.02 seconds each on a CPU, with no AI model."
     },
     "approved": "2026-12-20"
   },
