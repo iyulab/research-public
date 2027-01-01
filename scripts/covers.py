@@ -84,6 +84,28 @@ def verdict_dependence() -> str:
     return svg("".join(out))
 
 
+def reviewer_record() -> str:
+    """Pairs of reviewers on one piece of work: each has a past record of mostly filled or mostly open marks,
+    and where the two part, the one with the more open record is the one who sends the work back."""
+    r = random.Random(23)
+    out = []
+    mid = W / 2
+    pairs = [(0.97, 0.62, True), (0.93, 0.9, False), (0.6, 0.95, True), (0.88, 0.96, False), (0.99, 0.55, True), (0.72, 0.94, True), (0.95, 0.91, False)]
+    for k, (left, right, split) in enumerate(pairs):
+        y = 126 + k * 108
+        for side, rate in ((-1, left), (1, right)):
+            for i in range(17):
+                x = mid + side * (150 + i * 36)
+                if r.random() < rate:
+                    out.append(f'<circle cx="{x:.0f}" cy="{y}" r="11" fill="{NAVY}"/>')
+                else:
+                    out.append(f'<circle cx="{x:.0f}" cy="{y}" r="9.5" fill="none" stroke="{RUST}" stroke-width="4"/>')
+            back = split and rate == min(left, right)
+            out.append(f'<path d="M{mid + side * 122:.0f} {y} L{mid + side * 50:.0f} {y}" stroke="{RUST if back else INK}" stroke-width="{7 if back else 3}"/>')
+        out.append(f'<rect x="{mid - 40:.0f}" y="{y - 32}" width="80" height="64" rx="8" fill="{OCHRE if split else SOFT}"/>')
+    return svg("".join(out))
+
+
 def code_list_revision() -> str:
     """Rows of codes that line up until a revision, then drift out of register."""
     r = random.Random(11)
@@ -650,6 +672,7 @@ COVERS = {
     "site": site,
     "promotion-gate": promotion_gate,
     "verdict-dependence": verdict_dependence,
+    "reviewer-record": reviewer_record,
     "code-list-revision": code_list_revision,
     "code-list-replacement": code_list_replacement,
     "kcd-revision": kcd_revision,
