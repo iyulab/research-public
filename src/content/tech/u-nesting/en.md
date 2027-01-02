@@ -67,7 +67,7 @@ Researchers in this field share a set of standard problems. In those collected b
 | U-Nesting, search that moves positions | 80.8% | 82.2% |
 | U-Nesting, best of the searches that change the order | 76.0% | 76.8% |
 
-Sparrow, built for exactly this, is ahead. The new search has narrowed the distance to one percentage point, though it works only on a single rectangular sheet without holes. The conditions of the measurement are in the [repository](https://github.com/iyulab/u-nesting#readme). If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
+Sparrow, built for exactly this, is ahead. The new search has narrowed the distance to one percentage point, though it works only on rectangular sheets without holes. Since version 0.32 it also looks for fewer sheets when there are several. The conditions of the measurement are in the [repository](https://github.com/iyulab/u-nesting#readme). If a short strip is all you need, Sparrow is the one to look at first. U-Nesting is meant for when several sheets, holes in the sheet, margins at the edge and boxes in three dimensions have to be handled by one engine.
 
 Three dimensions have shared problems too: 50 to 200 boxes of different sizes go into equal bins, and the fewest bins win. We solved 240 of them and added up the average number of bins for each group of problems. Lower is better.
 
@@ -75,10 +75,14 @@ Three dimensions have shared problems too: 50 to 200 boxes of different sizes go
 |:---|---:|---:|
 | Theoretical lower bound | 708.8 | |
 | Published search method (GLS) | 730.2 | 1,000 s limit |
+| PackingSolver | 735.7 | 9.7 s on average |
+| U-Nesting, building blocks | 753.4 | 4.8 s on average |
 | U-Nesting, placing everything once | 757.8 | 0.007 s on average |
 | Published exact method (MPV) | 769.9 | 1,000 s limit |
 
-A layout that uses 3.8% more bins than the published search comes back in 0.007 seconds on average. The published values were measured on other computers, so this is not a race; it shows where the results stand. On these problems our longer searches used more bins, not fewer. They are built to fill one container as full as they can and give no thought to the boxes left for the next.
+A layout that uses 3.8% more bins than the published search comes back in 0.007 seconds on average. The published values were measured on other computers, so this is not a race; it shows where the results stand. The public program [PackingSolver](https://github.com/fontanf/packingsolver) ran on the same computer as ours. It works out all the bins together and needs fewer of them, so it is the one to use when the number of bins matters more than the time. U-Nesting fills one bin after another. Our searches that change the order, such as the genetic algorithm, used more bins here, not fewer. They try to put as many boxes as they can into one bin and give no thought to those left for the next.
+
+Filling a single container is a different matter. A method added in version 0.32 puts boxes of the same size together into blocks, sets them in the largest empty space first, and repeats the whole filling many times to keep the best. On 70 public container loading problems, with 5 seconds for each, it filled 92.9% of the volume on average. Placing everything once filled 83.6%.
 
 In a comparison you also have to check separately that the layouts obey the rules. A layout in which two parts overlap by a hundredth of a millimetre looks shorter and cannot be cut. That the program which made it says it is fine proves nothing, since it may repeat the same rounding error. We judged the layouts with a program written separately, and there were no violations. The library also includes a function that checks a layout against its problem, so layouts changed by hand or made by other programs can be held to the same standard.
 
