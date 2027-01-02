@@ -34,18 +34,18 @@ Before AI can read a company's documents they have to be turned into text, and i
 
 Of the three, PDF is the hardest. The format was made to carry the look of a printed page, and all it holds are instructions to put this letter at this position in this size. Nothing says which line is a heading, whether the text continues in the next column, or that these numbers form a table. What a person sees at a glance has to be recovered from coordinates.
 
-How well that works can be measured with [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public test of 200 PDFs with correct answers attached. Our library is eighth of 23 engines. Six of the seven ahead of it are results their makers have submitted since September 2026. The benchmark has not merged them yet, so we scored them with the same evaluator and counted them in the ranking. Here it is beside the leader and some widely known tools.
+How well that works can be measured with [opendataloader-bench](https://github.com/opendataloader-project/opendataloader-bench), a public test of 200 PDFs with correct answers attached. Our library is fifth of 24 engines. All four ahead of it are results their makers have submitted since September 2026. The benchmark has not merged them yet, so we scored them with the same evaluator and counted them in the ranking. Here it is beside the leader and some widely known tools.
 
 | Engine | Overall | Reading order | Tables | Headings |
 |:---|---:|---:|---:|---:|
-| lm-kit 2026.9.8 | 0.948 | 0.955 | 0.934 | 0.939 |
+| papernaru 1.0.0 | 0.974 | 0.978 | 0.963 | 0.965 |
+| unpdf 0.71.0 | 0.918 | 0.937 | 0.899 | 0.875 |
 | opendataloader-hybrid 2.2.1 | 0.907 | 0.934 | 0.928 | 0.821 |
-| unpdf 0.68.0 | 0.906 | 0.930 | 0.878 | 0.849 |
 | docling 2.135.0 | 0.891 | 0.905 | 0.925 | 0.830 |
 | pymupdf4llm 2.3 | 0.863 | 0.902 | 0.773 | 0.779 |
 | markitdown 0.1.10 | 0.589 | 0.844 | 0.273 | 0.000 |
 
-The distance from the leader is mostly in tables and headings. Against widely used tools such as docling, pymupdf4llm and markitdown, our overall score is higher. It uses no AI model and takes 21.7 milliseconds a page on a CPU. Of the engines timed on the same laptop two were faster, and both scored lower overall. This is a public test we have also been running while developing the library, so scores on documents it has never met may differ.
+The distance from the leader is mostly in tables and headings. Against widely used tools such as docling, pymupdf4llm and markitdown, our overall score is higher. It uses no AI model and takes 18.6 milliseconds a page on a CPU. Of the engines timed on the same laptop two were faster, and both scored lower overall. This is a public test we have also been running while developing the library, so scores on documents it has never met may differ.
 
 Word and PowerPoint files are easier. Their headings and tables are declared in the file, and the job is to carry them over without losing them. When the same 200 reference documents were made into Word files, undoc scored 0.992, and two widely used converters scored the same: markitdown 0.993 and pandoc 0.992. For cleanly made documents any of them will do.
 
@@ -53,7 +53,7 @@ The difference shows in files people have really made. We compared the three on 
 
 | Tool | Text | Tables | Headings |
 |:---|---:|---:|---:|
-| undoc 0.33.0 | 0.989 | 1.000 | 0.978 |
+| undoc 0.40.1 | 0.989 | 1.000 | 0.978 |
 | markitdown 0.1.10 | 0.982 | 0.903 | 0.766 |
 | pandoc 3.9 | 0.964 | 1.000 | 0.757 |
 
