@@ -7,6 +7,7 @@ import { shareImage } from "../lib/covers";
 interface Props {
   lang: Lang;
   title?: string;
+  under?: string; // the section a page stands in, added to <title> where the title alone reads the same in both languages
   description?: string;
   path: string; // language-neutral path, e.g. "/research/promotion-gate/"
   nav?: number; // index of the active main-nav item
@@ -15,11 +16,11 @@ interface Props {
   image?: { src: string; width: number; height: number }; // raster image for link previews; the site's own picture when absent
   list?: { name: string; path: string }[]; // set on a page that lists others: the pages it lists
 }
-const { lang, title, description, path, nav = -1, alternate = true, fallback = "/", list } = Astro.props;
+const { lang, title, under, description, path, nav = -1, alternate = true, fallback = "/", list } = Astro.props;
 const image = Astro.props.image ?? (await shareImage("site"));
 const t = T[lang];
 const other: Lang = lang === "ko" ? "en" : "ko";
-const fullTitle = title ? `${title} — ${t.site}` : t.homeTitle;
+const fullTitle = title ? `${under ? `${title} · ${under}` : title} — ${t.site}` : t.homeTitle;
 const canonical = new URL(url(lang, path), Astro.site).href;
 const abs = (p: string) => new URL(url(lang, p), Astro.site).href;
 const org = { "@type": "Organization", "@id": "https://iyulab.com/#organization", name: "iyulab", alternateName: "이유랩", url: "https://iyulab.com", logo: new URL("/brand/apple-touch-icon.png", Astro.site).href, sameAs: ["https://github.com/iyulab"] };

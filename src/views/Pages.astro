@@ -19,7 +19,7 @@ const listed = (items: typeof all) => items.filter((i) => !i.external).map((i) =
 const areaPts = pts.filter((p) => p.data.area === area);
 ---
 {view === "area" && a && (
-  <Base lang={lang} title={a[lang][0]} description={a[lang][1]} path={`/areas/${a.id}/`} nav={1} list={listed(areaItems)}>
+  <Base lang={lang} title={a[lang][0]} under={t.areaH} description={a[lang][1]} path={`/areas/${a.id}/`} nav={1} list={listed(areaItems)}>
     <div class="wrap">
       <div class="page-h"><div class="eyebrow">{t.areaH}</div><h1>{a[lang][0]}</h1><p>{a[lang][1]}</p></div>
       {areaItems.length > 0 && <><div class="section-h"><h2>{t.inArea}</h2></div><RowList lang={lang} items={areaItems} /></>}
